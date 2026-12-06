@@ -1,0 +1,20 @@
+namespace rentals.gear;
+
+suite GearRules {
+    scenario rejectsBlankGearTag {
+        expect GearTag(" ") is invalid;
+    }
+
+    scenario rejectsTooSmallGearUnits {
+        expect GearUnits(0) is invalid;
+    }
+
+    scenario rejectsTooLargeGearUnits {
+        expect GearUnits(100) is invalid;
+    }
+
+    scenario acceptsTypicalGearUnits {
+        given c = GearUnits(20);
+        expect c.units equals 20;
+    }
+}

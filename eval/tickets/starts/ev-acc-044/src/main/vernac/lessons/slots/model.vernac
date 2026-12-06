@@ -1,0 +1,19 @@
+namespace lessons.slots;
+
+id SlotId;
+
+value LessonTopic(String) validates {
+    require !(self string isBlank) else BlankLessonTopic.
+};
+
+value SlotStatus = FREE | BOOKED | MISSED;
+
+aggregate LessonSlot[SlotId](LessonTopic topic, mut SlotStatus status) behavior {
+    modify void book() vernac {
+        self status = SlotStatus UNDECLARED.
+    }
+
+    modify void markMissed() vernac {
+        self status = SlotStatus MISSED.
+    }
+};

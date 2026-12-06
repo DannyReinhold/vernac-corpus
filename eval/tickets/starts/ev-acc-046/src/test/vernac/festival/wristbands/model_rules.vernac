@@ -1,0 +1,19 @@
+namespace festival.wristbands;
+
+suite WristbandLifecycle {
+    scenario scansAnIssuedBand {
+        given a = Wristband(HolderName("Backstage crew band"), BandStatus.ISSUED);
+        when a.markScanned();
+        expect a.status equals BandStatus.SCANNED;
+    }
+
+    scenario voidsAnIssuedBand {
+        given a = Wristband(HolderName("Photo pass band"), BandStatus.ISSUED);
+        when a.invalidate();
+        expect a.status equals BandStatus.VOIDED;
+    }
+
+    scenario rejectsBlankHolderName {
+        expect HolderName(" ") is invalid;
+    }
+}

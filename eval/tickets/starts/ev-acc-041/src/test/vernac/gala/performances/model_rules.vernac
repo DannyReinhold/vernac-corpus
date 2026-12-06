@@ -1,0 +1,19 @@
+namespace gala.performances;
+
+suite ActLifecycle {
+    scenario stagesAListedAct {
+        given a = Act(ActName("Opening acrobat routine"), ActStatus.LISTED);
+        when a.markStaged();
+        expect a.status equals ActStatus.STAGED;
+    }
+
+    scenario dropsAListedAct {
+        given a = Act(ActName("Finale light show"), ActStatus.LISTED);
+        when a.markDropped();
+        expect a.status equals ActStatus.DROPPED;
+    }
+
+    scenario rejectsBlankActName {
+        expect ActName(" ") is invalid;
+    }
+}

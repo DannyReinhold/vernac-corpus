@@ -1,0 +1,10 @@
+namespace trails.gearing;
+
+value GearLabel(String) validates {
+    require !(self string isBlank) else BlankGearLabel.
+};
+
+value CogTeeth(int teeth) validates {
+    require (self teeth >= 10) else TooSmallCogTeeth.
+    require (self teeth <= 52) else TooLargeCogTeeth.
+};

@@ -1,0 +1,39 @@
+namespace radio.playlists;
+
+id PlaylistId;
+id TrackId;
+
+value TrackName(String) validates {
+    require !(self string isBlank) else BlankTrackName.
+};
+
+value TrackCount(int total) validates {
+    require (self total >= 0) else NegativeTrackCount.
+};
+
+entity PlaylistTrack[TrackId](TrackName name) list PlaylistTracks;
+
+aggregate Playlist[PlaylistId](mut PlaylistTracks tracks, mut TrackCount trackCount) behavior {
+    modify void addTrack(PlaylistTrack track) java {
+        self.tracks(self.tracks().plus(track));
+        self.trackCount(TrackCount.of(self.trackCount().total() + 1));
+    }
+} list Playlists;
+
+repository PlaylistRepository for Playlist {}
+
+service PlaylistInspection behavior {
+    public int count(Playlist playlist) java { return playlist.trackCount().total(); }
+}
+
+usecase AddPlaylistTrack(PlaylistId playlistId, TrackName name) returns (TrackId trackId, TrackName trackName)
+uses PlaylistRepository playlists
+behavior {
+    execute java {
+        var playlist = self.playlists().byId(playlistId);
+        var track = PlaylistTrack.create(name);
+        playlist.addTrack(track);
+        self.playlists().save(playlist);
+        return Result.of(track.id(), track.name());
+    }
+}

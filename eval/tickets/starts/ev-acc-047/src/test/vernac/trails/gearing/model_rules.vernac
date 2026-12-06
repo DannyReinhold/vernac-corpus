@@ -1,0 +1,20 @@
+namespace trails.gearing;
+
+suite GearingRules {
+    scenario rejectsBlankGearLabel {
+        expect GearLabel(" ") is invalid;
+    }
+
+    scenario rejectsTooSmallCogTeeth {
+        expect CogTeeth(9) is invalid;
+    }
+
+    scenario rejectsTooLargeCogTeeth {
+        expect CogTeeth(53) is invalid;
+    }
+
+    scenario acceptsTypicalCogTeeth {
+        given c = CogTeeth(32);
+        expect c.teeth equals 32;
+    }
+}

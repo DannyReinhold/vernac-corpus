@@ -1,0 +1,19 @@
+namespace festival.wristbands;
+
+id WristbandId;
+
+value HolderName(String) validates {
+    require !(self string isBlank) else BlankHolderName.
+};
+
+value BandStatus = ISSUED | SCANNED | VOIDED;
+
+aggregate Wristband[WristbandId](HolderName name, mut BandStatus status) behavior {
+    modify void markScanned() vernac {
+        self status = BandStatus SCANNED.
+    }
+
+    modify void invalidate() vernac {
+        self status = BandStatus VOIDED.
+    }
+};

@@ -1,0 +1,19 @@
+namespace museum.tours;
+
+id TourGroupId;
+
+value TourSubject(String) validates {
+    require !(self string isBlank) else BlankTourSubject.
+};
+
+value TourState = FORMING | STARTED | DISBANDED;
+
+aggregate TourGroup[TourGroupId](TourSubject subject, TourState state) behavior {
+    modify void start() vernac {
+        self state = TourState STARTED.
+    }
+
+    modify void disband() vernac {
+        self state = TourState DISBANDED.
+    }
+};

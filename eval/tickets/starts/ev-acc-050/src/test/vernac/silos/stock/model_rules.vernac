@@ -1,0 +1,19 @@
+namespace silos.stock;
+
+suite SiloRules {
+    scenario rejectsSiloOverflow {
+        given a = Silo(Tonnes(400), Tonnes(10));
+        when a.fill(Tonnes(450)) rejects SiloOverflow;
+        expect a.filledTonnes equals Tonnes(10);
+    }
+
+    scenario acceptsWithinCapacity {
+        given a = Silo(Tonnes(400), Tonnes(10));
+        when a.fill(Tonnes(380));
+        expect a.filledTonnes equals Tonnes(380);
+    }
+
+    scenario rejectsNonPositiveStock {
+        expect Tonnes(0) is invalid;
+    }
+}

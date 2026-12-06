@@ -1,0 +1,10 @@
+namespace rentals.gear;
+
+value GearTag(String) validates {
+    require !(self string isBlank) else BlankGearTag.
+};
+
+value GearUnits(int renamed) validates {
+    require (self units >= 1) else TooSmallGearUnits.
+    require (self units <= 99) else TooLargeGearUnits.
+};

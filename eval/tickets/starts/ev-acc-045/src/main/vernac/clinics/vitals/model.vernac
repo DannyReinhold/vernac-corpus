@@ -1,0 +1,18 @@
+namespace clinics.vitals;
+
+id VitalSetId;
+
+value MmHg(int mmhg) validates {
+    require (self mmhg >= 1);
+    require (self mmhg <= 300) else ReadingTooLarge.
+};
+
+aggregate VitalSet[VitalSetId](MmHg upperBound, mut MmHg diastolic)
+    validates {
+        require (self diastolic mmhg) <= (self upperBound mmhg) else OutOfRange.
+    }
+    behavior {
+        modify void recordDiastolic(MmHg diastolic) vernac {
+            self diastolic = diastolic.
+        }
+    };

@@ -1,0 +1,18 @@
+namespace silos.stock;
+
+id SiloId;
+
+value Tonnes(int tonnes) validates {
+    require (self tonnes >= 1);
+    require (self tonnes <= 500) else StockTooLarge.
+};
+
+aggregate Silo[SiloId](Tonnes capacityTonnes, mut Tonnes filledTonnes)
+    validates {
+        require (self filledTonnes tonnes) <= (self capacityTonnes tonnes) else SiloOverflow.
+    }
+    behavior {
+        modify void fill(Tonnes filledTonnes) vernac {
+            self filledTonnes = filledTonnes.
+        }
+    };

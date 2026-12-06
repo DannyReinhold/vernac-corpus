@@ -1,0 +1,19 @@
+namespace museum.tours;
+
+suite TourGroupLifecycle {
+    scenario startsAFormingGroup {
+        given a = TourGroup(TourSubject("Bronze age gallery"), TourState.FORMING);
+        when a.start();
+        expect a.state equals TourState.STARTED;
+    }
+
+    scenario disbandsAFormingGroup {
+        given a = TourGroup(TourSubject("Print studio visit"), TourState.FORMING);
+        when a.disband();
+        expect a.state equals TourState.DISBANDED;
+    }
+
+    scenario rejectsBlankTourSubject {
+        expect TourSubject(" ") is invalid;
+    }
+}

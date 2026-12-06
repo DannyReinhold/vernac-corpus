@@ -1,0 +1,19 @@
+namespace radio.playlists;
+
+suite PlaylistRules {
+    scenario addsTracks {
+        given a = Playlist(PlaylistTracks(), TrackCount(0));
+        when a.addTrack(PlaylistTrack(TrackName("Intro theme")));
+        when a.addTrack(PlaylistTrack(TrackName("Closing theme")));
+        expect (a trackCount total == 2);
+    }
+
+    scenario startsEmpty {
+        given a = Playlist(PlaylistTracks(), TrackCount(0));
+        expect (a trackCount total == 0);
+    }
+
+    scenario rejectsBlankTrackName {
+        expect TrackName(" ") is invalid;
+    }
+}
