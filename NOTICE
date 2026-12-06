@@ -1,0 +1,8 @@
+vernac-corpus
+Copyright 2026 Danny Reinhold
+
+This product includes tasks and documentation inspired by the Vernac
+project (https://github.com/DannyReinhold/vernac), licensed under Apache 2.0.
+Vernac syntax snippets in solutions and tasks are either newly written for
+this corpus or derived from the Vernac tutorials and examples, and are
+redistributed under Apache 2.0.
