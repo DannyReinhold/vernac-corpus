@@ -34,6 +34,46 @@ replaces the earlier synthetic draft completely:
 
 ## Language-coverage pack (seed2, 2026-12-06)
 
+## Corpus review 2 (2026-12-06): task-kind reclassification + export gate v2
+
+A second review (against commit ef1eef0) found that all 27 exported worker
+runs were change tickets whose solutions had been pre-staged: no in-session
+edit was recorded, yet the final train-target responses claimed a patch
+hand-over (example: wr-tr-0001). Every run was audited individually:
+
+- **16 verification runs** (former direct runs incl. the language-coverage
+  pack): ticket, responses and real outputs now consistently describe
+  verifying an already-present saved implementation (describes, check,
+  scenarios). No patch claims.
+- **9 diagnosis runs** (former correction runs): the real ERROR diagnostics
+  are the training content; the runs state the root cause and confirm the
+  saved state no longer reproduces the failure. The earlier "applying the
+  minimal fix" claim (an unrecorded edit) is gone; the repair evidence
+  lives in ref-fix-001, which IS a recorded change trace.
+- **2 escalation runs**: the human-side clarification is marked as such;
+  the finals no longer claim implementation.
+- **7 persistence runs stay excluded** (unverified change, no replay).
+- The full-change traces in the export are now exactly the three reference
+  runs. ref-mig-001 was additionally re-verified with **real Flyway OSS
+  10.22.0** (V1 migrate+validate, seed rows inserted separately, 1000
+  rejected pre-upgrade, V2 migrate+validate, flyway_schema_history checked,
+  old rows preserved, 1000 accepted, 1001 rejected):
+  `data/reference/runs/ref-mig-001/db/flyway-transcript.txt`, replay:
+  `data/reference/runs/ref-mig-001/db/replay-flyway.sh`.
+- **Export gate v2** (`harness/export_sft.py`) is task-kind aware: change
+  tickets require a recorded in-session edit (apply_edits/apply_checked),
+  the resulting patch and a before/after acceptance; a replay block,
+  solution_ref and a positive scenario count alone no longer suffice.
+  Full-Flyway tickets require flyway_verified evidence.
+  `harness/test_export_gate.py` is the regression test: it proves the
+  pre-review wr-tr-0001 (fixture `harness/fixtures/legacy-wr-tr-0001.json`,
+  verbatim from ef1eef0) is rejected as a change ticket without an
+  in-session edit.
+
+Export result: 30 records (16 verification, 9 diagnosis, 2 escalation,
+3 change reference runs), 7 blocked.
+
+
 Batch 1 covered the core modeling vocabulary but left several Vernac language
 features untrained (entities inside aggregates, services, listeners,
 permissions, roles, terms). The seed2 pack closes the domain-profile gaps:
