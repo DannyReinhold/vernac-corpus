@@ -27,5 +27,6 @@
     "describes": "2 real CLI symbol describes (library.loan.Loan, library.loan.BookTitle)",
     "not_executed": "jdbc/tools/ddd drills are decision drills without an executable model target (marked not_applicable)"
   },
-  "honesty_gate": "passed: no synthetic tool outputs; every tool_result is a captured CLI output or an explicitly marked human-side escalation response"
+  "honesty_gate": "passed: no synthetic tool outputs; every tool_result is a captured CLI output or an explicitly marked human-side escalation response",
+  "multi_read_turns": "every worker run batches its read operations (describe_symbol x2) in a single turn, mirroring the Axiomant multi-read guidance"
 }
