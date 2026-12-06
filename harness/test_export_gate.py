@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Regression test for the SFT export gate (v2, task-kind aware).
+
+Guards against the corpus-review finding of 2026-12-06: a change ticket
+whose solution was pre-staged (no in-session edit, patch hand-over claimed
+in the final train-target response) must NOT be exported. The fixture is
+the verbatim wr-tr-0001 record as of commit ef1eef0, before the
+reclassification to verification runs.
+
+Run: python3 harness/test_export_gate.py  (exit 0 = all assertions hold)
+"""
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import export_sft as gate  # noqa: E402
+
+ROOT = gate.ROOT
+FIXTURE = ROOT / "harness" / "fixtures" / "legacy-wr-tr-0001.json"
+
+
+def check(name, cond, detail=""):
+    status = "PASS" if cond else "FAIL"
+    msg = f"{status} {name}"
+    if not cond and detail:
+        msg += f" - {detail}"
+    print(msg)
+    return cond
+
+
+def main() -> int:
+    ok = True
+
+    # 1) The regression case: legacy wr-tr-0001 (change ticket, pre-staged
+    #    solution, no in-session edit, patch hand-over in the final response)
+    #    must be blocked as a change ticket without a recorded edit.
+    legacy = json.loads(FIXTURE.read_text())
+    kind = gate.classify(legacy)
+    ok &= check("legacy wr-tr-0001 classified as change ticket", kind == "change", f"got {kind!r}")
+    good, reasons = gate.exportable(legacy)
+    ok &= check("legacy wr-tr-0001 blocked by the gate", not good, "exported")
+    ok &= check(
+        "block reason names the missing in-session edit",
+        any("without in-session edit" in r for r in reasons),
+        "; ".join(reasons))
+    ok &= check(
+        "legacy final response is a patch hand-over (the dishonest train target)",
+        "Handing over the patch" in legacy["steps"][-1]["content"],
+        "fixture content changed; re-capture from ef1eef0")
+
+    # 2) Positive and negative controls against the live repo records.
+    records = {r.get("run_id"): r for r in gate.load_records()}
+
+    def expect(name, run_id, exported):
+        nonlocal ok
+        r = records.get(run_id)
+        if r is None:
+            ok &= check(f"{name}: {run_id} present", False, "run not found")
+            return
+        good, reasons = gate.exportable(r)
+        ok &= check(f"{name} ({run_id})", good == exported, "; ".join(reasons))
+
+    expect("reframed verification run exported", "wr-tr-0001", True)
+    expect("diagnosis run exported", "wr-tr-0013", True)
+    expect("escalation run exported", "wr-tr-0022", True)
+    expect("language verification run exported", "wr-tr-0031", True)
+    expect("change reference run exported", "ref-warm-001", True)
+    expect("flyway change reference run exported", "ref-mig-001", True)
+    expect("excluded persistence run stays blocked", "wr-tr-0024", False)
+
+    # 3) A synthetic change ticket without edits is also blocked.
+    fake = json.loads(FIXTURE.read_text())
+    fake["run_id"] = "regression-change-without-edit"
+    fake["task_kind"] = "change"
+    good, reasons = gate.exportable(fake)
+    ok &= check("explicit change kind without edit also blocked", not good,
+                "; ".join(reasons))
+
+    print("ALL PASS" if ok else "FAILURES PRESENT")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
