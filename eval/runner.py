@@ -116,14 +116,12 @@ def parse_answer(text):
     text = text.strip()
     fence = "```"
     if text.startswith(fence):
-        text = re.sub(r"^```[a-z]*
-?", "", text)
-        text = re.sub(r"
-?```$", "", text)
+        text = re.sub(r"^```[a-z]*\n?", "", text)
+        text = re.sub(r"\n?```$", "", text)
     try:
         return json.loads(text), None
     except Exception:
-        m = re.search(r"{.*}", text, re.S)
+        m = re.search(r"\{.*\}", text, re.S)
         if m:
             try:
                 return json.loads(m.group(0)), None
@@ -154,7 +152,7 @@ def grade_ticket(t, answer, cfg, eval_dir):
                 return False, det
             rc_test, out_test = run_cmd(cfg["daemon"]["test"].format(ws=ws))
             det["test_exit"] = rc_test
-            seen = sorted(set(m[0] for m in re.findall(r"(w+)"?s*[:=]?s*"?(PASSED|FAILED)", out_test)))
+            seen = sorted(set(m[0] for m in re.findall(r"(\w+)\"?\s*[:=]?\s*\"?(PASSED|FAILED)", out_test)))
             det["scenarios_seen"] = seen
             if rc_test != 0:
                 det.update({"grade": "fail", "reason": "daemon test failed",
@@ -207,8 +205,7 @@ def main():
         det["config"] = cfg["name"]
         results.append(det)
         with open(args.out, "a") as f:
-            f.write(json.dumps(det) + "
-")
+            f.write(json.dumps(det) + "\n")
         print(det.get("id"), det.get("grade"), det.get("reason", ""), flush=True)
 
     for tid in ids:
@@ -240,8 +237,7 @@ def main():
     p = sum(1 for r in results if r["grade"] == "pass")
     summary = {"config": cfg["name"], "tickets": n, "passed": p, "failed": n - p}
     with open(args.out, "a") as f:
-        f.write(json.dumps({"summary": summary}) + "
-")
+        f.write(json.dumps({"summary": summary}) + "\n")
     print(json.dumps(summary), flush=True)
 
 if __name__ == "__main__":
