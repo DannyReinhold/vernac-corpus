@@ -21,6 +21,14 @@ replaces the earlier synthetic draft completely:
     describes), 7 persistence-upgrade runs (model part executed against the
     CLI; the Flyway review part is a rule-based review, stated as such -
     the daemon has no Flyway tool).
+
+- **Multi-read turn discipline** (added 2026-12-06, mirroring the current
+  Axiomant worker guidance): every one of the 30 worker runs batches its
+  independent read operations - two `describe_symbol` calls with the real
+  captured CLI describe outputs - into a **single turn** instead of
+  serializing them one per turn. The tools drills include a `batched-reads`
+  case teaching exactly this. This trains the worker to collect the context
+  it needs per turn in parallel tool calls.
 - `manifest.json` records composition, provenance and the honesty-gate result.
 
 ## Format
