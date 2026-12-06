@@ -1,9 +1,8 @@
 {
-  "version": "2.0.0-batch1",
+  "version": "2.1.0-batch1",
   "generated": "2026-12-06",
   "vernac_version": "1.0.0",
-  "execution": "daemon_verified",
-  "provenance": "Real Vernac 1.0.0 ScenarioCli outputs captured 2026-12-06 on the build host; tool_result contents are unmodified CLI JSON, never fabricated.",
+  "provenance": "Real Vernac 1.0.0 outputs captured 2026-12-06 on the build host; worker-run tool_result contents are unmodified CLI captures. The three reference runs are complete real MCP warm sessions (session transcripts in data/reference/runs/), the Flyway reference additionally verified against a disposable PostgreSQL 16 database.",
   "composition": {
     "exercises": {
       "syntax": 49,
@@ -18,15 +17,38 @@
       "escalation": 2,
       "persistence_upgrade": 7,
       "total": 30
+    },
+    "reference_runs": {
+      "warm_daemon": "ref-warm-001",
+      "correction_loop": "ref-fix-001",
+      "flyway_upgrade": "ref-mig-001",
+      "total": 3
     }
   },
   "verification": {
-    "seed_tasks": "8/8 workspaces compile and all listed scenarios PASSED against the real CLI",
+    "seed_tasks": "8/8 workspaces compile and all listed scenarios PASSED against the real CLI (raw captures: data/evidence/seed/)",
     "syntax_exercises": "49/49 workspaces compile and all scenarios PASSED against the real CLI",
-    "broken_diagnostics": "9 unique real diagnostics from 9 deliberately broken workspaces",
-    "describes": "2 real CLI symbol describes (library.loan.Loan, library.loan.BookTitle)",
+    "broken_diagnostics": "9 unique real diagnostics from 9 deliberately broken workspaces (data/evidence/broken/)",
+    "describes": "18 real CLI symbol describes consolidated in data/evidence/describes.json",
+    "reference_runs": "3 reference runs executed end-to-end as real single warm MCP sessions on 2026-12-06; each records the real tool traffic and an acceptance that failed before the change and passed after it; ref-mig-001 additionally verified the migration against a seeded disposable PostgreSQL database",
     "not_executed": "jdbc/tools/ddd drills are decision drills without an executable model target (marked not_applicable)"
   },
-  "honesty_gate": "passed: no synthetic tool outputs; every tool_result is a captured CLI output or an explicitly marked human-side escalation response",
+  "sft_export": {
+    "approved_runs": 23,
+    "excluded_runs": 7,
+    "excluded_ids": [
+      "wr-tr-0024",
+      "wr-tr-0025",
+      "wr-tr-0026",
+      "wr-tr-0027",
+      "wr-tr-0028",
+      "wr-tr-0029",
+      "wr-tr-0030"
+    ],
+    "exclusion_reason": "persistence-upgrade runs: the ticketed model change was never applied in the run; the embedded outputs verify only the unmodified seed solution (corpus review 2026-12-06, finding 1). They stay in the corpus marked sft_export=false / execution=unverified_change for transparency.",
+    "approved_reference_runs": 3,
+    "gate": "harness/export_sft.py (blocks unverified records, invalid references and zero-scenario runs); harness/validate.py checks run ids, solution_ref existence and replay provenance"
+  },
+  "honesty_gate": "passed: no synthetic tool outputs; every tool_result is a captured CLI output or an explicitly marked human-side escalation response; insufficiently verified runs are excluded from the SFT export instead of being passed off as verified",
   "multi_read_turns": "every worker run batches its read operations (describe_symbol x2) in a single turn, mirroring the Axiomant multi-read guidance"
 }
