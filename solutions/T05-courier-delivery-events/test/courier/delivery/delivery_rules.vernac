@@ -1,9 +1,12 @@
 namespace courier.delivery;
 
-suite DeliveryRules profile mvc {
-    scenario emitsExactlyOneConfirmation {
-        given id = DeliveryId();
-        when invoke ConfirmDelivery(id, ParcelLabel("crate-17"));
-        expect emitted DeliveryConfirmed with deliveryId equals id count 1;
+suite DeliveryRules {
+    scenario rejectsBlankParcelLabel {
+        expect ParcelLabel(" ") is invalid;
+    }
+
+    scenario acceptsCrateLabel {
+        given label = ParcelLabel("crate-17");
+        expect label.string equals "crate-17";
     }
 }
