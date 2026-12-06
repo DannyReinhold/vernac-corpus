@@ -80,6 +80,17 @@ the final patch (by reference), and the acceptance result. `author` and
 
 ## Open items
 
+- **Acceptance eval harness (2026-12-06, implemented)**: eval/ contains a frozen
+  acceptance suite of 50 daemon-verified tickets (40 implementation across the
+  10 trained skill families, 5 repair with broken starts, 5 verification
+  valid/invalid), a SHA-256 freeze manifest (eval/tickets/FROZEN.json), freeze
+  verification evidence (eval/evidence/), a mock/live runner that grades every
+  answer through the real ScenarioCli, three comparison configurations
+  (qwen4-base-full, qwen4-base-short, qwen4-ft-short: full context vs short
+  context without language reference/examples, base vs fine-tuned), and a
+  record mode (eval/record.py) that turns new warm-session tickets into
+  gate-compatible training records. Ticket domains are disjoint from all
+  training domains to avoid memorization artifacts.
 - ~~Real daemon access for 1.0.0~~ done: batch 1 verified against the real CLI
   on the build host (ScenarioCli check + test).
 - **Language-coverage pack (seed2, 2026-12-06)**: 4 new daemon-verified seed
