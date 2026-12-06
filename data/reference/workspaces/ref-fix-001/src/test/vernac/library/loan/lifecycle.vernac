@@ -1,0 +1,19 @@
+namespace library.loan;
+
+suite LoanLifecycle {
+    scenario returnsAnOpenLoan {
+        given loan = Loan(BookTitle("A short history of bridges"), LoanStatus.OPEN);
+        when loan.markReturned();
+        expect loan.status equals LoanStatus.RETURNED;
+    }
+
+    scenario losesAnOpenLoan {
+        given loan = Loan(BookTitle("Bicycle maintenance"), LoanStatus.OPEN);
+        when loan.markLost();
+        expect loan.status equals LoanStatus.LOST;
+    }
+
+    scenario rejectsBlankTitle {
+        expect BookTitle(" ") is invalid;
+    }
+}
