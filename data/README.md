@@ -31,6 +31,32 @@ replaces the earlier synthetic draft completely:
   it needs per turn in parallel tool calls.
 - `manifest.json` records composition, provenance and the honesty-gate result.
 
+
+## Language-coverage pack (seed2, 2026-12-06)
+
+Batch 1 covered the core modeling vocabulary but left several Vernac language
+features untrained (entities inside aggregates, services, listeners,
+permissions, roles, terms). The seed2 pack closes the domain-profile gaps:
+
+- **4 new seed tasks** (`T09..T12`): invoice lines (entity + `mut` collection
+  inside an aggregate, service, `Result.of` usecase), bill of materials
+  (service computation over the collection API), parcel scanning (recorded
+  event, `self.emit` in the usecase, synchronous + deferred listeners), and
+  permit export (permission type, role, `requires all`, ubiquitous term).
+  All 4 compile and every listed scenario PASSED against the real 1.0.0 CLI
+  (captures: `data/evidence/seed2/`).
+- **4 new worker runs** (`wr-tr-0031..0034`, `worker-runs-language-p*.jsonl`),
+  each a complete real MCP warm session: batched `describe_symbol` x2 reads,
+  `check_shared_saved`, every scenario `PASSED`. Full session transcripts in
+  `data/evidence/seed2/`. SFT-approved; the ledger is now **27 runs + 3
+  reference runs**.
+- Language features still not covered by executable data (documented, not
+  hidden): views/mvc and postgres profiles, suite test configurations
+  (`using` fixtures), and `expect emitted` event assertions inside scenarios
+  (they require a suite test configuration outside the domain profile -
+  verified by the real compiler: the syntax parses, the model check rejects
+  observing events without a suite test configuration).
+
 ## SFT export ledger (corpus review 2026-12-06)
 
 - **Approved for SFT: 23 of 30 worker runs** (12 direct, 9 correction, 2 escalation)
