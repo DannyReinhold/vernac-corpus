@@ -18,6 +18,7 @@ suite PriceRules {
     }
 
     scenario acceptsValidPrice {
-        expect PriceCents(250) is valid;
+        given price = PriceCents(250);
+        expect price.cents equals 250;
     }
 }

@@ -6,7 +6,7 @@ value TrailName(String) validates {
     require !(self string isBlank) else BlankTrailName.
 };
 
-value LengthKm(int) validates {
+value LengthKm(int lengthKm) validates {
     require (self lengthKm >= 1) else NonPositiveLength.
 };
 
@@ -25,11 +25,8 @@ repository TrailRepository for Trail {
     find Trails withoutAlternateName()
         where alternateName is absent order by name;
 
-    find Trails recentlyCreated(Instant cutoff)
-        where createdAt > :cutoff order by createdAt desc;
-
     find Trails longerThan(LengthKm? minimum)
-        where (minimum when present and lengthKm > :minimum) order by lengthKm desc;
+        where lengthKm > :minimum when present order by lengthKm desc;
 
     find Trail? uniquelyNamed(TrailName name)
         where name = :name;

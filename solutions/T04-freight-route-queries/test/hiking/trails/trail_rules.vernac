@@ -1,0 +1,11 @@
+namespace hiking.trails;
+
+suite TrailRules {
+    scenario rejectsBlankTrailName {
+        expect TrailName(" ") is invalid;
+    }
+
+    scenario rejectsNonPositiveLength {
+        expect LengthKm(0) is invalid;
+    }
+}
