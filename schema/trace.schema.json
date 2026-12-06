@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/DannyReinhold/vernac-corpus/main/schema/trace.schema.json",
+  "title": "SFT trace (one JSON object per JSONL line)",
+  "type": "object",
+  "required": ["trace_id", "task_id", "split", "vernac_version", "outcome", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "trace_id": { "type": "string", "pattern": "^tr-[a-z0-9-]+$" },
+    "task_id": { "type": "string" },
+    "split": { "enum": ["train", "dev", "test"] },
+    "vernac_version": { "type": "string", "const": "1.0.0" },
+    "author": { "type": "string", "description": "Human or model that produced the trace, e.g. human, qwen4-35b-a3b" },
+    "outcome": { "enum": ["daemon_green", "daemon_red"] },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "content"],
+        "additionalProperties": false,
+        "properties": {
+          "role": { "enum": ["user", "assistant", "tool"] },
+          "tool_name": { "type": "string", "description": "For role=tool calls, e.g. vernac.check" },
+          "content": { "type": "string" },
+          "exit": { "enum": ["ok", "compile_error", "scenario_failure", "timeout"], "description": "Daemon observation for tool steps" }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}
