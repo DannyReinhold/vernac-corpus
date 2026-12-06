@@ -1,0 +1,49 @@
+namespace manufacturing.bom;
+
+id AssemblyId;
+id ComponentId;
+
+value PartNumber(String) validates {
+    require !(self string isBlank) else BlankPartNumber.
+};
+
+value Amount(int pieces) validates {
+    require (self pieces >= 1) else NonPositiveAmount.
+};
+
+value TotalPieces(int pieces) validates {
+    require (self pieces >= 0) else NegativeTotal.
+};
+
+entity Component[ComponentId](PartNumber partNumber, Amount amount) list Components;
+
+aggregate Assembly[AssemblyId](mut Components components, mut TotalPieces totalPieces) behavior {
+    modify void install(Component component) java {
+        self.components(self.components().plus(component));
+        self.totalPieces(TotalPieces.of(self.totalPieces().pieces() + component.amount().pieces()));
+    }
+} list Assemblies;
+
+repository AssemblyRepository for Assembly {}
+
+service BomMath behavior {
+    public int sum(Assembly assembly) java {
+        int total = 0;
+        for (var component : assembly.components().asList()) {
+            total += component.amount().pieces();
+        }
+        return total;
+    }
+}
+
+usecase InstallComponent(AssemblyId assemblyId, PartNumber partNumber, Amount amount) returns ComponentId
+uses AssemblyRepository assemblies
+behavior {
+    execute java {
+        var assembly = self.assemblies().byId(assemblyId);
+        var component = Component.create(partNumber, amount);
+        assembly.install(component);
+        self.assemblies().save(assembly);
+        return component.id();
+    }
+}

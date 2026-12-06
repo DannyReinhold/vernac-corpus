@@ -1,0 +1,42 @@
+{
+  "id": "T10-bom-totals",
+  "title": "Model a bill of materials with piece totals",
+  "difficulty": "medium",
+  "category": "domain-modeling",
+  "split": "train",
+  "vernac_version": "1.0.0",
+  "domain": "generic",
+  "prompt": "Model a bill of materials for a generic assembly shop in Vernac. A component is an entity carrying a part number and a strictly positive amount of pieces. An Assembly aggregate installs components and keeps a running TotalPieces sum. Add an AssemblyRepository, a BomMath service that sums the pieces of an assembly, and an InstallComponent usecase returning the new component id. Use the domain profile.",
+  "requirements": [
+    "Value object PartNumber(String) rejects blank text.",
+    "Value object Amount(int) rejects non-positive pieces.",
+    "Value object TotalPieces(int) rejects negative totals.",
+    "Entity Component[ComponentId](PartNumber partNumber, Amount amount) listed as Components.",
+    "Aggregate Assembly[AssemblyId](mut Components components, mut TotalPieces totalPieces) with modify void install keeping the running total.",
+    "AssemblyRepository, BomMath service summing pieces via the collection API, InstallComponent usecase returning ComponentId.",
+    "Scenario suite covers accumulation, the empty start and zero-amount rejection."
+  ],
+  "checks": {
+    "compile": true,
+    "daemon_green": true,
+    "scenario_ids": [
+      "manufacturing.bom.BomRules.accumulatesTotals",
+      "manufacturing.bom.BomRules.startsEmpty",
+      "manufacturing.bom.BomRules.rejectsZeroAmount"
+    ]
+  },
+  "solution_ref": "solutions/T10-bom-totals/",
+  "daemon_verified": true,
+  "anonymization_review": {
+    "status": "passed",
+    "reviewer": "Danny Reinhold",
+    "date": "2026-12-06",
+    "notes": "Invented generic domain; no real data."
+  },
+  "daemon_verification": {
+    "date": "2026-12-06",
+    "method": "Vernac 1.0.0 ScenarioCli (check + test) and a real MCP warm session executed against the real CLI on the build host",
+    "result": "workspace compiles, all listed scenarios PASSED"
+  },
+  "verification_notes": "Verified unchanged against the real 1.0.0 CLI; 3/3 scenarios PASSED; real MCP warm session captured (wr-tr-0032)."
+}

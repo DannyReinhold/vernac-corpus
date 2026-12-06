@@ -1,0 +1,39 @@
+namespace billing.invoice;
+
+id InvoiceId;
+id LineId;
+
+value Label(String) validates {
+    require !(self string isBlank) else BlankLineLabel.
+};
+
+value LineCount(int total) validates {
+    require (self total >= 0) else NegativeLineCount.
+};
+
+entity InvoiceLine[LineId](Label label) list InvoiceLines;
+
+aggregate Invoice[InvoiceId](mut InvoiceLines lines, mut LineCount lineCount) behavior {
+    modify void addLine(InvoiceLine line) java {
+        self.lines(self.lines().plus(line));
+        self.lineCount(LineCount.of(self.lineCount().total() + 1));
+    }
+} list Invoices;
+
+repository InvoiceRepository for Invoice {}
+
+service InvoiceInspection behavior {
+    public int count(Invoice invoice) java { return invoice.lineCount().total(); }
+}
+
+usecase AddInvoiceLine(InvoiceId invoiceId, Label label) returns (LineId lineId, Label lineLabel)
+uses InvoiceRepository invoices
+behavior {
+    execute java {
+        var invoice = self.invoices().byId(invoiceId);
+        var line = InvoiceLine.create(label);
+        invoice.addLine(line);
+        self.invoices().save(invoice);
+        return Result.of(line.id(), line.label());
+    }
+}

@@ -1,0 +1,12 @@
+namespace permits.export;
+
+suite PermitRules {
+    scenario rejectsBlankPermitCode {
+        expect PermitCode(" ") is invalid;
+    }
+
+    scenario constructsPermit {
+        given permit = Permit(PermitCode("P-2026-014"));
+        expect (permit code string == "P-2026-014");
+    }
+}

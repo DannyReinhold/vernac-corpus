@@ -1,0 +1,38 @@
+namespace permits.export;
+
+id PermitId;
+
+value PermitCode(String) validates {
+    require !(self string isBlank) else BlankPermitCode.
+};
+
+term PermitExport {
+    description "Exporting a permit document for an external compliance review.";
+    example "Quarterly compliance export for the audit archive.";
+}
+
+permission PermitPermissions {
+    VIEW;
+    EXPORT;
+}
+
+role permits.export.ComplianceOfficer {
+    permission PermitPermissions.VIEW;
+    permission PermitPermissions.EXPORT;
+}
+
+aggregate Permit[PermitId](PermitCode code) list Permits;
+
+repository PermitRepository for Permit {}
+
+usecase ExportPermit(PermitId permitId) returns PermitId
+requires all {
+    permission PermitPermissions.VIEW on permitId;
+    permission PermitPermissions.EXPORT on permitId;
+}
+uses PermitRepository permits
+behavior {
+    execute {
+        return permitId.
+    }
+}

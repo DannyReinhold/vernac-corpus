@@ -1,0 +1,41 @@
+{
+  "id": "T09-invoice-lines",
+  "title": "Model invoice line items as entities inside an aggregate",
+  "difficulty": "medium",
+  "category": "domain-modeling",
+  "split": "train",
+  "vernac_version": "1.0.0",
+  "domain": "generic",
+  "prompt": "Model invoice line items for a generic billing service in Vernac. An invoice line is an entity carrying a never-blank label. The Invoice aggregate owns a mutable line collection plus a line count that stays in sync when lines are added. Provide an InvoiceRepository, an InvoiceInspection service and an AddInvoiceLine usecase returning the new line id and label. Use the domain profile.",
+  "requirements": [
+    "Value object Label(String) rejects blank text with code BlankLineLabel.",
+    "Value object LineCount(int) rejects negative totals.",
+    "Entity InvoiceLine[LineId](Label label) listed as InvoiceLines.",
+    "Aggregate Invoice[InvoiceId](mut InvoiceLines lines, mut LineCount lineCount) with modify void addLine keeping the count in sync.",
+    "InvoiceRepository, InvoiceInspection service, AddInvoiceLine usecase returning (LineId, Label) via Result.of.",
+    "Scenario suite covers adding two lines, starting empty and blank-label rejection."
+  ],
+  "checks": {
+    "compile": true,
+    "daemon_green": true,
+    "scenario_ids": [
+      "billing.invoice.InvoiceRules.addsLines",
+      "billing.invoice.InvoiceRules.startsEmpty",
+      "billing.invoice.InvoiceRules.rejectsBlankLineLabel"
+    ]
+  },
+  "solution_ref": "solutions/T09-invoice-lines/",
+  "daemon_verified": true,
+  "anonymization_review": {
+    "status": "passed",
+    "reviewer": "Danny Reinhold",
+    "date": "2026-12-06",
+    "notes": "Invented generic domain; no real data."
+  },
+  "daemon_verification": {
+    "date": "2026-12-06",
+    "method": "Vernac 1.0.0 ScenarioCli (check + test) and a real MCP warm session executed against the real CLI on the build host",
+    "result": "workspace compiles, all listed scenarios PASSED"
+  },
+  "verification_notes": "Verified unchanged against the real 1.0.0 CLI; 3/3 scenarios PASSED; real MCP warm session captured (wr-tr-0031)."
+}

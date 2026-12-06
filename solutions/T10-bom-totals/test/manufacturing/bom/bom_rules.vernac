@@ -1,0 +1,19 @@
+namespace manufacturing.bom;
+
+suite BomRules {
+    scenario accumulatesTotals {
+        given assembly = Assembly(Components(), TotalPieces(0));
+        when assembly.install(Component(PartNumber("BOLT-8"), Amount(4)));
+        when assembly.install(Component(PartNumber("BOLT-8"), Amount(6)));
+        expect (assembly totalPieces pieces == 10);
+    }
+
+    scenario startsEmpty {
+        given assembly = Assembly(Components(), TotalPieces(0));
+        expect (assembly totalPieces pieces == 0);
+    }
+
+    scenario rejectsZeroAmount {
+        expect Amount(0) is invalid;
+    }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "T11-parcel-events",
+  "title": "Model parcel scanning with a recorded event and listeners",
+  "difficulty": "medium",
+  "category": "domain-modeling",
+  "split": "train",
+  "vernac_version": "1.0.0",
+  "domain": "generic",
+  "prompt": "Model parcel scanning for a shipping hub in Vernac. Scanning a parcel updates its location and a scan counter. Declare a recorded ParcelScanned event with parcel id and station; the ScanParcel usecase emits it after saving. Add a synchronous AuditScan listener and a deferred NotifyCustoms listener that both react to the event by reloading and relocating the parcel. Use the domain profile.",
+  "requirements": [
+    "Value objects Station(String) and ScanCount(int) with rejection codes.",
+    "Recorded event ParcelScanned(ParcelId parcelId, Station station).",
+    "Aggregate Parcel[ParcelId](mut Station location, mut ScanCount scanCount) with modify void scan and relocate.",
+    "ScanParcel usecase loads, scans, saves and emits the event.",
+    "Synchronous AuditScan and deferred NotifyCustoms listeners on ParcelScanned, each using ParcelRepository.",
+    "Scenario suite covers location update, scan counting and blank-station rejection.",
+    "Known limit: observing emitted events inside a scenario requires a suite test configuration outside the domain profile; emission is verified at the model level."
+  ],
+  "checks": {
+    "compile": true,
+    "daemon_green": true,
+    "scenario_ids": [
+      "shipping.parcel.ParcelRules.scanUpdatesLocation",
+      "shipping.parcel.ParcelRules.countsScans",
+      "shipping.parcel.ParcelRules.rejectsBlankStation"
+    ]
+  },
+  "solution_ref": "solutions/T11-parcel-events/",
+  "daemon_verified": true,
+  "anonymization_review": {
+    "status": "passed",
+    "reviewer": "Danny Reinhold",
+    "date": "2026-12-06",
+    "notes": "Invented generic domain; no real data."
+  },
+  "daemon_verification": {
+    "date": "2026-12-06",
+    "method": "Vernac 1.0.0 ScenarioCli (check + test) and a real MCP warm session executed against the real CLI on the build host",
+    "result": "workspace compiles, all listed scenarios PASSED"
+  },
+  "verification_notes": "Verified unchanged against the real 1.0.0 CLI; 3/3 scenarios PASSED; real MCP warm session captured (wr-tr-0033)."
+}

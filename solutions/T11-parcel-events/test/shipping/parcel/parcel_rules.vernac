@@ -1,0 +1,21 @@
+namespace shipping.parcel;
+
+suite ParcelRules {
+    scenario scanUpdatesLocation {
+        given parcel = Parcel(Station("Depot"), ScanCount(0));
+        when parcel.scan(Station("Hub A"));
+        expect (parcel location string == "Hub A");
+    }
+
+    scenario countsScans {
+        given parcel = Parcel(Station("Depot"), ScanCount(0));
+        when parcel.scan(Station("Hub A"));
+        when parcel.scan(Station("Hub B"));
+        expect (parcel scanCount total == 2);
+        expect (parcel location string == "Hub B");
+    }
+
+    scenario rejectsBlankStation {
+        expect Station(" ") is invalid;
+    }
+}

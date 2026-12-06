@@ -1,0 +1,41 @@
+{
+  "id": "T12-permit-export",
+  "title": "Model a permission-guarded permit export usecase",
+  "difficulty": "medium",
+  "category": "domain-modeling",
+  "split": "train",
+  "vernac_version": "1.0.0",
+  "domain": "generic",
+  "prompt": "Model an export usecase for compliance permits in Vernac. Define the ubiquitous term PermitExport, a PermitPermissions permission type with VIEW and EXPORT, a ComplianceOfficer role holding both permissions, and an ExportPermit usecase guarded by requires all on the permit id. Use the domain profile.",
+  "requirements": [
+    "Value object PermitCode(String) rejects blank text with code BlankPermitCode.",
+    "Term PermitExport with description and example.",
+    "Permission type PermitPermissions with VIEW and EXPORT.",
+    "Role permits.export.ComplianceOfficer holding both permissions.",
+    "Aggregate Permit[PermitId](PermitCode code) with PermitRepository.",
+    "Usecase ExportPermit(PermitId) returns PermitId with requires all over VIEW and EXPORT on the permit id, native body.",
+    "Scenario suite covers permit construction and blank code rejection."
+  ],
+  "checks": {
+    "compile": true,
+    "daemon_green": true,
+    "scenario_ids": [
+      "permits.export.PermitRules.rejectsBlankPermitCode",
+      "permits.export.PermitRules.constructsPermit"
+    ]
+  },
+  "solution_ref": "solutions/T12-permit-export/",
+  "daemon_verified": true,
+  "anonymization_review": {
+    "status": "passed",
+    "reviewer": "Danny Reinhold",
+    "date": "2026-12-06",
+    "notes": "Invented generic domain; no real data."
+  },
+  "daemon_verification": {
+    "date": "2026-12-06",
+    "method": "Vernac 1.0.0 ScenarioCli (check + test) and a real MCP warm session executed against the real CLI on the build host",
+    "result": "workspace compiles, all listed scenarios PASSED"
+  },
+  "verification_notes": "Verified unchanged against the real 1.0.0 CLI; 2/2 scenarios PASSED; real MCP warm session captured (wr-tr-0034)."
+}
