@@ -31,6 +31,47 @@ replaces the earlier synthetic draft completely:
   it needs per turn in parallel tool calls.
 - `manifest.json` records composition, provenance and the honesty-gate result.
 
+## SFT export ledger (corpus review 2026-12-06)
+
+- **Approved for SFT: 23 of 30 worker runs** (12 direct, 9 correction, 2 escalation)
+  plus **3 reference runs**. Every approved run carries a `replay` provenance block
+  stating exactly what was executed, what was not, and where the raw captures live.
+- **Excluded: the 7 persistence-upgrade runs** (`wr-tr-0024..0030`). Their tickets demand
+  a model change, but the change was never applied in the run; the embedded outputs
+  verify only the unmodified seed solution. They stay in the corpus marked
+  `sft_export: false`, `execution: "unverified_change"` with a verification note -
+  honest history instead of deletion. The real replacement is `ref-mig-001`.
+- `harness/export_sft.py` is the export gate: it writes only approved, verified records
+  and blocks unverified runs, invalid references and zero-scenario runs.
+  `harness/validate.py` checks run ids, `solution_ref` existence and replay provenance.
+- `final_patch.solution_ref` now points at the real repository paths
+  (`solutions/T01-library-loan`, ...).
+
+## Reference runs (`data/reference/`)
+
+Three complete English reference workflows, executed for real on 2026-12-06 as single
+warm MCP sessions (`vernac mcp`, Vernac 1.0.0, JSON-RPC over stdio):
+
+- `ref-warm-001` - warm daemon: staged test first (scenario FAILED pre-change), model
+  edit via `apply_edits`, `check_overlay`, targeted scenario PASSED, affected scenarios,
+  `apply_checked` publish, shared warm verification. Ticket: cap container mass.
+- `ref-fix-001` - correction loop: reproduced broken workspace, real compiler
+  diagnostics ("Unknown mutable field 'status'"), minimal repair via `apply_edits`,
+  check + affected scenarios green, publish, shared warm verification.
+- `ref-mig-001` - Flyway upgrade (the honest replacement for the ticket of
+  `wr-tr-0024`): Quantity bound 500 -> 1000, boundary scenario FAILED pre-change /
+  PASSED post-change, plus a real disposable PostgreSQL 16 database: V1 applied, rows
+  seeded, quantity 1000 rejected pre-upgrade, V2 constraint swap, old rows preserved,
+  1000 accepted, 1001 rejected. Session and database transcripts included.
+
+Each reference run ships its real session transcript (`data/reference/runs/<id>/`),
+the reproducible workspace states and, for the upgrade, the versioned migrations.
+
+## Evidence (`data/evidence/`)
+
+Raw captures behind the worker runs: `describes.json` (18 real describes),
+`seed/` (check+test JSON per seed task), `broken/` (9 unique real diagnostics).
+
 ## Format
 
 ### Short exercises (`exercises-*.jsonl`, split parts `-p1..-pN`)
