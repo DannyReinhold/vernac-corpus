@@ -1,8 +1,8 @@
 {
-  "version": "2.1.0-batch1",
+  "version": "2.2.0-language-coverage",
   "generated": "2026-12-06",
   "vernac_version": "1.0.0",
-  "provenance": "Real Vernac 1.0.0 outputs captured 2026-12-06 on the build host; worker-run tool_result contents are unmodified CLI captures. The three reference runs are complete real MCP warm sessions (session transcripts in data/reference/runs/), the Flyway reference additionally verified against a disposable PostgreSQL 16 database.",
+  "provenance": "Real Vernac 1.0.0 outputs captured 2026-12-06 on the build host; worker-run tool_result contents are unmodified CLI captures. The three reference runs are complete real MCP warm sessions (session transcripts in data/reference/runs/), the Flyway reference additionally verified against a disposable PostgreSQL 16 database. The four language-coverage worker runs are complete real MCP warm sessions with transcripts in data/evidence/seed2/.",
   "composition": {
     "exercises": {
       "syntax": 49,
@@ -16,25 +16,33 @@
       "correction": 9,
       "escalation": 2,
       "persistence_upgrade": 7,
-      "total": 30
+      "language_coverage": 4,
+      "total": 34
     },
     "reference_runs": {
       "warm_daemon": "ref-warm-001",
       "correction_loop": "ref-fix-001",
       "flyway_upgrade": "ref-mig-001",
       "total": 3
+    },
+    "seed_tasks": {
+      "batch1": 8,
+      "language_coverage": 4,
+      "total": 12
     }
   },
   "verification": {
-    "seed_tasks": "8/8 workspaces compile and all listed scenarios PASSED against the real CLI (raw captures: data/evidence/seed/)",
+    "seed_tasks": "8/8 batch-1 workspaces compile and all listed scenarios PASSED against the real CLI (raw captures: data/evidence/seed/)",
+    "language_coverage_tasks": "4/4 seed2 workspaces (T09-T12: entity collections, service computation, recorded events with synchronous and deferred listeners, permissions/role/term) compile and all listed scenarios PASSED against the real CLI (raw captures and full MCP session transcripts: data/evidence/seed2/)",
     "syntax_exercises": "49/49 workspaces compile and all scenarios PASSED against the real CLI",
     "broken_diagnostics": "9 unique real diagnostics from 9 deliberately broken workspaces (data/evidence/broken/)",
-    "describes": "18 real CLI symbol describes consolidated in data/evidence/describes.json",
+    "describes": "18 real CLI symbol describes consolidated in data/evidence/describes.json; 8 more real describes captured inside the seed2 MCP sessions",
     "reference_runs": "3 reference runs executed end-to-end as real single warm MCP sessions on 2026-12-06; each records the real tool traffic and an acceptance that failed before the change and passed after it; ref-mig-001 additionally verified the migration against a seeded disposable PostgreSQL database",
+    "language_coverage_runs": "wr-tr-0031..wr-tr-0034 executed end-to-end as real single warm MCP sessions on 2026-12-06; each batches two describe_symbol reads in one turn, checks the saved model and runs every listed scenario (all PASSED)",
     "not_executed": "jdbc/tools/ddd drills are decision drills without an executable model target (marked not_applicable)"
   },
   "sft_export": {
-    "approved_runs": 23,
+    "approved_runs": 27,
     "excluded_runs": 7,
     "excluded_ids": [
       "wr-tr-0024",
@@ -50,5 +58,6 @@
     "gate": "harness/export_sft.py (blocks unverified records, invalid references and zero-scenario runs); harness/validate.py checks run ids, solution_ref existence and replay provenance"
   },
   "honesty_gate": "passed: no synthetic tool outputs; every tool_result is a captured CLI output or an explicitly marked human-side escalation response; insufficiently verified runs are excluded from the SFT export instead of being passed off as verified",
-  "multi_read_turns": "every worker run batches its read operations (describe_symbol x2) in a single turn, mirroring the Axiomant multi-read guidance"
+  "multi_read_turns": "every worker run batches its read operations (describe_symbol x2) in a single turn, mirroring the Axiomant multi-read guidance",
+  "language_coverage": "the seed2 pack trains previously uncovered Vernac language features: entity declarations inside aggregates (entity + list + mut collection), service behavior with collection computation, recorded events with synchronous and deferred listeners, permission types, roles, requires all authorization and ubiquitous-language terms. Known remaining gaps documented in docs/training-plan.md: views/mvc and postgres profiles, suite test configurations (using fixtures) and event-emission assertions inside scenarios (requires a suite test configuration outside the domain profile)."
 }
