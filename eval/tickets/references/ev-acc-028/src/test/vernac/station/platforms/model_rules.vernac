@@ -1,0 +1,19 @@
+namespace station.platforms;
+
+suite PlatformRules {
+    scenario accumulatesCars {
+        given a = Platform(PlatformUnits(), TotalCars(0));
+        when a.assign(PlatformUnit(UnitCode("ICE-4-half"), Cars(4)));
+        when a.assign(PlatformUnit(UnitCode("IC-double"), Cars(6)));
+        expect (a totalCars pieces == 10);
+    }
+
+    scenario startsEmpty {
+        given a = Platform(PlatformUnits(), TotalCars(0));
+        expect (a totalCars pieces == 0);
+    }
+
+    scenario rejectsZeroCars {
+        expect Cars(0) is invalid;
+    }
+}

@@ -1,0 +1,39 @@
+namespace roads.segments;
+
+id SegmentId;
+id LampId;
+
+value LampCode(String) validates {
+    require !(self string isBlank) else BlankLampCode.
+};
+
+value LampCount(int total) validates {
+    require (self total >= 0) else NegativeLampCount.
+};
+
+entity SegmentLamp[LampId](LampCode code) list SegmentLamps;
+
+aggregate RoadSegment[SegmentId](mut SegmentLamps lamps, mut LampCount lampCount) behavior {
+    modify void addLamp(SegmentLamp lamp) java {
+        self.lamps(self.lamps().plus(lamp));
+        self.lampCount(LampCount.of(self.lampCount().total() + 1));
+    }
+} list RoadSegments;
+
+repository SegmentRepository for RoadSegment {}
+
+service SegmentInspection behavior {
+    public int count(RoadSegment segment) java { return segment.lampCount().total(); }
+}
+
+usecase AddSegmentLamp(SegmentId segmentId, LampCode code) returns (LampId lampId, LampCode lampCode)
+uses SegmentRepository segments
+behavior {
+    execute java {
+        var segment = self.segments().byId(segmentId);
+        var lamp = SegmentLamp.create(code);
+        segment.addLamp(lamp);
+        self.segments().save(segment);
+        return Result.of(lamp.id(), lamp.code());
+    }
+}

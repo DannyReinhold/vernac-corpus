@@ -1,0 +1,19 @@
+namespace ferry.vehicles;
+
+suite DeckRules {
+    scenario addsVehicles {
+        given a = Deck(DeckVehicles(), VehicleCount(0));
+        when a.addVehicle(DeckVehicle(PlateCode("Van 12 seats")));
+        when a.addVehicle(DeckVehicle(PlateCode("Coach 49 seats")));
+        expect (a vehicleCount total == 2);
+    }
+
+    scenario startsEmpty {
+        given a = Deck(DeckVehicles(), VehicleCount(0));
+        expect (a vehicleCount total == 0);
+    }
+
+    scenario rejectsBlankPlateCode {
+        expect PlateCode(" ") is invalid;
+    }
+}

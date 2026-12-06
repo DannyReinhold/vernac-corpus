@@ -1,0 +1,35 @@
+namespace lighthouse.beacons;
+
+value Candelas(int tenths) validates {
+    require (self tenths > -90000) else BelowBeaconRange.
+};
+
+port BeaconSensor {
+    Candelas current();
+}
+
+adapter LighthousePhotometer implements BeaconSensor {
+    configuration {
+        int offsetCandelas from "lighthouse.beacon.offset-candelas";
+    }
+    behavior {
+        java uses {
+            java.time.Clock clock;
+        }
+
+        public Candelas current() java {
+            int reading = (int) java.util.concurrent.ThreadLocalRandom
+                .current().nextInt(150000, 350000);
+            return Candelas.of(reading + self.offsetCandelas());
+        }
+    }
+}
+
+usecase ReadBeacon()
+    returns Candelas
+    uses BeaconSensor beaconSensor
+behavior {
+    execute vernac {
+        return beaconSensor current.
+    }
+}

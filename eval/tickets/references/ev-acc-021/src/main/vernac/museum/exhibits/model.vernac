@@ -1,0 +1,39 @@
+namespace museum.exhibits;
+
+id ExhibitId;
+id PieceId;
+
+value PieceTitle(String) validates {
+    require !(self string isBlank) else BlankPieceTitle.
+};
+
+value PieceCount(int total) validates {
+    require (self total >= 0) else NegativePieceCount.
+};
+
+entity ExhibitPiece[PieceId](PieceTitle title) list ExhibitPieces;
+
+aggregate Exhibit[ExhibitId](mut ExhibitPieces pieces, mut PieceCount pieceCount) behavior {
+    modify void addPiece(ExhibitPiece piece) java {
+        self.pieces(self.pieces().plus(piece));
+        self.pieceCount(PieceCount.of(self.pieceCount().total() + 1));
+    }
+} list Exhibits;
+
+repository ExhibitRepository for Exhibit {}
+
+service ExhibitInspection behavior {
+    public int count(Exhibit exhibit) java { return exhibit.pieceCount().total(); }
+}
+
+usecase AddExhibitPiece(ExhibitId exhibitId, PieceTitle title) returns (PieceId pieceId, PieceTitle pieceTitle)
+uses ExhibitRepository exhibits
+behavior {
+    execute java {
+        var exhibit = self.exhibits().byId(exhibitId);
+        var piece = ExhibitPiece.create(title);
+        exhibit.addPiece(piece);
+        self.exhibits().save(exhibit);
+        return Result.of(piece.id(), piece.title());
+    }
+}

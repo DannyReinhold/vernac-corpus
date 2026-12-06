@@ -1,0 +1,12 @@
+namespace weather.masts;
+
+suite MastRules {
+    scenario rejectsBelowMastRange {
+        expect WindSpeed(-500) is invalid;
+    }
+
+    scenario acceptsReading {
+        given c = WindSpeed(190);
+        expect c.tenths equals 190;
+    }
+}

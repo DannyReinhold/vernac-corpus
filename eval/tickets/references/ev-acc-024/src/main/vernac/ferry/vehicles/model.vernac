@@ -1,0 +1,39 @@
+namespace ferry.vehicles;
+
+id DeckId;
+id VehicleId;
+
+value PlateCode(String) validates {
+    require !(self string isBlank) else BlankPlateCode.
+};
+
+value VehicleCount(int total) validates {
+    require (self total >= 0) else NegativeVehicleCount.
+};
+
+entity DeckVehicle[VehicleId](PlateCode plate) list DeckVehicles;
+
+aggregate Deck[DeckId](mut DeckVehicles vehicles, mut VehicleCount vehicleCount) behavior {
+    modify void addVehicle(DeckVehicle vehicle) java {
+        self.vehicles(self.vehicles().plus(vehicle));
+        self.vehicleCount(VehicleCount.of(self.vehicleCount().total() + 1));
+    }
+} list Decks;
+
+repository DeckRepository for Deck {}
+
+service DeckInspection behavior {
+    public int count(Deck deck) java { return deck.vehicleCount().total(); }
+}
+
+usecase AddDeckVehicle(DeckId deckId, PlateCode plate) returns (VehicleId vehicleId, PlateCode plateCode)
+uses DeckRepository decks
+behavior {
+    execute java {
+        var deck = self.decks().byId(deckId);
+        var vehicle = DeckVehicle.create(plate);
+        deck.addVehicle(vehicle);
+        self.decks().save(deck);
+        return Result.of(vehicle.id(), vehicle.plate());
+    }
+}

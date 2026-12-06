@@ -1,0 +1,19 @@
+namespace bicycle.baskets;
+
+suite BasketRules {
+    scenario accumulatesWeight {
+        given a = Basket(BasketItems(), TotalGrams(0));
+        when a.putIn(BasketItem(ItemName("Tool roll"), Grams(4)));
+        when a.putIn(BasketItem(ItemName("Pump"), Grams(6)));
+        expect (a totalGrams pieces == 10);
+    }
+
+    scenario startsEmpty {
+        given a = Basket(BasketItems(), TotalGrams(0));
+        expect (a totalGrams pieces == 0);
+    }
+
+    scenario rejectsZeroGrams {
+        expect Grams(0) is invalid;
+    }
+}

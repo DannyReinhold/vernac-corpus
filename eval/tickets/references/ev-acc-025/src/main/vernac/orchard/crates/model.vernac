@@ -1,0 +1,49 @@
+namespace orchard.crates;
+
+id CrateId;
+id FruitId;
+
+value FruitKind(String) validates {
+    require !(self string isBlank) else BlankFruitKind.
+};
+
+value Pieces(int pieces) validates {
+    require (self pieces >= 1) else NonPositivePieces.
+};
+
+value TotalPieces(int pieces) validates {
+    require (self pieces >= 0) else NegativeTotal.
+};
+
+entity CrateFruit[FruitId](FruitKind kind, Pieces pieces) list CrateFruits;
+
+aggregate Crate[CrateId](mut CrateFruits fruits, mut TotalPieces totalPieces) behavior {
+    modify void pack(CrateFruit fruit) java {
+        self.fruits(self.fruits().plus(fruit));
+        self.totalPieces(TotalPieces.of(self.totalPieces().pieces() + fruit.pieces().pieces()));
+    }
+} list Crates;
+
+repository CrateRepository for Crate {}
+
+service CrateMath behavior {
+    public int sum(Crate crate) java {
+        int total = 0;
+        for (var fruit : crate.fruits().asList()) {
+            total += fruit.pieces().pieces();
+        }
+        return total;
+    }
+}
+
+usecase PackFruit(CrateId crateId, FruitKind kind, Pieces pieces) returns FruitId
+uses CrateRepository crates
+behavior {
+    execute java {
+        var crate = self.crates().byId(crateId);
+        var fruit = CrateFruit.create(kind, pieces);
+        crate.pack(fruit);
+        self.crates().save(crate);
+        return fruit.id();
+    }
+}

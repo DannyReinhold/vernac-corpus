@@ -1,0 +1,19 @@
+namespace bakery.trays;
+
+suite TrayRules {
+    scenario accumulatesLoaves {
+        given a = Tray(TrayBatches(), TotalLoaves(0));
+        when a.loadOnto(TrayBatch(BreadKind("Rye 900g"), Loaves(4)));
+        when a.loadOnto(TrayBatch(BreadKind("Rye 900g"), Loaves(6)));
+        expect (a totalLoaves pieces == 10);
+    }
+
+    scenario startsEmpty {
+        given a = Tray(TrayBatches(), TotalLoaves(0));
+        expect (a totalLoaves pieces == 0);
+    }
+
+    scenario rejectsZeroLoaves {
+        expect Loaves(0) is invalid;
+    }
+}

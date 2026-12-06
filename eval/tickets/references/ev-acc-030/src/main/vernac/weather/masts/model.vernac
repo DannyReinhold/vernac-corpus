@@ -1,0 +1,35 @@
+namespace weather.masts;
+
+value WindSpeed(int tenths) validates {
+    require (self tenths > -500) else BelowMastRange.
+};
+
+port MastAnemometer {
+    WindSpeed current();
+}
+
+adapter MastStation implements MastAnemometer {
+    configuration {
+        int offsetTenths from "weather.mast.offset-tenths";
+    }
+    behavior {
+        java uses {
+            java.time.Clock clock;
+        }
+
+        public WindSpeed current() java {
+            int reading = (int) java.util.concurrent.ThreadLocalRandom
+                .current().nextInt(150, 350);
+            return WindSpeed.of(reading + self.offsetTenths());
+        }
+    }
+}
+
+usecase ReadWind()
+    returns WindSpeed
+    uses MastAnemometer mastAnemometer
+behavior {
+    execute vernac {
+        return mastAnemometer current.
+    }
+}

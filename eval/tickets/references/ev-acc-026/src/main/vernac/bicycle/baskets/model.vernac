@@ -1,0 +1,49 @@
+namespace bicycle.baskets;
+
+id BasketId;
+id ItemId;
+
+value ItemName(String) validates {
+    require !(self string isBlank) else BlankItemName.
+};
+
+value Grams(int pieces) validates {
+    require (self pieces >= 1) else NonPositiveWeight.
+};
+
+value TotalGrams(int pieces) validates {
+    require (self pieces >= 0) else NegativeTotal.
+};
+
+entity BasketItem[ItemId](ItemName name, Grams grams) list BasketItems;
+
+aggregate Basket[BasketId](mut BasketItems items, mut TotalGrams totalGrams) behavior {
+    modify void putIn(BasketItem item) java {
+        self.items(self.items().plus(item));
+        self.totalGrams(TotalGrams.of(self.totalGrams().pieces() + item.grams().pieces()));
+    }
+} list Baskets;
+
+repository BasketRepository for Basket {}
+
+service BasketMath behavior {
+    public int sum(Basket basket) java {
+        int total = 0;
+        for (var item : basket.items().asList()) {
+            total += item.grams().pieces();
+        }
+        return total;
+    }
+}
+
+usecase PutItemInBasket(BasketId basketId, ItemName name, Grams grams) returns ItemId
+uses BasketRepository baskets
+behavior {
+    execute java {
+        var basket = self.baskets().byId(basketId);
+        var item = BasketItem.create(name, grams);
+        basket.putIn(item);
+        self.baskets().save(basket);
+        return item.id();
+    }
+}

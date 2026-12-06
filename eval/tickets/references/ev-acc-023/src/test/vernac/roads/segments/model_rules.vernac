@@ -1,0 +1,19 @@
+namespace roads.segments;
+
+suite SegmentRules {
+    scenario addsLamps {
+        given a = RoadSegment(SegmentLamps(), LampCount(0));
+        when a.addLamp(SegmentLamp(LampCode("LED-3000K")));
+        when a.addLamp(SegmentLamp(LampCode("Cat-eye reflector")));
+        expect (a lampCount total == 2);
+    }
+
+    scenario startsEmpty {
+        given a = RoadSegment(SegmentLamps(), LampCount(0));
+        expect (a lampCount total == 0);
+    }
+
+    scenario rejectsBlankLampCode {
+        expect LampCode(" ") is invalid;
+    }
+}

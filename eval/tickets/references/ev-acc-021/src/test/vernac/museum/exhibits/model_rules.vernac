@@ -1,0 +1,19 @@
+namespace museum.exhibits;
+
+suite ExhibitRules {
+    scenario addsPieces {
+        given a = Exhibit(ExhibitPieces(), PieceCount(0));
+        when a.addPiece(ExhibitPiece(PieceTitle("Bronze figure")));
+        when a.addPiece(ExhibitPiece(PieceTitle("Lender panel")));
+        expect (a pieceCount total == 2);
+    }
+
+    scenario startsEmpty {
+        given a = Exhibit(ExhibitPieces(), PieceCount(0));
+        expect (a pieceCount total == 0);
+    }
+
+    scenario rejectsBlankPieceTitle {
+        expect PieceTitle(" ") is invalid;
+    }
+}

@@ -1,0 +1,39 @@
+namespace aquarium.tanks;
+
+id TankId;
+id FishId;
+
+value SpeciesName(String) validates {
+    require !(self string isBlank) else BlankSpeciesName.
+};
+
+value FishCount(int total) validates {
+    require (self total >= 0) else NegativeFishCount.
+};
+
+entity TankFish[FishId](SpeciesName species) list TankFishList;
+
+aggregate Tank[TankId](mut TankFishList fish, mut FishCount fishCount) behavior {
+    modify void addFish(TankFish fish) java {
+        self.fish(self.fish().plus(fish));
+        self.fishCount(FishCount.of(self.fishCount().total() + 1));
+    }
+} list Tanks;
+
+repository TankRepository for Tank {}
+
+service TankInspection behavior {
+    public int count(Tank tank) java { return tank.fishCount().total(); }
+}
+
+usecase AddTankFish(TankId tankId, SpeciesName species) returns (FishId fishId, SpeciesName speciesName)
+uses TankRepository tanks
+behavior {
+    execute java {
+        var tank = self.tanks().byId(tankId);
+        var fish = TankFish.create(species);
+        tank.addFish(fish);
+        self.tanks().save(tank);
+        return Result.of(fish.id(), fish.species());
+    }
+}

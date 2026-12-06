@@ -1,0 +1,12 @@
+namespace lighthouse.beacons;
+
+suite BeaconRules {
+    scenario rejectsBelowBeaconRange {
+        expect Candelas(-90000) is invalid;
+    }
+
+    scenario acceptsReading {
+        given c = Candelas(40000);
+        expect c.tenths equals 40000;
+    }
+}

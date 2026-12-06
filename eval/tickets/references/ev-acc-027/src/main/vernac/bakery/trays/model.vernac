@@ -1,0 +1,49 @@
+namespace bakery.trays;
+
+id TrayId;
+id BatchId;
+
+value BreadKind(String) validates {
+    require !(self string isBlank) else BlankBreadKind.
+};
+
+value Loaves(int pieces) validates {
+    require (self pieces >= 1) else NonPositiveLoaves.
+};
+
+value TotalLoaves(int pieces) validates {
+    require (self pieces >= 0) else NegativeTotal.
+};
+
+entity TrayBatch[BatchId](BreadKind kind, Loaves loaves) list TrayBatches;
+
+aggregate Tray[TrayId](mut TrayBatches batches, mut TotalLoaves totalLoaves) behavior {
+    modify void loadOnto(TrayBatch batch) java {
+        self.batches(self.batches().plus(batch));
+        self.totalLoaves(TotalLoaves.of(self.totalLoaves().pieces() + batch.loaves().pieces()));
+    }
+} list Trays;
+
+repository TrayRepository for Tray {}
+
+service TrayMath behavior {
+    public int sum(Tray tray) java {
+        int total = 0;
+        for (var batch : tray.batches().asList()) {
+            total += batch.loaves().pieces();
+        }
+        return total;
+    }
+}
+
+usecase LoadBatchOntoTray(TrayId trayId, BreadKind kind, Loaves loaves) returns BatchId
+uses TrayRepository trays
+behavior {
+    execute java {
+        var tray = self.trays().byId(trayId);
+        var batch = TrayBatch.create(kind, loaves);
+        tray.loadOnto(batch);
+        self.trays().save(tray);
+        return batch.id();
+    }
+}

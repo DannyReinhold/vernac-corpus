@@ -1,0 +1,19 @@
+namespace orchard.crates;
+
+suite CrateRules {
+    scenario accumulatesTotals {
+        given a = Crate(CrateFruits(), TotalPieces(0));
+        when a.pack(CrateFruit(FruitKind("PEAR-4"), Pieces(4)));
+        when a.pack(CrateFruit(FruitKind("PEAR-4"), Pieces(6)));
+        expect (a totalPieces pieces == 10);
+    }
+
+    scenario startsEmpty {
+        given a = Crate(CrateFruits(), TotalPieces(0));
+        expect (a totalPieces pieces == 0);
+    }
+
+    scenario rejectsZeroPieces {
+        expect Pieces(0) is invalid;
+    }
+}

@@ -1,0 +1,49 @@
+namespace station.platforms;
+
+id PlatformId;
+id UnitId;
+
+value UnitCode(String) validates {
+    require !(self string isBlank) else BlankUnitCode.
+};
+
+value Cars(int pieces) validates {
+    require (self pieces >= 1) else NonPositiveCars.
+};
+
+value TotalCars(int pieces) validates {
+    require (self pieces >= 0) else NegativeTotal.
+};
+
+entity PlatformUnit[UnitId](UnitCode code, Cars cars) list PlatformUnits;
+
+aggregate Platform[PlatformId](mut PlatformUnits units, mut TotalCars totalCars) behavior {
+    modify void assign(PlatformUnit unit) java {
+        self.units(self.units().plus(unit));
+        self.totalCars(TotalCars.of(self.totalCars().pieces() + unit.cars().pieces()));
+    }
+} list Platforms;
+
+repository PlatformRepository for Platform {}
+
+service PlatformMath behavior {
+    public int sum(Platform platform) java {
+        int total = 0;
+        for (var unit : platform.units().asList()) {
+            total += unit.cars().pieces();
+        }
+        return total;
+    }
+}
+
+usecase AssignUnit(PlatformId platformId, UnitCode code, Cars cars) returns UnitId
+uses PlatformRepository platforms
+behavior {
+    execute java {
+        var platform = self.platforms().byId(platformId);
+        var unit = PlatformUnit.create(code, cars);
+        platform.assign(unit);
+        self.platforms().save(platform);
+        return unit.id();
+    }
+}

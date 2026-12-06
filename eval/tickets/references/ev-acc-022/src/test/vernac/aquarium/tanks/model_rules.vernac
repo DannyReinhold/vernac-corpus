@@ -1,0 +1,19 @@
+namespace aquarium.tanks;
+
+suite TankRules {
+    scenario addsFish {
+        given a = Tank(TankFishList(), FishCount(0));
+        when a.addFish(TankFish(SpeciesName("Clownfish pair")));
+        when a.addFish(TankFish(SpeciesName("Cleanup crew")));
+        expect (a fishCount total == 2);
+    }
+
+    scenario startsEmpty {
+        given a = Tank(TankFishList(), FishCount(0));
+        expect (a fishCount total == 0);
+    }
+
+    scenario rejectsBlankSpeciesName {
+        expect SpeciesName(" ") is invalid;
+    }
+}
