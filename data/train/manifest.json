@@ -1,8 +1,8 @@
 {
-  "version": "2.2.0-language-coverage",
+  "version": "2.3.0-task-kind-gate",
   "generated": "2026-12-06",
   "vernac_version": "1.0.0",
-  "provenance": "Real Vernac 1.0.0 outputs captured 2026-12-06 on the build host; worker-run tool_result contents are unmodified CLI captures. The three reference runs are complete real MCP warm sessions (session transcripts in data/reference/runs/), the Flyway reference additionally verified against a disposable PostgreSQL 16 database. The four language-coverage worker runs are complete real MCP warm sessions with transcripts in data/evidence/seed2/.",
+  "provenance": "Real Vernac 1.0.0 outputs captured 2026-12-06 on the build host; worker-run tool_result contents are unmodified CLI captures. The three reference runs are complete real MCP warm sessions (session transcripts in data/reference/runs/), the Flyway reference additionally verified against a disposable PostgreSQL 16 database. The four language-coverage worker runs are complete real MCP warm sessions with transcripts in data/evidence/seed2/. Corpus review 2 (2026-12-06, commit ef1eef0): all 27 pre-staged worker runs were individually audited and reframed as honest runs over an existing saved model (16 verification, 9 diagnosis, 2 escalation); no run claims an unrecorded edit anymore. ref-mig-001 was re-verified with real Flyway OSS 10.22.0.",
   "composition": {
     "exercises": {
       "syntax": 49,
@@ -12,11 +12,10 @@
       "total": 120
     },
     "worker_runs": {
-      "direct": 12,
-      "correction": 9,
+      "verification": 16,
+      "diagnosis": 9,
       "escalation": 2,
-      "persistence_upgrade": 7,
-      "language_coverage": 4,
+      "persistence_excluded": 7,
       "total": 34
     },
     "reference_runs": {
@@ -39,7 +38,9 @@
     "describes": "18 real CLI symbol describes consolidated in data/evidence/describes.json; 8 more real describes captured inside the seed2 MCP sessions",
     "reference_runs": "3 reference runs executed end-to-end as real single warm MCP sessions on 2026-12-06; each records the real tool traffic and an acceptance that failed before the change and passed after it; ref-mig-001 additionally verified the migration against a seeded disposable PostgreSQL database",
     "language_coverage_runs": "wr-tr-0031..wr-tr-0034 executed end-to-end as real single warm MCP sessions on 2026-12-06; each batches two describe_symbol reads in one turn, checks the saved model and runs every listed scenario (all PASSED)",
-    "not_executed": "jdbc/tools/ddd drills are decision drills without an executable model target (marked not_applicable)"
+    "not_executed": "jdbc/tools/ddd drills are decision drills without an executable model target (marked not_applicable)",
+    "reclassification_2026_12_06": "All 27 exported worker runs were reframed as work on an existing model after the corpus review found change tickets implemented by pre-staged solutions with patch hand-over claims (example wr-tr-0001). The final train-target responses no longer claim patches; the honest activities (verification/diagnosis/escalation) now match ticket, responses and real outputs.",
+    "flyway_acceptance": "ref-mig-001 re-verified with real Flyway OSS 10.22.0 on a disposable PostgreSQL 16: V1 migrate+validate, seed rows inserted separately, 1000 rejected pre-upgrade, V2 migrate+validate, flyway_schema_history shows both migrations success, old rows preserved, 1000 accepted, 1001 rejected (data/reference/runs/ref-mig-001/db/flyway-transcript.txt, replay: db/replay-flyway.sh)"
   },
   "sft_export": {
     "approved_runs": 27,
@@ -55,9 +56,20 @@
     ],
     "exclusion_reason": "persistence-upgrade runs: the ticketed model change was never applied in the run; the embedded outputs verify only the unmodified seed solution (corpus review 2026-12-06, finding 1). They stay in the corpus marked sft_export=false / execution=unverified_change for transparency.",
     "approved_reference_runs": 3,
-    "gate": "harness/export_sft.py (blocks unverified records, invalid references and zero-scenario runs); harness/validate.py checks run ids, solution_ref existence and replay provenance"
+    "gate": "harness/export_sft.py v2 (task-kind aware): blocks change tickets without a recorded in-session edit and without before/after acceptance; verification/diagnosis/escalation runs must contain no edit steps; full-Flyway tickets require flyway_verified evidence. Regression test harness/test_export_gate.py proves the pre-review wr-tr-0001 (change ticket, pre-staged) is rejected.",
+    "exported_by_task_kind": {
+      "verification": 16,
+      "diagnosis": 9,
+      "escalation": 2
+    }
   },
-  "honesty_gate": "passed: no synthetic tool outputs; every tool_result is a captured CLI output or an explicitly marked human-side escalation response; insufficiently verified runs are excluded from the SFT export instead of being passed off as verified",
+  "honesty_gate": "passed (re-audited 2026-12-06): no synthetic tool outputs; every tool_result is a captured CLI output or an explicitly marked human-side escalation response; no run claims edits it did not record; change tickets without recorded edits and insufficiently verified runs are excluded from the SFT export",
   "multi_read_turns": "every worker run batches its read operations (describe_symbol x2) in a single turn, mirroring the Axiomant multi-read guidance",
-  "language_coverage": "the seed2 pack trains previously uncovered Vernac language features: entity declarations inside aggregates (entity + list + mut collection), service behavior with collection computation, recorded events with synchronous and deferred listeners, permission types, roles, requires all authorization and ubiquitous-language terms. Known remaining gaps documented in docs/training-plan.md: views/mvc and postgres profiles, suite test configurations (using fixtures) and event-emission assertions inside scenarios (requires a suite test configuration outside the domain profile)."
+  "language_coverage": "the seed2 pack trains previously uncovered Vernac language features: entity declarations inside aggregates (entity + list + mut collection), service behavior with collection computation, recorded events with synchronous and deferred listeners, permission types, roles, requires all authorization and ubiquitous-language terms. Known remaining gaps documented in docs/training-plan.md: views/mvc and postgres profiles, suite test configurations (using fixtures) and event-emission assertions inside scenarios (requires a suite test configuration outside the domain profile).",
+  "task_kinds": {
+    "verification": "the run verifies an already-present saved implementation: ticket, trained responses and real tool outputs all describe work on an existing model (describes, check, scenarios); no in-session edits, no patch hand-over claim.",
+    "diagnosis": "the run triages a reported failure: real ERROR diagnostics from the shared check, root-cause statement, then verification that the saved state no longer reproduces the failure.",
+    "escalation": "the run resolves a genuinely open decision human-side (marked as such) and verifies the saved model.",
+    "change": "a ticketed implementation/repair/migration: requires a reproducible start, a RECORDED in-session edit (apply_edits/apply_checked), the resulting patch reference and a before/after acceptance. Currently the three reference runs ref-warm-001, ref-fix-001, ref-mig-001."
+  }
 }
