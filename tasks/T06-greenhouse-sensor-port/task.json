@@ -17,9 +17,23 @@
   "checks": {
     "compile": true,
     "daemon_green": true,
-    "scenario_ids": []
+    "scenario_ids": [
+      "greenhouse.climate.ClimateRules.rejectsBelowSensorRange",
+      "greenhouse.climate.ClimateRules.acceptsReading"
+    ]
   },
   "solution_ref": "solutions/T06-greenhouse-sensor-port/",
-  "daemon_verified": false,
-  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented greenhouse domain; no real data." }
+  "daemon_verified": true,
+  "anonymization_review": {
+    "status": "passed",
+    "reviewer": "Danny Reinhold",
+    "date": "2026-12-06",
+    "notes": "Invented greenhouse domain; no real data."
+  },
+  "daemon_verification": {
+    "date": "2026-12-06",
+    "method": "Vernac 1.0.0 ScenarioCli (check + test) executed against the real CLI on the build host",
+    "result": "workspace compiles, all listed scenarios PASSED"
+  },
+  "verification_notes": "Port, java-uses adapter and configuration wiring verified by real 1.0.0 compile (green). Scenarios cover the Celsius value object (2/2 PASSED); the port result itself is not observable in a plain domain-profile scenario."
 }

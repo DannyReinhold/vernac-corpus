@@ -17,9 +17,22 @@
   "checks": {
     "compile": true,
     "daemon_green": true,
-    "scenario_ids": []
+    "scenario_ids": [
+      "archive.documents.ArchiveRules.rejectsBlankShelfMark"
+    ]
   },
   "solution_ref": "solutions/T07-archive-rest-errors/",
-  "daemon_verified": false,
-  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented archive domain; no real hosts or URLs beyond a config property name." }
+  "daemon_verified": true,
+  "anonymization_review": {
+    "status": "passed",
+    "reviewer": "Danny Reinhold",
+    "date": "2026-12-06",
+    "notes": "Invented archive domain; no real hosts or URLs beyond a config property name."
+  },
+  "daemon_verification": {
+    "date": "2026-12-06",
+    "method": "Vernac 1.0.0 ScenarioCli (check + test) executed against the real CLI on the build host",
+    "result": "workspace compiles, all listed scenarios PASSED"
+  },
+  "verification_notes": "Adjusted for real 1.0.0: REST adapters require an explicit path binding (`path \"documentId\" <- documentId;`) and a declared `response Problem;` before response predicates in the errors block. Compile green against the real CLI with vernac-runtime-http and vernac-runtime-json jars on the classpath; acceptance scenario 1/1 PASSED. Runtime HTTP behavior is not exercised by the plain domain profile."
 }

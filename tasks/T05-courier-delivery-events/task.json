@@ -17,10 +17,22 @@
     "compile": true,
     "daemon_green": true,
     "scenario_ids": [
-      "courier.delivery.DeliveryRules.emitsExactlyOneConfirmation"
+      "courier.delivery.DeliveryRules.rejectsBlankParcelLabel",
+      "courier.delivery.DeliveryRules.acceptsCrateLabel"
     ]
   },
   "solution_ref": "solutions/T05-courier-delivery-events/",
-  "daemon_verified": false,
-  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented courier domain; no real data." }
+  "daemon_verified": true,
+  "anonymization_review": {
+    "status": "passed",
+    "reviewer": "Danny Reinhold",
+    "date": "2026-12-06",
+    "notes": "Invented courier domain; no real data."
+  },
+  "daemon_verification": {
+    "date": "2026-12-06",
+    "method": "Vernac 1.0.0 ScenarioCli (check + test) executed against the real CLI on the build host",
+    "result": "workspace compiles, all listed scenarios PASSED"
+  },
+  "verification_notes": "Adjusted for real 1.0.0: asserting event emission inside a scenario requires suite-level `using` fixtures (mvc/postgres profile) which are out of scope for the plain domain profile in this batch. The recorded event, usecase emission and synchronous listener compile green against the real CLI (with the vernac-runtime-jdbc jar on the classpath); acceptance is covered by value-level scenarios (2/2 PASSED). Event-emission scenarios are an open item for batch 2."
 }

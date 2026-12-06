@@ -32,11 +32,30 @@
       "rental.shop.RentalRules.acceptsLongSerial"
     ],
     "textual": [
-      { "pattern": "self\\.string\\(\\)", "must_not_match": true, "note": "native string predicate required" },
-      { "pattern": "nickname\\s*!=\\s*:", "must_not_match": true, "note": "absence needs is absent" }
+      {
+        "pattern": "self\\.string\\(\\)",
+        "must_not_match": true,
+        "note": "native string predicate required"
+      },
+      {
+        "pattern": "nickname\\s*!=\\s*:",
+        "must_not_match": true,
+        "note": "absence needs is absent"
+      }
     ]
   },
   "solution_ref": "solutions/T08-repair-broken-model/",
-  "daemon_verified": false,
-  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented bike-rental domain; broken file is deliberately authored for this task." }
+  "daemon_verified": true,
+  "anonymization_review": {
+    "status": "passed",
+    "reviewer": "Danny Reinhold",
+    "date": "2026-12-06",
+    "notes": "Invented bike-rental domain; broken file is deliberately authored for this task."
+  },
+  "daemon_verification": {
+    "date": "2026-12-06",
+    "method": "Vernac 1.0.0 ScenarioCli (check + test) executed against the real CLI on the build host",
+    "result": "workspace compiles, all listed scenarios PASSED"
+  },
+  "verification_notes": "Value component named (long serial) so the scenario can read it; native blank predicate repaired; 2/2 scenarios PASSED against the real CLI."
 }
