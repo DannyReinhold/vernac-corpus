@@ -1,8 +1,8 @@
 {
   "name": "qwen4-base-short",
   "context": "contexts/short.md",
-  "base_url": "http://localhost:8000/v1",
-  "model": "qwen4-35b-a3b",
+  "base_url": "https://openrouter.ai/api/v1",
+  "model": "qwen/qwen4-35b-a3b",
   "api_key_env": "OPENAI_API_KEY",
   "temperature": 0.2,
   "max_tokens": 4096,
@@ -11,5 +11,7 @@
     "check": "docker run --rm -v /home/danny/vibe/vernac-1.0.0/vernac-1.0.0/lib:/vlib:ro -v /home/danny/vibe/vc-libs:/vcx:ro -v {ws}:/w -w /w eclipse-temurin:25-jdk java -cp \"/vlib/*:/vcx/*\" org.vernac.compiler.pipeline.ScenarioCli check /w domain",
     "test": "docker run --rm -v /home/danny/vibe/vernac-1.0.0/vernac-1.0.0/lib:/vlib:ro -v /home/danny/vibe/vc-libs:/vcx:ro -v {ws}:/w -w /w eclipse-temurin:25-jdk java -cp \"/vlib/*:/vcx/*\" org.vernac.compiler.pipeline.ScenarioCli test /w domain"
   },
-  "workspace_root": "/home/danny/vibe/vc-eval/tmp-ws"
+  "workspace_root": "/home/danny/vibe/vc-eval/tmp-ws",
+  "api_key_file": "/home/danny/vibe/vc-eval/secrets/openrouter.env",
+  "api_key_var": "OPENROUTER_API_KEY"
 }

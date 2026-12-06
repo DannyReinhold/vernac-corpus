@@ -45,6 +45,21 @@ def reference_files(refdir):
                 files[rel] = f.read()
     return files
 
+def load_api_key(cfg):
+    key = load_api_key(cfg)
+    f = cfg.get("api_key_file")
+    if f and not key:
+        want = cfg.get("api_key_var", "OPENROUTER_API_KEY")
+        try:
+            for line in open(f):
+                if "=" in line:
+                    k, v = line.strip().split("=", 1)
+                    if k == want:
+                        return v
+        except OSError:
+            pass
+    return key
+
 def live_answer(cfg, context, ticket_text):
     body = {
         "model": cfg["model"],
