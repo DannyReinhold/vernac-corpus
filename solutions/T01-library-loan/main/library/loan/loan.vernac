@@ -1,0 +1,19 @@
+namespace library.loan;
+
+id LoanId;
+
+value BookTitle(String) validates {
+    require !(self string isBlank) else BlankTitle.
+};
+
+value LoanStatus = OPEN | RETURNED | LOST;
+
+aggregate Loan[LoanId](BookTitle title, mut LoanStatus status) behavior {
+    modify void markReturned() vernac {
+        self status = LoanStatus RETURNED.
+    }
+
+    modify void markLost() vernac {
+        self status = LoanStatus LOST.
+    }
+};

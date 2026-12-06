@@ -1,0 +1,36 @@
+namespace hiking.trails;
+
+id TrailId;
+
+value TrailName(String) validates {
+    require !(self string isBlank) else BlankTrailName.
+};
+
+value LengthKm(int) validates {
+    require (self lengthKm >= 1) else NonPositiveLength.
+};
+
+value TrailStatus = DRAFT | OPEN | CLOSED;
+
+aggregate Trail[TrailId](TrailName name, TrailName? alternateName, LengthKm lengthKm, TrailStatus status)
+    list Trails;
+
+repository TrailRepository for Trail {
+    find Trails byStatus(TrailStatus status)
+        where status = :status order by name;
+
+    find Trails inLengthRange(LengthKm minimum, LengthKm maximum)
+        where lengthKm >= :minimum and lengthKm < :maximum order by lengthKm desc;
+
+    find Trails withoutAlternateName()
+        where alternateName is absent order by name;
+
+    find Trails recentlyCreated(Instant cutoff)
+        where createdAt > :cutoff order by createdAt desc;
+
+    find Trails longerThan(LengthKm? minimum)
+        where (minimum when present and lengthKm > :minimum) order by lengthKm desc;
+
+    find Trail? uniquelyNamed(TrailName name)
+        where name = :name;
+}
