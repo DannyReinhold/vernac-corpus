@@ -1,0 +1,42 @@
+{
+  "id": "T08-repair-broken-model",
+  "title": "Repair a rental-shop model that fails to compile and test",
+  "difficulty": "hard",
+  "category": "error-recovery",
+  "split": "dev",
+  "vernac_version": "1.0.0",
+  "domain": "bike rental",
+  "prompt": "The following rental-shop model was written by a model with sloppy Vernac habits: it does not compile and its scenarios are wrong. Working only from the daemon's diagnostics (compile, then scenario run), fix the model until `mvnw clean test` is green. Do not redesign it: keep the same types, names and intent. The provided files are in `provided_files` (rental.vernac under src/main, rental_rules.vernac under src/test). Expected outcome: blank model names rejected, query results ordered by name, bikes without a nickname found via absence, and a long serial number accepted.",
+  "requirements": [
+    "Blank-model validation uses the native string predicate (`self string isBlank`), not a Java call.",
+    "The aggregate declares `list Bikes` and the name query uses `order by name`.",
+    "Bikes without a nickname are found with `nickname is absent`, not a comparison.",
+    "SerialNumber is a long value; the scenario uses a long literal with the L suffix.",
+    "All required scenario IDs pass against the daemon."
+  ],
+  "provided_files": [
+    {
+      "path": "src/main/vernac/rental/shop/rental.vernac",
+      "content": "namespace rental.shop;\n\nid BikeId;\n\nvalue ModelName(String) validates {\n    require !self.string().isBlank() else BlankModelName.\n};\n\nvalue SerialNumber(long);\n\nvalue Nickname(String);\n\nvalue RentalState = AVAILABLE | RENTED | RETIRED;\n\naggregate Bike[BikeId](ModelName modelName, Nickname? nickname, SerialNumber serialNumber, mut RentalState rentalState);\n\nrepository BikeRepository for Bike {\n    find Bikes byState(RentalState rentalState)\n        where rentalState = :rentalState order by modelName;\n\n    find Bikes withoutNickname()\n        where nickname != :nickname order by modelName;\n}\n"
+    },
+    {
+      "path": "src/test/vernac/rental/shop/rental_rules.vernac",
+      "content": "namespace rental.shop;\n\nsuite RentalRules {\n    scenario rejectsBlankModelName {\n        expect ModelName(\" \") is invalid;\n    }\n\n    scenario acceptsLongSerial {\n        given serial = SerialNumber(2500000000);\n        expect serial.serialNumber equals 2500000000L;\n    }\n}\n"
+    }
+  ],
+  "checks": {
+    "compile": true,
+    "daemon_green": true,
+    "scenario_ids": [
+      "rental.shop.RentalRules.rejectsBlankModelName",
+      "rental.shop.RentalRules.acceptsLongSerial"
+    ],
+    "textual": [
+      { "pattern": "self\\.string\\(\\)", "must_not_match": true, "note": "native string predicate required" },
+      { "pattern": "nickname\\s*!=\\s*:", "must_not_match": true, "note": "absence needs is absent" }
+    ]
+  },
+  "solution_ref": "solutions/T08-repair-broken-model/",
+  "daemon_verified": false,
+  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented bike-rental domain; broken file is deliberately authored for this task." }
+}

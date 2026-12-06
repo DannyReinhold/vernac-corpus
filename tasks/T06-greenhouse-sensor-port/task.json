@@ -1,0 +1,25 @@
+{
+  "id": "T06-greenhouse-sensor-port",
+  "title": "Wrap a Java sensor behind a domain port with configuration",
+  "difficulty": "hard",
+  "category": "ports-adapters",
+  "split": "test",
+  "vernac_version": "1.0.0",
+  "domain": "greenhouse",
+  "prompt": "A greenhouse reads temperature from a technical sensor. Model the capability as a domain port: value Celsius(int tenths), port TemperatureSensor { Celsius current(); }. Implement it with a Java-backed adapter GreenhouseThermometer that reads a java.time.Clock via `java uses` and a configuration property `greenhouse.sensor.offset-tenths` (int). Then add a usecase ReadTemperature() returns Celsius that uses the port. Domain types only at the port boundary; no entities as payloads; the offset must be applied in the adapter, not in the usecase.",
+  "requirements": [
+    "Port parameters and results are Vernac values (Celsius), never raw Java types.",
+    "Adapter declares the Clock dependency via `java uses` and offset via `configuration`.",
+    "Adapter body is inline Java (`public Celsius current() java`).",
+    "usecase ReadTemperature uses TemperatureSensor and returns the port result unchanged.",
+    "No Spring annotations in the Vernac source; wiring stays generated."
+  ],
+  "checks": {
+    "compile": true,
+    "daemon_green": true,
+    "scenario_ids": []
+  },
+  "solution_ref": "solutions/T06-greenhouse-sensor-port/",
+  "daemon_verified": false,
+  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented greenhouse domain; no real data." }
+}

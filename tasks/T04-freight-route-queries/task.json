@@ -1,0 +1,32 @@
+{
+  "id": "T04-freight-route-queries",
+  "title": "Write repository queries with ordering, absence and optional parameters",
+  "difficulty": "medium",
+  "category": "repository-queries",
+  "split": "dev",
+  "vernac_version": "1.0.0",
+  "domain": "hiking trails",
+  "prompt": "Model hiking trails as an aggregate Trail[TrailId](TrailName name, TrailName? alternateName, LengthKm lengthKm, TrailStatus status) with a declared list, plus a TrailRepository. Implement queries: (1) all trails of a given status ordered by name, (2) trails in a length range ordered by length descending, (3) trails without an alternate name, (4) trails ordered by creation, and (5) a single optional-match query for a trail with a given name. Also add one query with an optional LengthKm? parameter that only filters when the parameter is present. Ordering requires the declared list; absence must be expressed with is absent, never with a comparison against a value.",
+  "requirements": [
+    "Aggregate declares `list Trails` so queries can order results.",
+    "Range query uses >= and < on LengthKm.",
+    "Missing alternateName uses `alternateName is absent`, not `!= :parameter`.",
+    "Optional parameter query guards each predicate with `when present`.",
+    "Single-result query returns Trail? and does not claim uniqueness."
+  ],
+  "forbidden": [
+    "comparing an absent field with = or != instead of `is absent`",
+    "order by without a declared list"
+  ],
+  "checks": {
+    "compile": true,
+    "daemon_green": true,
+    "scenario_ids": [],
+    "textual": [
+      { "pattern": "reference\\s*!=\\s*:reference", "must_not_match": true, "note": "absence must use is absent" }
+    ]
+  },
+  "solution_ref": "solutions/T04-freight-route-queries/",
+  "daemon_verified": false,
+  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented hiking domain; no real data." }
+}

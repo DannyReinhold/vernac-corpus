@@ -1,0 +1,28 @@
+{
+  "id": "T03-bike-fleet-transitions",
+  "title": "Enforce a cross-field capacity invariant on a cargo container",
+  "difficulty": "medium",
+  "category": "behavior-policy",
+  "split": "train",
+  "vernac_version": "1.0.0",
+  "domain": "freight",
+  "prompt": "A freight container has a fixed capacity in kilograms and a declared load. The load may be re-declared at any time, but a declared load above the capacity must be rejected with the code Overloaded. Model Container with native Vernac behavior and an aggregate-level validation, and prove the policy with scenarios: an overload is rejected with Overloaded, a load within capacity is accepted, and the capacity itself must be positive.",
+  "requirements": [
+    "value Mass(int) rejects zero and negative values (code NonPositiveMass).",
+    "aggregate Container[ContainerId](Mass capacity, mut Mass declaredLoad) with a validation that rejects declaredLoad above capacity with code Overloaded.",
+    "Behavior declareLoad(Mass) is modify void, native Vernac, no Java.",
+    "Scenarios: overload rejected with Overloaded, load within capacity accepted, invalid capacity rejected at construction."
+  ],
+  "checks": {
+    "compile": true,
+    "daemon_green": true,
+    "scenario_ids": [
+      "freight.container.ContainerRules.rejectsOverload",
+      "freight.container.ContainerRules.acceptsWithinCapacity",
+      "freight.container.ContainerRules.rejectsInvalidCapacity"
+    ]
+  },
+  "solution_ref": "solutions/T03-bike-fleet-transitions/",
+  "daemon_verified": false,
+  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented freight domain; no real data." }
+}

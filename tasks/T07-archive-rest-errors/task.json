@@ -1,0 +1,25 @@
+{
+  "id": "T07-archive-rest-errors",
+  "title": "Translate a remote archive's failures declaratively",
+  "difficulty": "hard",
+  "category": "declarative-errors",
+  "split": "test",
+  "vernac_version": "1.0.0",
+  "domain": "archive",
+  "prompt": "An archiving service exposes an HTTP API. Model a port Archive { DocumentId? lookup(); void purge(); } with an HTTP adapter and full declarative error translation: 422 with code \"SEALED\" is a business rejection SealedDocument; 409 without a reason field is a business rejection MissingReason; 429 with attempts >= 2 is a remote RATE_LIMITED failure; 401 is a local AUTHENTICATION failure; 404 on lookup yields an absent result; everything else falls back to the default rule. Business rejections must use a declared enum value, never an invented string. First matching rule wins; keep the rules in this priority order.",
+  "requirements": [
+    "Rejection enum declared in Vernac (SealedDocument, MissingReason).",
+    "schemas for the success payload and the problem body, with optional fields.",
+    "mapping from payload to a domain value.",
+    "errors block: reject rules before technical fail rules; otherwise default.",
+    "on 404 absent only on the optional lookup; purge has no absent result."
+  ],
+  "checks": {
+    "compile": true,
+    "daemon_green": true,
+    "scenario_ids": []
+  },
+  "solution_ref": "solutions/T07-archive-rest-errors/",
+  "daemon_verified": false,
+  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented archive domain; no real hosts or URLs beyond a config property name." }
+}

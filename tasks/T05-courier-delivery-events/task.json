@@ -1,0 +1,26 @@
+{
+  "id": "T05-courier-delivery-events",
+  "title": "Publish a domain event for a completed courier delivery",
+  "difficulty": "medium",
+  "category": "events",
+  "split": "train",
+  "vernac_version": "1.0.0",
+  "domain": "courier",
+  "prompt": "When a courier delivery is confirmed, the fact must be recorded as a domain event and observed synchronously by a statistics listener in the same transaction. Model: value ParcelLabel, id DeliveryId, recorded event DeliveryConfirmed(DeliveryId, ParcelLabel), usecase ConfirmDelivery(DeliveryId, ParcelLabel) that emits the event, and a synchronous listener CountConfirmedDelivery on DeliveryConfirmed with a native execute body that records the occurrence counter (a test-scoped Java bean is acceptable; keep the Vernac part pure). Prove with a scenario that invoking the usecase emits exactly one DeliveryConfirmed with the expected deliveryId.",
+  "requirements": [
+    "recorded event DeliveryConfirmed(DeliveryId, ParcelLabel).",
+    "usecase ConfirmDelivery emits the event in `execute vernac`.",
+    "synchronous listener runs in the same transaction (no deferred listener).",
+    "Scenario asserts `expect emitted DeliveryConfirmed with deliveryId equals id count 1;`."
+  ],
+  "checks": {
+    "compile": true,
+    "daemon_green": true,
+    "scenario_ids": [
+      "courier.delivery.DeliveryRules.emitsExactlyOneConfirmation"
+    ]
+  },
+  "solution_ref": "solutions/T05-courier-delivery-events/",
+  "daemon_verified": false,
+  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented courier domain; no real data." }
+}

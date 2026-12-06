@@ -1,0 +1,29 @@
+{
+  "id": "T01-library-loan",
+  "title": "Model a library loan with validated titles and status transitions",
+  "difficulty": "easy",
+  "category": "domain-modeling",
+  "split": "train",
+  "vernac_version": "1.0.0",
+  "domain": "library",
+  "prompt": "Model a small library loan domain in Vernac. A BookTitle must never be blank. A Loan starts OPEN, can be marked RETURNED or LOST, and the same terminal states must not be reachable twice from themselves. Write the domain model and a scenario suite covering a happy path, a blank-title rejection, and each transition. Use only the domain profile (no Spring context needed).",
+  "requirements": [
+    "Value object BookTitle(String) rejects blank and whitespace-only text with rejection code BlankTitle.",
+    "Enum LoanStatus = OPEN | RETURNED | LOST.",
+    "Aggregate Loan[LoanId](BookTitle title, mut LoanStatus status) with behaviors markReturned() and markLost().",
+    "Behaviors are modify void, written natively in Vernac (no Java).",
+    "Scenario suite covers: open->returned, open->lost, and Title(\" \") is invalid."
+  ],
+  "checks": {
+    "compile": true,
+    "daemon_green": true,
+    "scenario_ids": [
+      "library.loan.LoanLifecycle.returnsAnOpenLoan",
+      "library.loan.LoanLifecycle.losesAnOpenLoan",
+      "library.loan.LoanLifecycle.rejectsBlankTitle"
+    ]
+  },
+  "solution_ref": "solutions/T01-library-loan/",
+  "daemon_verified": false,
+  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented library domain; no real data." }
+}

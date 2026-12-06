@@ -1,0 +1,31 @@
+{
+  "id": "T02-price-validation",
+  "title": "Design value objects with real invariants for a farm-stand price list",
+  "difficulty": "easy",
+  "category": "validation",
+  "split": "dev",
+  "vernac_version": "1.0.0",
+  "domain": "farm stand",
+  "prompt": "A farm stand prices produce in whole cents. Model PriceCents (never negative, never zero), Quantity (1 to 500), and a Produce enum (APPLE, PEAR, PLUM). Write the value objects with native Vernac validation and a scenario suite proving each invariant rejects at least one invalid input, plus one valid construction.",
+  "requirements": [
+    "PriceCents(int) rejects negative and zero values with distinct rejection codes.",
+    "Quantity(int) rejects values below 1 and above 500.",
+    "value Produce = APPLE | PEAR | PLUM.",
+    "All validations are native (require ... else CODE), no Java behavior.",
+    "Scenarios cover one invalid case per rule and one valid PriceCents construction."
+  ],
+  "checks": {
+    "compile": true,
+    "daemon_green": true,
+    "scenario_ids": [
+      "farm.pricing.PriceRules.rejectsNegativePrice",
+      "farm.pricing.PriceRules.rejectsZeroPrice",
+      "farm.pricing.PriceRules.rejectsSmallQuantity",
+      "farm.pricing.PriceRules.rejectsLargeQuantity",
+      "farm.pricing.PriceRules.acceptsValidPrice"
+    ]
+  },
+  "solution_ref": "solutions/T02-price-validation/",
+  "daemon_verified": false,
+  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented farm-stand domain; no real data." }
+}
