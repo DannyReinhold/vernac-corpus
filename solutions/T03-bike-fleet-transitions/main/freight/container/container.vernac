@@ -2,13 +2,13 @@ namespace freight.container;
 
 id ContainerId;
 
-value Mass(int) validates {
-    require (self mass >= 1) else NonPositiveMass.
+value Mass(int grams) validates {
+    require (self grams >= 1) else NonPositiveMass.
 };
 
 aggregate Container[ContainerId](Mass capacity, mut Mass declaredLoad)
     validates {
-        require (self declaredLoad <= self capacity) else Overloaded.
+        require (self declaredLoad grams) <= (self capacity grams) else Overloaded.
     }
     behavior {
         modify void declareLoad(Mass declaredLoad) vernac {

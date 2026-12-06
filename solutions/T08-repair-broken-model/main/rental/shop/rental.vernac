@@ -6,7 +6,7 @@ value ModelName(String) validates {
     require !(self string isBlank) else BlankModelName.
 };
 
-value SerialNumber(long);
+value SerialNumber(long serial);
 
 value Nickname(String);
 

@@ -7,6 +7,6 @@ suite RentalRules {
 
     scenario acceptsLongSerial {
         given serial = SerialNumber(2500000000L);
-        expect serial.serialNumber equals 2500000000L;
+        expect serial.serial equals 2500000000L;
     }
 }
