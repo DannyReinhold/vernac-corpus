@@ -1,0 +1,1 @@
+{"revision":0,"valid":false,"phase":"model","diagnostics":[{"location":{"sourceName":"/w/src/main/vernac/farm/pricing/pricing.vernac","line":4,"column":19},"message":"Unknown readable field 'cents'","severity":"ERROR","code":"vernac.native.expression","end":{"sourceName":"/w/src/main/vernac/farm/pricing/pricing.vernac","line":4,"column":24}}]}

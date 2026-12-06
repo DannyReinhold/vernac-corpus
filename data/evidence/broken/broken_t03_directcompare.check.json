@@ -1,0 +1,1 @@
+{"revision":0,"diagnostics":[{"location":{"sourceName":"/w/src/main/vernac/freight/container/container.vernac","line":11,"column":23},"message":"Expected a non-optional int","severity":"ERROR","code":"vernac.native.expression","end":{"sourceName":"/w/src/main/vernac/freight/container/container.vernac","line":11,"column":35}}],"phase":"model","valid":false}

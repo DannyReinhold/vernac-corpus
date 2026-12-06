@@ -1,0 +1,1 @@
+{"valid":false,"phase":"model","diagnostics":[{"location":{"sourceName":"/w/src/main/vernac/archive/documents/archive.vernac","line":23,"column":9},"message":"Missing REST path binding: documentId","severity":"ERROR","code":"vernac.model.error"}],"revision":0}
