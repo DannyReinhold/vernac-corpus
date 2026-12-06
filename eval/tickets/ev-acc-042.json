@@ -1,0 +1,26 @@
+{
+  "id": "ev-acc-042",
+  "kind": "repair",
+  "skill": "vo-bounds",
+  "ticket": "Workspace profile: domain.\nNamespace: exhibits.crowds.\nTask: The existing model is broken. A daemon check of the workspace currently fails: the checker reports a scenario that never asserts anything. Diagnose the defect, repair the model, and keep the public surface (names of aggregates, value objects, and required scenario ids) unchanged.\nFiles present in the workspace: src/main/vernac/exhibits/crowds/model.vernac, src/test/vernac/exhibits/crowds/model_rules.vernac.\nThe test suite must contain these scenario ids: acceptsTypicalGroupSize, rejectsBlankVisitorBadge, rejectsTooLargeGroupSize, rejectsTooSmallGroupSize.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}} containing the repaired files.",
+  "start": {
+    "files": {
+      "src/main/vernac/exhibits/crowds/model.vernac": "namespace exhibits.crowds;\n\nvalue VisitorBadge(String) validates {\n    require !(self string isBlank) else BlankVisitorBadge.\n};\n\nvalue GroupSize(int size) validates {\n    require (self size >= 1) else TooSmallGroupSize.\n    require (self size <= 30) else TooLargeGroupSize.\n};\n",
+      "src/test/vernac/exhibits/crowds/model_rules.vernac": "namespace exhibits.crowds;\n\nsuite CrowdRules {\n    scenario rejectsBlankVisitorBadge {\n            }\n\n    scenario rejectsTooSmallGroupSize {\n        expect GroupSize(0) is invalid;\n    }\n\n    scenario rejectsTooLargeGroupSize {\n        expect GroupSize(31) is invalid;\n    }\n\n    scenario acceptsTypicalGroupSize {\n        given c = GroupSize(15);\n        expect c.size equals 15;\n    }\n}\n"
+    }
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsTypicalGroupSize",
+      "rejectsBlankVisitorBadge",
+      "rejectsTooLargeGroupSize",
+      "rejectsTooSmallGroupSize"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

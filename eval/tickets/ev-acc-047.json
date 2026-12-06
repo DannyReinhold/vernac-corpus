@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-047",
+  "kind": "verification",
+  "skill": "vo-bounds",
+  "ticket": "Workspace profile: domain.\nTask: Inspect the existing model in the workspace and decide whether it is valid. A model is valid when the daemon check passes and every scenario in the test suite passes. Do not modify any file.\nRespond with a single JSON object of the form {\"verdict\": \"valid\"} or {\"verdict\": \"invalid\", \"root_cause\": \"<one sentence>\"}.",
+  "start": {
+    "files": {
+      "src/main/vernac/trails/gearing/model.vernac": "namespace trails.gearing;\n\nvalue GearLabel(String) validates {\n    require !(self string isBlank) else BlankGearLabel.\n};\n\nvalue CogTeeth(int teeth) validates {\n    require (self teeth >= 10) else TooSmallCogTeeth.\n    require (self teeth <= 52) else TooLargeCogTeeth.\n};\n",
+      "src/test/vernac/trails/gearing/model_rules.vernac": "namespace trails.gearing;\n\nsuite GearingRules {\n    scenario rejectsBlankGearLabel {\n        expect GearLabel(\" \") is invalid;\n    }\n\n    scenario rejectsTooSmallCogTeeth {\n        expect CogTeeth(9) is invalid;\n    }\n\n    scenario rejectsTooLargeCogTeeth {\n        expect CogTeeth(53) is invalid;\n    }\n\n    scenario acceptsTypicalCogTeeth {\n        given c = CogTeeth(32);\n        expect c.teeth equals 32;\n    }\n}\n"
+    }
+  },
+  "expected": {
+    "compile": null,
+    "scenario_ids": [],
+    "verdict": "valid"
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data. Valid model: check passes and all scenarios pass."
+  }
+}

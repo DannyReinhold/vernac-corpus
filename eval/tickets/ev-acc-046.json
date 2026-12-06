@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-046",
+  "kind": "verification",
+  "skill": "enum-lifecycle",
+  "ticket": "Workspace profile: domain.\nTask: Inspect the existing model in the workspace and decide whether it is valid. A model is valid when the daemon check passes and every scenario in the test suite passes. Do not modify any file.\nRespond with a single JSON object of the form {\"verdict\": \"valid\"} or {\"verdict\": \"invalid\", \"root_cause\": \"<one sentence>\"}.",
+  "start": {
+    "files": {
+      "src/main/vernac/festival/wristbands/model.vernac": "namespace festival.wristbands;\n\nid WristbandId;\n\nvalue HolderName(String) validates {\n    require !(self string isBlank) else BlankHolderName.\n};\n\nvalue BandStatus = ISSUED | SCANNED | VOIDED;\n\naggregate Wristband[WristbandId](HolderName name, mut BandStatus status) behavior {\n    modify void markScanned() vernac {\n        self status = BandStatus SCANNED.\n    }\n\n    modify void invalidate() vernac {\n        self status = BandStatus VOIDED.\n    }\n};\n",
+      "src/test/vernac/festival/wristbands/model_rules.vernac": "namespace festival.wristbands;\n\nsuite WristbandLifecycle {\n    scenario scansAnIssuedBand {\n        given a = Wristband(HolderName(\"Backstage crew band\"), BandStatus.ISSUED);\n        when a.markScanned();\n        expect a.status equals BandStatus.SCANNED;\n    }\n\n    scenario voidsAnIssuedBand {\n        given a = Wristband(HolderName(\"Photo pass band\"), BandStatus.ISSUED);\n        when a.invalidate();\n        expect a.status equals BandStatus.VOIDED;\n    }\n\n    scenario rejectsBlankHolderName {\n        expect HolderName(\" \") is invalid;\n    }\n}\n"
+    }
+  },
+  "expected": {
+    "compile": null,
+    "scenario_ids": [],
+    "verdict": "valid"
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data. Valid model: check passes and all scenarios pass."
+  }
+}

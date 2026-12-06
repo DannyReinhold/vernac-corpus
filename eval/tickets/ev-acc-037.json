@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-037",
+  "kind": "implementation",
+  "skill": "permissions-roles",
+  "ticket": "Workspace profile: domain.\nNamespace: customs.declaration.\nTask: Model customs declarations with authorization. Define a non-blank EntryCode value object, a ubiquitous-language term DeclarationReview, a DeclarationPermissions permission type with VIEW and SUBMIT, a CustomsOfficer role holding both permissions, a Declaration aggregate identified by DeclarationId and listed as Declarations with a DeclarationRepository, and a SubmitDeclaration usecase requiring both permissions on the declaration id and returning the id.\nProvide exactly these files:\n- src/main/vernac/customs/declaration/model.vernac\n- src/test/vernac/customs/declaration/model_rules.vernac\nThe test suite must contain these scenario ids: constructsDeclaration, rejectsBlankEntryCode.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "constructsDeclaration",
+      "rejectsBlankEntryCode"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

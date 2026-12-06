@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-049",
+  "kind": "verification",
+  "skill": "enum-lifecycle",
+  "ticket": "Workspace profile: domain.\nTask: Inspect the existing model in the workspace and decide whether it is valid. A model is valid when the daemon check passes and every scenario in the test suite passes. Do not modify any file.\nRespond with a single JSON object of the form {\"verdict\": \"valid\"} or {\"verdict\": \"invalid\", \"root_cause\": \"<one sentence>\"}.",
+  "start": {
+    "files": {
+      "src/main/vernac/museum/tours/model.vernac": "namespace museum.tours;\n\nid TourGroupId;\n\nvalue TourSubject(String) validates {\n    require !(self string isBlank) else BlankTourSubject.\n};\n\nvalue TourState = FORMING | STARTED | DISBANDED;\n\naggregate TourGroup[TourGroupId](TourSubject subject, TourState state) behavior {\n    modify void start() vernac {\n        self state = TourState STARTED.\n    }\n\n    modify void disband() vernac {\n        self state = TourState DISBANDED.\n    }\n};\n",
+      "src/test/vernac/museum/tours/model_rules.vernac": "namespace museum.tours;\n\nsuite TourGroupLifecycle {\n    scenario startsAFormingGroup {\n        given a = TourGroup(TourSubject(\"Bronze age gallery\"), TourState.FORMING);\n        when a.start();\n        expect a.state equals TourState.STARTED;\n    }\n\n    scenario disbandsAFormingGroup {\n        given a = TourGroup(TourSubject(\"Print studio visit\"), TourState.FORMING);\n        when a.disband();\n        expect a.state equals TourState.DISBANDED;\n    }\n\n    scenario rejectsBlankTourSubject {\n        expect TourSubject(\" \") is invalid;\n    }\n}\n"
+    }
+  },
+  "expected": {
+    "compile": null,
+    "scenario_ids": [],
+    "verdict": "invalid"
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data. Invalid: modify writes a non-mutable field."
+  }
+}

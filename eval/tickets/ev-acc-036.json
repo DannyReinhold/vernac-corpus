@@ -1,0 +1,20 @@
+{
+  "id": "ev-acc-036",
+  "kind": "implementation",
+  "skill": "rest-errors",
+  "ticket": "Workspace profile: domain.\nNamespace: press.clippings.\nTask: Model a REST client for a press clipping archive. Define a non-blank ShelfCode value object, a PressRejection enum with SEALED_CLIPPING and MISSING_BYLINE, a PressArchive port with lookup and purge, and a PressArchiveHttp adapter: GET /clippings/{id} with path binding, ClippingPayload response mapped to ShelfCode, absent on 404, and error handling that rejects 422/SEALED as SEALED_CLIPPING, rejects 409 with absent byline as MISSING_BYLINE, fails remote on 429 with attempts >= 2, fails local AUTHENTICATION on 401, otherwise default; plus DELETE /clippings failing remote on 409. Declare the ClippingPayload, PressProblem and PressMeta schemas and the mapping.\nProvide exactly these files:\n- src/main/vernac/press/clippings/model.vernac\n- src/test/vernac/press/clippings/model_rules.vernac\nThe test suite must contain these scenario ids: rejectsBlankShelfCode.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "rejectsBlankShelfCode"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

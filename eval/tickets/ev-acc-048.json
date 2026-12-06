@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-048",
+  "kind": "verification",
+  "skill": "entity-collections",
+  "ticket": "Workspace profile: domain.\nTask: Inspect the existing model in the workspace and decide whether it is valid. A model is valid when the daemon check passes and every scenario in the test suite passes. Do not modify any file.\nRespond with a single JSON object of the form {\"verdict\": \"valid\"} or {\"verdict\": \"invalid\", \"root_cause\": \"<one sentence>\"}.",
+  "start": {
+    "files": {
+      "src/main/vernac/radio/playlists/model.vernac": "namespace radio.playlists;\n\nid PlaylistId;\nid TrackId;\n\nvalue TrackName(String) validates {\n    require !(self string isBlank) else BlankTrackName.\n};\n\nvalue TrackCount(int total) validates {\n    require (self total >= 0) else NegativeTrackCount.\n};\n\nentity PlaylistTrack[TrackId](TrackName name) list PlaylistTracks;\n\naggregate Playlist[PlaylistId](mut PlaylistTracks tracks, mut TrackCount trackCount) behavior {\n    modify void addTrack(PlaylistTrack track) java {\n        self.tracks(self.tracks().plus(track));\n        self.trackCount(TrackCount.of(self.trackCount().total() + 1));\n    }\n} list Playlists;\n\nrepository PlaylistRepository for Playlist {}\n\nservice PlaylistInspection behavior {\n    public int count(Playlist playlist) java { return playlist.trackCount().total(); }\n}\n\nusecase AddPlaylistTrack(PlaylistId playlistId, TrackName name) returns (TrackId trackId, TrackName trackName)\nuses PlaylistRepository playlists\nbehavior {\n    execute java {\n        var playlist = self.playlists().byId(playlistId);\n        var track = PlaylistTrack.create(name);\n        playlist.addTrack(track);\n        self.playlists().save(playlist);\n        return Result.of(track.id(), track.name());\n    }\n}\n",
+      "src/test/vernac/radio/playlists/model_rules.vernac": "namespace radio.playlists;\n\nsuite PlaylistRules {\n    scenario addsTracks {\n        given a = Playlist(PlaylistTracks(), TrackCount(0));\n        when a.addTrack(PlaylistTrack(TrackName(\"Intro theme\")));\n        when a.addTrack(PlaylistTrack(TrackName(\"Closing theme\")));\n        expect (a trackCount total == 2);\n    }\n\n    scenario startsEmpty {\n        given a = Playlist(PlaylistTracks(), TrackCount(0));\n        expect (a trackCount total == 0);\n    }\n\n    scenario rejectsBlankTrackName {\n        expect TrackName(\" \") is invalid;\n    }\n}\n"
+    }
+  },
+  "expected": {
+    "compile": null,
+    "scenario_ids": [],
+    "verdict": "valid"
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data. Valid model: check passes and all scenarios pass."
+  }
+}

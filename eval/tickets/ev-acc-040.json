@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-040",
+  "kind": "implementation",
+  "skill": "permissions-roles",
+  "ticket": "Workspace profile: domain.\nNamespace: census.returns.\nTask: Model census returns with authorization. Define a non-blank ReturnCode value object, a ubiquitous-language term ReturnRelease, a ReturnPermissions permission type with VIEW and RELEASE, a CensusClerk role holding both permissions, a CensusReturn aggregate identified by ReturnId and listed as CensusReturns with a ReturnRepository, and a ReleaseReturn usecase requiring both permissions on the return id and returning the id.\nProvide exactly these files:\n- src/main/vernac/census/returns/model.vernac\n- src/test/vernac/census/returns/model_rules.vernac\nThe test suite must contain these scenario ids: constructsReturn, rejectsBlankReturnCode.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "constructsReturn",
+      "rejectsBlankReturnCode"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

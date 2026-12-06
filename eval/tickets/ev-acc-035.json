@@ -1,0 +1,20 @@
+{
+  "id": "ev-acc-035",
+  "kind": "implementation",
+  "skill": "rest-errors",
+  "ticket": "Workspace profile: domain.\nNamespace: vault.boxes.\nTask: Model a REST client for a deposit vault. Define a non-blank BoxCode value object, a VaultRejection enum with SEALED_BOX and MISSING_TOKEN, a Vault port with lookup and purge, and a VaultHttp adapter: GET /boxes/{id} with path binding, BoxPayload response mapped to BoxCode, absent on 404, and error handling that rejects 422/SEALED as SEALED_BOX, rejects 409 with absent token as MISSING_TOKEN, fails remote on 429 with attempts >= 2, fails local AUTHENTICATION on 401, otherwise default; plus DELETE /boxes failing remote on 409. Declare the BoxPayload, VaultProblem and VaultMeta schemas and the mapping.\nProvide exactly these files:\n- src/main/vernac/vault/boxes/model.vernac\n- src/test/vernac/vault/boxes/model_rules.vernac\nThe test suite must contain these scenario ids: rejectsBlankBoxCode.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "rejectsBlankBoxCode"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-039",
+  "kind": "implementation",
+  "skill": "permissions-roles",
+  "ticket": "Workspace profile: domain.\nNamespace: inspections.rounds.\nTask: Model inspection rounds with authorization. Define a non-blank RoundCode value object, a ubiquitous-language term RoundExport, a RoundPermissions permission type with VIEW and EXPORT, an Inspector role holding both permissions, a Round aggregate identified by RoundId and listed as Rounds with a RoundRepository, and an ExportRound usecase requiring both permissions on the round id and returning the id.\nProvide exactly these files:\n- src/main/vernac/inspections/rounds/model.vernac\n- src/test/vernac/inspections/rounds/model_rules.vernac\nThe test suite must contain these scenario ids: constructsRound, rejectsBlankRoundCode.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "constructsRound",
+      "rejectsBlankRoundCode"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

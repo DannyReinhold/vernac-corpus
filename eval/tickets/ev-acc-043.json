@@ -1,0 +1,26 @@
+{
+  "id": "ev-acc-043",
+  "kind": "repair",
+  "skill": "vo-bounds",
+  "ticket": "Workspace profile: domain.\nNamespace: rentals.gear.\nTask: The existing model is broken. A daemon check of the workspace currently fails: a validation references a component name that the value object does not declare. Diagnose the defect, repair the model, and keep the public surface (names of aggregates, value objects, and required scenario ids) unchanged.\nFiles present in the workspace: src/main/vernac/rentals/gear/model.vernac, src/test/vernac/rentals/gear/model_rules.vernac.\nThe test suite must contain these scenario ids: acceptsTypicalGearUnits, rejectsBlankGearTag, rejectsTooLargeGearUnits, rejectsTooSmallGearUnits.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}} containing the repaired files.",
+  "start": {
+    "files": {
+      "src/main/vernac/rentals/gear/model.vernac": "namespace rentals.gear;\n\nvalue GearTag(String) validates {\n    require !(self string isBlank) else BlankGearTag.\n};\n\nvalue GearUnits(int renamed) validates {\n    require (self units >= 1) else TooSmallGearUnits.\n    require (self units <= 99) else TooLargeGearUnits.\n};\n",
+      "src/test/vernac/rentals/gear/model_rules.vernac": "namespace rentals.gear;\n\nsuite GearRules {\n    scenario rejectsBlankGearTag {\n        expect GearTag(\" \") is invalid;\n    }\n\n    scenario rejectsTooSmallGearUnits {\n        expect GearUnits(0) is invalid;\n    }\n\n    scenario rejectsTooLargeGearUnits {\n        expect GearUnits(100) is invalid;\n    }\n\n    scenario acceptsTypicalGearUnits {\n        given c = GearUnits(20);\n        expect c.units equals 20;\n    }\n}\n"
+    }
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsTypicalGearUnits",
+      "rejectsBlankGearTag",
+      "rejectsTooLargeGearUnits",
+      "rejectsTooSmallGearUnits"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

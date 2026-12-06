@@ -1,0 +1,25 @@
+{
+  "id": "ev-acc-044",
+  "kind": "repair",
+  "skill": "enum-lifecycle",
+  "ticket": "Workspace profile: domain.\nNamespace: lessons.slots.\nTask: The existing model is broken. A daemon check of the workspace currently fails: a behavior assigns an enum value that the enum type does not declare. Diagnose the defect, repair the model, and keep the public surface (names of aggregates, value objects, and required scenario ids) unchanged.\nFiles present in the workspace: src/main/vernac/lessons/slots/model.vernac, src/test/vernac/lessons/slots/model_rules.vernac.\nThe test suite must contain these scenario ids: booksAFreeSlot, missesAFreeSlot, rejectsBlankLessonTopic.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}} containing the repaired files.",
+  "start": {
+    "files": {
+      "src/main/vernac/lessons/slots/model.vernac": "namespace lessons.slots;\n\nid SlotId;\n\nvalue LessonTopic(String) validates {\n    require !(self string isBlank) else BlankLessonTopic.\n};\n\nvalue SlotStatus = FREE | BOOKED | MISSED;\n\naggregate LessonSlot[SlotId](LessonTopic topic, mut SlotStatus status) behavior {\n    modify void book() vernac {\n        self status = SlotStatus UNDECLARED.\n    }\n\n    modify void markMissed() vernac {\n        self status = SlotStatus MISSED.\n    }\n};\n",
+      "src/test/vernac/lessons/slots/model_rules.vernac": "namespace lessons.slots;\n\nsuite SlotLifecycle {\n    scenario booksAFreeSlot {\n        given a = LessonSlot(LessonTopic(\"Intro kayaking\"), SlotStatus.FREE);\n        when a.book();\n        expect a.status equals SlotStatus.BOOKED;\n    }\n\n    scenario missesAFreeSlot {\n        given a = LessonSlot(LessonTopic(\"Rescue practice\"), SlotStatus.FREE);\n        when a.markMissed();\n        expect a.status equals SlotStatus.MISSED;\n    }\n\n    scenario rejectsBlankLessonTopic {\n        expect LessonTopic(\" \") is invalid;\n    }\n}\n"
+    }
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "booksAFreeSlot",
+      "missesAFreeSlot",
+      "rejectsBlankLessonTopic"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

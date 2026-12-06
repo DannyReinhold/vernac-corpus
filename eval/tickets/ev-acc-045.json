@@ -1,0 +1,25 @@
+{
+  "id": "ev-acc-045",
+  "kind": "repair",
+  "skill": "aggregate-invariant",
+  "ticket": "Workspace profile: domain.\nNamespace: clinics.vitals.\nTask: The existing model is broken. A daemon check of the workspace currently fails: a require in a validates block has no else branch. Diagnose the defect, repair the model, and keep the public surface (names of aggregates, value objects, and required scenario ids) unchanged.\nFiles present in the workspace: src/main/vernac/clinics/vitals/model.vernac, src/test/vernac/clinics/vitals/model_rules.vernac.\nThe test suite must contain these scenario ids: acceptsWithinRange, rejectsNonPositiveReading, rejectsOutOfRange.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}} containing the repaired files.",
+  "start": {
+    "files": {
+      "src/main/vernac/clinics/vitals/model.vernac": "namespace clinics.vitals;\n\nid VitalSetId;\n\nvalue MmHg(int mmhg) validates {\n    require (self mmhg >= 1);\n    require (self mmhg <= 300) else ReadingTooLarge.\n};\n\naggregate VitalSet[VitalSetId](MmHg upperBound, mut MmHg diastolic)\n    validates {\n        require (self diastolic mmhg) <= (self upperBound mmhg) else OutOfRange.\n    }\n    behavior {\n        modify void recordDiastolic(MmHg diastolic) vernac {\n            self diastolic = diastolic.\n        }\n    };\n",
+      "src/test/vernac/clinics/vitals/model_rules.vernac": "namespace clinics.vitals;\n\nsuite VitalRules {\n    scenario rejectsOutOfRange {\n        given a = VitalSet(MmHg(180), MmHg(40));\n        when a.recordDiastolic(MmHg(200)) rejects OutOfRange;\n        expect a.diastolic equals MmHg(40);\n    }\n\n    scenario acceptsWithinRange {\n        given a = VitalSet(MmHg(180), MmHg(40));\n        when a.recordDiastolic(MmHg(120));\n        expect a.diastolic equals MmHg(120);\n    }\n\n    scenario rejectsNonPositiveReading {\n        expect MmHg(0) is invalid;\n    }\n}\n"
+    }
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsWithinRange",
+      "rejectsNonPositiveReading",
+      "rejectsOutOfRange"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}
