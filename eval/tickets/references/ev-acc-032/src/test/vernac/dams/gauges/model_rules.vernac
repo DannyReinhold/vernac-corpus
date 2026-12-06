@@ -1,0 +1,12 @@
+namespace dams.gauges;
+
+suite GaugeRules {
+    scenario rejectsBelowGaugeRange {
+        expect WaterLevel(-800) is invalid;
+    }
+
+    scenario acceptsReading {
+        given c = WaterLevel(220);
+        expect c.tenths equals 220;
+    }
+}

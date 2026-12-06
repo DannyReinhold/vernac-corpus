@@ -1,0 +1,38 @@
+namespace census.returns;
+
+id ReturnId;
+
+value ReturnCode(String) validates {
+    require !(self string isBlank) else BlankReturnCode.
+};
+
+term ReturnRelease {
+    description "Releasing a census return to statistics offices.";
+    example "Yearly census release window.";
+}
+
+permission ReturnPermissions {
+    VIEW;
+    RELEASE;
+}
+
+role census.returns.CensusClerk {
+    permission ReturnPermissions.VIEW;
+    permission ReturnPermissions.RELEASE;
+}
+
+aggregate CensusReturn[ReturnId](ReturnCode code) list CensusReturns;
+
+repository ReturnRepository for CensusReturn {}
+
+usecase ReleaseReturn(ReturnId returnId) returns ReturnId
+requires all {
+    permission ReturnPermissions.VIEW on returnId;
+    permission ReturnPermissions.RELEASE on returnId;
+}
+uses ReturnRepository returns
+behavior {
+    execute {
+        return returnId.
+    }
+}

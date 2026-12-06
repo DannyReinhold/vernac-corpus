@@ -1,0 +1,35 @@
+namespace dams.gauges;
+
+value WaterLevel(int tenths) validates {
+    require (self tenths > -800) else BelowGaugeRange.
+};
+
+port GaugeSensor {
+    WaterLevel current();
+}
+
+adapter GaugeStation implements GaugeSensor {
+    configuration {
+        int offsetTenths from "dams.gauge.offset-tenths";
+    }
+    behavior {
+        java uses {
+            java.time.Clock clock;
+        }
+
+        public WaterLevel current() java {
+            int reading = (int) java.util.concurrent.ThreadLocalRandom
+                .current().nextInt(140, 360);
+            return WaterLevel.of(reading + self.offsetTenths());
+        }
+    }
+}
+
+usecase ReadLevel()
+    returns WaterLevel
+    uses GaugeSensor gaugeSensor
+behavior {
+    execute vernac {
+        return gaugeSensor current.
+    }
+}

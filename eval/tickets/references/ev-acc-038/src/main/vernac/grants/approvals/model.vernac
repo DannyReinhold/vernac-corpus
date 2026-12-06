@@ -1,0 +1,38 @@
+namespace grants.approvals;
+
+id GrantId;
+
+value GrantCode(String) validates {
+    require !(self string isBlank) else BlankGrantCode.
+};
+
+term GrantApproval {
+    description "Approving a research grant for payout.";
+    example "Annual grant payout approval.";
+}
+
+permission GrantPermissions {
+    VIEW;
+    APPROVE;
+}
+
+role grants.approvals.GrantOfficer {
+    permission GrantPermissions.VIEW;
+    permission GrantPermissions.APPROVE;
+}
+
+aggregate Grant[GrantId](GrantCode code) list Grants;
+
+repository GrantRepository for Grant {}
+
+usecase ApproveGrant(GrantId grantId) returns GrantId
+requires all {
+    permission GrantPermissions.VIEW on grantId;
+    permission GrantPermissions.APPROVE on grantId;
+}
+uses GrantRepository grants
+behavior {
+    execute {
+        return grantId.
+    }
+}

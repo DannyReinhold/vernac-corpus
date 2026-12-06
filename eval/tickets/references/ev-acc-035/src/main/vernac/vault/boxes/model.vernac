@@ -1,0 +1,57 @@
+namespace vault.boxes;
+
+id BoxId;
+
+value BoxCode(String) validates {
+    require !(self string isBlank) else BlankBoxCode.
+};
+
+value VaultRejection = SEALED_BOX | MISSING_TOKEN;
+
+port Vault {
+    BoxCode? lookup(BoxId);
+    void purge();
+}
+
+adapter VaultHttp implements Vault {
+    configuration {
+        URI baseUri from "vault.boxes.base-url";
+    }
+    rest {
+        client http;
+        base baseUri;
+        BoxCode? lookup(BoxId boxId) {
+            GET "/boxes/{boxId}";
+            path "boxId" <- boxId;
+            response BoxPayload using toBoxCode;
+            on 404 absent;
+            errors {
+                response VaultProblem;
+                when status = 422 and response.code = "SEALED"
+                then reject VaultRejection.SEALED_BOX "The box is sealed";
+
+                when status = 409 and response.meta.reason is absent
+                then reject VaultRejection.MISSING_TOKEN "No token was supplied";
+
+                when status = 429 and response.attempts >= 2
+                then fail remote RATE_LIMITED "The vault is limiting requests";
+
+                when status = 401
+                then fail local AUTHENTICATION "Check the configured credentials";
+
+                otherwise default;
+            }
+        }
+        void purge() {
+            DELETE "/boxes";
+            errors {
+                when status = 409
+                then fail remote UNEXPECTED_STATUS "Purge conflict";
+            }
+        }
+    }
+    schema BoxPayload(String boxCode);
+    schema VaultProblem(String? code, VaultMeta? meta, int? attempts);
+    schema VaultMeta(String? reason);
+    mapping toBoxCode: BoxCode <- BoxPayload { string <- source.boxCode; }
+}

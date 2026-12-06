@@ -1,0 +1,35 @@
+namespace greenhouse.vents;
+
+value Aperture(int tenths) validates {
+    require (self tenths > -200) else BelowVentRange.
+};
+
+port VentActuator {
+    Aperture current();
+}
+
+adapter VentServo implements VentActuator {
+    configuration {
+        int offsetTenths from "greenhouse.vent.offset-tenths";
+    }
+    behavior {
+        java uses {
+            java.time.Clock clock;
+        }
+
+        public Aperture current() java {
+            int reading = (int) java.util.concurrent.ThreadLocalRandom
+                .current().nextInt(120, 310);
+            return Aperture.of(reading + self.offsetTenths());
+        }
+    }
+}
+
+usecase ReadAperture()
+    returns Aperture
+    uses VentActuator ventActuator
+behavior {
+    execute vernac {
+        return ventActuator current.
+    }
+}

@@ -1,0 +1,12 @@
+namespace greenhouse.vents;
+
+suite VentRules {
+    scenario rejectsBelowVentRange {
+        expect Aperture(-200) is invalid;
+    }
+
+    scenario acceptsReading {
+        given c = Aperture(150);
+        expect c.tenths equals 150;
+    }
+}

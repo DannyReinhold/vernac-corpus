@@ -1,0 +1,12 @@
+namespace customs.declaration;
+
+suite DeclarationRules {
+    scenario rejectsBlankEntryCode {
+        expect EntryCode(" ") is invalid;
+    }
+
+    scenario constructsDeclaration {
+        given a = Declaration(EntryCode("CD-2026-031"));
+        expect (a code string == "CD-2026-031");
+    }
+}

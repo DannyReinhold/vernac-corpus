@@ -1,0 +1,12 @@
+namespace inspections.rounds;
+
+suite RoundRules {
+    scenario rejectsBlankRoundCode {
+        expect RoundCode(" ") is invalid;
+    }
+
+    scenario constructsRound {
+        given a = Round(RoundCode("IR-2026-019"));
+        expect (a code string == "IR-2026-019");
+    }
+}

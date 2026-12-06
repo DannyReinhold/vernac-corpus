@@ -1,0 +1,7 @@
+namespace estates.registers;
+
+suite RegisterRules {
+    scenario rejectsBlankFolioMark {
+        expect FolioMark(" ") is invalid;
+    }
+}

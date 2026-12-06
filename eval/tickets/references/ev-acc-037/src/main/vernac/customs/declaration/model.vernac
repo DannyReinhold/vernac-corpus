@@ -1,0 +1,38 @@
+namespace customs.declaration;
+
+id DeclarationId;
+
+value EntryCode(String) validates {
+    require !(self string isBlank) else BlankEntryCode.
+};
+
+term DeclarationReview {
+    description "Reviewing a customs declaration for a scheduled audit.";
+    example "Quarterly customs audit preparation.";
+}
+
+permission DeclarationPermissions {
+    VIEW;
+    SUBMIT;
+}
+
+role customs.declaration.CustomsOfficer {
+    permission DeclarationPermissions.VIEW;
+    permission DeclarationPermissions.SUBMIT;
+}
+
+aggregate Declaration[DeclarationId](EntryCode code) list Declarations;
+
+repository DeclarationRepository for Declaration {}
+
+usecase SubmitDeclaration(DeclarationId declarationId) returns DeclarationId
+requires all {
+    permission DeclarationPermissions.VIEW on declarationId;
+    permission DeclarationPermissions.SUBMIT on declarationId;
+}
+uses DeclarationRepository declarations
+behavior {
+    execute {
+        return declarationId.
+    }
+}

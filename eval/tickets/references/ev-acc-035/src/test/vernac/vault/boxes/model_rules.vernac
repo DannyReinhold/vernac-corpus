@@ -1,0 +1,7 @@
+namespace vault.boxes;
+
+suite VaultRules {
+    scenario rejectsBlankBoxCode {
+        expect BoxCode(" ") is invalid;
+    }
+}

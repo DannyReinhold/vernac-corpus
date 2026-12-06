@@ -1,0 +1,12 @@
+namespace census.returns;
+
+suite ReturnRules {
+    scenario rejectsBlankReturnCode {
+        expect ReturnCode(" ") is invalid;
+    }
+
+    scenario constructsReturn {
+        given a = CensusReturn(ReturnCode("CR-2026-042"));
+        expect (a code string == "CR-2026-042");
+    }
+}

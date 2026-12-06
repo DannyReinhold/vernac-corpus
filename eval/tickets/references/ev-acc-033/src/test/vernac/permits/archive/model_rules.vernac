@@ -1,0 +1,7 @@
+namespace permits.archive;
+
+suite PermitArchiveRules {
+    scenario rejectsBlankSlotMark {
+        expect SlotMark(" ") is invalid;
+    }
+}

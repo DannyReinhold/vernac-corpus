@@ -1,0 +1,57 @@
+namespace estates.registers;
+
+id RegisterDocumentId;
+
+value FolioMark(String) validates {
+    require !(self string isBlank) else BlankFolioMark.
+};
+
+value RegisterRejection = SEALED_FOLIO | MISSING_STAMP;
+
+port RegisterOffice {
+    FolioMark? lookup(RegisterDocumentId);
+    void purge();
+}
+
+adapter RegisterOfficeHttp implements RegisterOffice {
+    configuration {
+        URI baseUri from "estates.registers.base-url";
+    }
+    rest {
+        client http;
+        base baseUri;
+        FolioMark? lookup(RegisterDocumentId registerDocumentId) {
+            GET "/folios/{registerDocumentId}";
+            path "registerDocumentId" <- registerDocumentId;
+            response FolioPayload using toFolioMark;
+            on 404 absent;
+            errors {
+                response RegisterProblem;
+                when status = 422 and response.code = "SEALED"
+                then reject RegisterRejection.SEALED_FOLIO "The folio is sealed";
+
+                when status = 409 and response.meta.reason is absent
+                then reject RegisterRejection.MISSING_STAMP "No stamp was supplied";
+
+                when status = 429 and response.attempts >= 2
+                then fail remote RATE_LIMITED "The register office is limiting requests";
+
+                when status = 401
+                then fail local AUTHENTICATION "Check the configured credentials";
+
+                otherwise default;
+            }
+        }
+        void purge() {
+            DELETE "/folios";
+            errors {
+                when status = 409
+                then fail remote UNEXPECTED_STATUS "Purge conflict";
+            }
+        }
+    }
+    schema FolioPayload(String folioMark);
+    schema RegisterProblem(String? code, RegisterMeta? meta, int? attempts);
+    schema RegisterMeta(String? reason);
+    mapping toFolioMark: FolioMark <- FolioPayload { string <- source.folioMark; }
+}

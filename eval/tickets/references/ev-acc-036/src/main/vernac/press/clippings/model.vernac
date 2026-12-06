@@ -1,0 +1,57 @@
+namespace press.clippings;
+
+id ClippingId;
+
+value ShelfCode(String) validates {
+    require !(self string isBlank) else BlankShelfCode.
+};
+
+value PressRejection = SEALED_CLIPPING | MISSING_BYLINE;
+
+port PressArchive {
+    ShelfCode? lookup(ClippingId);
+    void purge();
+}
+
+adapter PressArchiveHttp implements PressArchive {
+    configuration {
+        URI baseUri from "press.clippings.base-url";
+    }
+    rest {
+        client http;
+        base baseUri;
+        ShelfCode? lookup(ClippingId clippingId) {
+            GET "/clippings/{clippingId}";
+            path "clippingId" <- clippingId;
+            response ClippingPayload using toShelfCode;
+            on 404 absent;
+            errors {
+                response PressProblem;
+                when status = 422 and response.code = "SEALED"
+                then reject PressRejection.SEALED_CLIPPING "The clipping is sealed";
+
+                when status = 409 and response.meta.reason is absent
+                then reject PressRejection.MISSING_BYLINE "No byline was supplied";
+
+                when status = 429 and response.attempts >= 2
+                then fail remote RATE_LIMITED "The press archive is limiting requests";
+
+                when status = 401
+                then fail local AUTHENTICATION "Check the configured credentials";
+
+                otherwise default;
+            }
+        }
+        void purge() {
+            DELETE "/clippings";
+            errors {
+                when status = 409
+                then fail remote UNEXPECTED_STATUS "Purge conflict";
+            }
+        }
+    }
+    schema ClippingPayload(String shelfCode);
+    schema PressProblem(String? code, PressMeta? meta, int? attempts);
+    schema PressMeta(String? reason);
+    mapping toShelfCode: ShelfCode <- ClippingPayload { string <- source.shelfCode; }
+}

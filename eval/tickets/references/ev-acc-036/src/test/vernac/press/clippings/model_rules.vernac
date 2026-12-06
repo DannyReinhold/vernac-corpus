@@ -1,0 +1,7 @@
+namespace press.clippings;
+
+suite PressRules {
+    scenario rejectsBlankShelfCode {
+        expect ShelfCode(" ") is invalid;
+    }
+}

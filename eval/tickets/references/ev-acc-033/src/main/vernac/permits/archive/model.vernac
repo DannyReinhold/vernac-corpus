@@ -1,0 +1,57 @@
+namespace permits.archive;
+
+id PermitArchiveId;
+
+value SlotMark(String) validates {
+    require !(self string isBlank) else BlankSlotMark.
+};
+
+value PermitArchiveRejection = SEALED_PERMIT | MISSING_NOTE;
+
+port PermitArchive {
+    SlotMark? lookup(PermitArchiveId);
+    void purge();
+}
+
+adapter PermitArchiveHttp implements PermitArchive {
+    configuration {
+        URI baseUri from "permits.archive.base-url";
+    }
+    rest {
+        client http;
+        base baseUri;
+        SlotMark? lookup(PermitArchiveId permitArchiveId) {
+            GET "/permits/{permitArchiveId}";
+            path "permitArchiveId" <- permitArchiveId;
+            response SlotPayload using toSlotMark;
+            on 404 absent;
+            errors {
+                response PermitProblem;
+                when status = 422 and response.code = "SEALED"
+                then reject PermitArchiveRejection.SEALED_PERMIT "The permit is sealed";
+
+                when status = 409 and response.meta.reason is absent
+                then reject PermitArchiveRejection.MISSING_NOTE "No note was supplied";
+
+                when status = 429 and response.attempts >= 2
+                then fail remote RATE_LIMITED "The permit archive is limiting requests";
+
+                when status = 401
+                then fail local AUTHENTICATION "Check the configured credentials";
+
+                otherwise default;
+            }
+        }
+        void purge() {
+            DELETE "/permits";
+            errors {
+                when status = 409
+                then fail remote UNEXPECTED_STATUS "Purge conflict";
+            }
+        }
+    }
+    schema SlotPayload(String slotMark);
+    schema PermitProblem(String? code, PermitMeta? meta, int? attempts);
+    schema PermitMeta(String? reason);
+    mapping toSlotMark: SlotMark <- SlotPayload { string <- source.slotMark; }
+}

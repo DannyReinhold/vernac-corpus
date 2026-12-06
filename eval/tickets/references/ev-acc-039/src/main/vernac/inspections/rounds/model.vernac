@@ -1,0 +1,38 @@
+namespace inspections.rounds;
+
+id RoundId;
+
+value RoundCode(String) validates {
+    require !(self string isBlank) else BlankRoundCode.
+};
+
+term RoundExport {
+    description "Exporting an inspection round report.";
+    example "Monthly inspection export for the regulator.";
+}
+
+permission RoundPermissions {
+    VIEW;
+    EXPORT;
+}
+
+role inspections.rounds.Inspector {
+    permission RoundPermissions.VIEW;
+    permission RoundPermissions.EXPORT;
+}
+
+aggregate Round[RoundId](RoundCode code) list Rounds;
+
+repository RoundRepository for Round {}
+
+usecase ExportRound(RoundId roundId) returns RoundId
+requires all {
+    permission RoundPermissions.VIEW on roundId;
+    permission RoundPermissions.EXPORT on roundId;
+}
+uses RoundRepository rounds
+behavior {
+    execute {
+        return roundId.
+    }
+}

@@ -1,0 +1,12 @@
+namespace grants.approvals;
+
+suite GrantRules {
+    scenario rejectsBlankGrantCode {
+        expect GrantCode(" ") is invalid;
+    }
+
+    scenario constructsGrant {
+        given a = Grant(GrantCode("GR-2026-007"));
+        expect (a code string == "GR-2026-007");
+    }
+}
