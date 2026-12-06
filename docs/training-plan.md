@@ -82,6 +82,20 @@ the final patch (by reference), and the acceptance result. `author` and
 
 - ~~Real daemon access for 1.0.0~~ done: batch 1 verified against the real CLI
   on the build host (ScenarioCli check + test).
+- **Language-coverage pack (seed2, 2026-12-06)**: 4 new daemon-verified seed
+  tasks (T09 invoice lines: entity + mut collection in an aggregate; T10 BOM:
+  service computation over collections; T11 parcel events: recorded event,
+  usecase emit, synchronous + deferred listeners; T12 permit export:
+  permission type, role, requires all, ubiquitous term) plus 4 real MCP
+  warm-session worker runs (wr-tr-0031..0034, SFT-approved). Closes the
+  entity/service/listener/authorization gaps found by the language audit.
+  Syntax confirmed against the real compiler includes: `entity E[Id](Field) list Es;`,
+  scenario fixture construction `Given(Es(), Vo(...))`, VO factories `Vo.of(...)` in
+  Java bodies, `expect (a b c == lit);` field-path comparisons,
+  `role ns.Name { permission P.M; }`, and `self.emit(...)` valid in usecase
+  bodies (an emit inside an aggregate behavior fails the scenario run).
+  Still open below the domain profile: views/mvc/postgres profiles, suite
+  test configurations (`using` fixtures), `expect emitted` assertions.
 - Event-emission scenarios (`expect emitted`) require suite-level `using`
   fixtures (mvc/postgres profile); modeled for batch 2.
 - Suite `profile mvc using` fixtures and runtime HTTP behavior are not
