@@ -5,10 +5,10 @@
   "model": "REPLACE-WITH-FINETUNED-MODEL-ID",
   "api_key_env": "OPENAI_API_KEY",
   "temperature": 0.2,
-  "max_tokens": 4096,
+  "max_tokens": 16384,
   "request_timeout_s": 600,
-  "retries": 5,
-  "retry_backoff_s": 20,
+  "retries": 4,
+  "retry_backoff_s": 5,
   "daemon": {
     "check": "docker run --rm -v $VC_HOME/vernac-1.0.0/vernac-1.0.0/lib:/vlib:ro -v $VC_HOME/vc-libs:/vcx:ro -v {ws}:/w -w /w eclipse-temurin:25-jdk java -cp \"/vlib/*:/vcx/*\" org.vernac.compiler.pipeline.ScenarioCli check /w domain",
     "test": "docker run --rm -v $VC_HOME/vernac-1.0.0/vernac-1.0.0/lib:/vlib:ro -v $VC_HOME/vc-libs:/vcx:ro -v {ws}:/w -w /w eclipse-temurin:25-jdk java -cp \"/vlib/*:/vcx/*\" org.vernac.compiler.pipeline.ScenarioCli test /w domain"
