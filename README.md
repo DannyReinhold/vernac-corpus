@@ -1,0 +1,3 @@
+# vernac-corpus
+
+Starterpaket folgt.
