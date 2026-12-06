@@ -7,11 +7,13 @@
   "temperature": 0.2,
   "max_tokens": 4096,
   "request_timeout_s": 600,
+  "retries": 5,
+  "retry_backoff_s": 20,
   "daemon": {
-    "check": "docker run --rm -v /home/danny/vibe/vernac-1.0.0/vernac-1.0.0/lib:/vlib:ro -v /home/danny/vibe/vc-libs:/vcx:ro -v {ws}:/w -w /w eclipse-temurin:25-jdk java -cp \"/vlib/*:/vcx/*\" org.vernac.compiler.pipeline.ScenarioCli check /w domain",
-    "test": "docker run --rm -v /home/danny/vibe/vernac-1.0.0/vernac-1.0.0/lib:/vlib:ro -v /home/danny/vibe/vc-libs:/vcx:ro -v {ws}:/w -w /w eclipse-temurin:25-jdk java -cp \"/vlib/*:/vcx/*\" org.vernac.compiler.pipeline.ScenarioCli test /w domain"
+    "check": "docker run --rm -v $VC_HOME/vernac-1.0.0/vernac-1.0.0/lib:/vlib:ro -v $VC_HOME/vc-libs:/vcx:ro -v {ws}:/w -w /w eclipse-temurin:25-jdk java -cp \"/vlib/*:/vcx/*\" org.vernac.compiler.pipeline.ScenarioCli check /w domain",
+    "test": "docker run --rm -v $VC_HOME/vernac-1.0.0/vernac-1.0.0/lib:/vlib:ro -v $VC_HOME/vc-libs:/vcx:ro -v {ws}:/w -w /w eclipse-temurin:25-jdk java -cp \"/vlib/*:/vcx/*\" org.vernac.compiler.pipeline.ScenarioCli test /w domain"
   },
-  "workspace_root": "/home/danny/vibe/vc-eval/tmp-ws",
-  "api_key_file": "/home/danny/vibe/vc-eval/secrets/openrouter.env",
+  "workspace_root": "$VC_HOME/vc-eval/tmp-ws",
+  "api_key_file": "$VC_HOME/vc-eval/secrets/openrouter.env",
   "api_key_var": "OPENROUTER_API_KEY"
 }

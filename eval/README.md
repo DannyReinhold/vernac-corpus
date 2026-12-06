@@ -39,8 +39,12 @@ training content.
 - contexts/short.md - system prompt without language reference or examples
 - contexts/full.md - system prompt with the Vernac quick reference, a
   complete model example and a construct overview
-- model-configs/*.json - endpoint + daemon wiring per configuration
-- runner.py - runs tickets against a model (or --mock) and grades via daemon
+- model-configs/*.json - endpoint + daemon wiring per configuration;
+  host paths go through the VC_HOME environment variable and API keys
+  are never committed (see below)
+- runner.py - runs tickets against a model (or --mock) and grades via
+  daemon; live requests are retried with backoff and a failed request is
+  recorded as a per-ticket failure instead of aborting the run
 - record.py - turns a real warm-session transcript + ticket into a
   gate-compatible training record
 - report.py - comparison table across configurations
@@ -56,14 +60,26 @@ training content.
 Answer protocol (identical in both contexts): a single JSON object,
 either {"files": {path: content}} or {"verdict": "valid"|"invalid", ...}.
 
+## Host paths and secrets
+
+Nothing server-specific is committed:
+
+- Host paths in the configs are written as $VC_HOME/... and resolved at
+  run time. Set VC_HOME to the host work directory that contains the
+  Vernac CLI libs, the extra libs and the eval work area.
+- The API key is never committed. Provide it either through the
+  environment variable named by api_key_env (default OPENAI_API_KEY) or
+  through a key file outside the repository referenced by api_key_file.
+
 ## Running
 
 Grading always uses the real daemon through docker, so the runner needs a
-python3 with a working docker CLI. On the build host:
+python3 with a working docker CLI. On the build host (VC_HOME set, e.g.
+to the directory holding the Vernac toolchain and eval work area):
 
-    docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+    docker run --rm -e VC_HOME -v /var/run/docker.sock:/var/run/docker.sock \
       -v /usr/bin/docker:/usr/bin/docker \
-      -v /home/danny/vibe:/io -w /io python:3.12-slim \
+      -v "$VC_HOME":/io -w /io python:3.12-slim \
       python eval/runner.py --eval-dir /io/eval \
         --config /io/eval/model-configs/qwen4-base-full.json \
         --out /io/eval/results/base-full.jsonl
