@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-013",
+  "kind": "implementation",
+  "skill": "repository-queries",
+  "ticket": "Workspace profile: domain.\nNamespace: safari.tours.\nTask: Model safari tours with repository queries. A Tour aggregate is identified by TourId, carries a non-blank TourName, an optional alternateName, a positive DaysKm distance and a TourStatus (PLANNED, RUNNING, DONE), and is listed as Tours. The TourRepository must provide: byStatus with an equality filter ordered by name; inDistanceRange with a half-open range ordered by distance descending; withoutAlternateName filtering absent alternates ordered by name; longerThan with an optional DaysKm minimum guarded with when present; and uniquelyNamed returning at most one Tour.\nProvide exactly these files:\n- src/main/vernac/safari/tours/model.vernac\n- src/test/vernac/safari/tours/model_rules.vernac\nThe test suite must contain these scenario ids: rejectsBlankTourName, rejectsNonPositiveDaysKm.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "rejectsBlankTourName",
+      "rejectsNonPositiveDaysKm"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-016",
+  "kind": "implementation",
+  "skill": "repository-queries",
+  "ticket": "Workspace profile: domain.\nNamespace: apiary.hives.\nTask: Model beehives of an apiary with repository queries. A Hive aggregate is identified by HiveId, carries a non-blank HiveLabel, an optional queenTag, a positive FramesCount and a HiveStatus (EMPTYHIVE, ACTIVEHIVE, RETIRED), and is listed as Hives. The HiveRepository must provide: byStatus with an equality filter ordered by label; inFramesRange with a half-open range ordered by frames descending; withoutQueenTag filtering absent queen tags ordered by label; moreFramesThan with an optional FramesCount minimum guarded with when present; and uniquelyLabeled returning at most one Hive.\nProvide exactly these files:\n- src/main/vernac/apiary/hives/model.vernac\n- src/test/vernac/apiary/hives/model_rules.vernac\nThe test suite must contain these scenario ids: rejectsBlankHiveLabel, rejectsNonPositiveFramesCount.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "rejectsBlankHiveLabel",
+      "rejectsNonPositiveFramesCount"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

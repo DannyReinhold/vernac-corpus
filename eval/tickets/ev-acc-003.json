@@ -1,0 +1,23 @@
+{
+  "id": "ev-acc-003",
+  "kind": "implementation",
+  "skill": "vo-bounds",
+  "ticket": "Workspace profile: domain.\nNamespace: depot.lockers.\nTask: Model the bounded value objects of a parcel depot locker wall. LockerCode wraps a non-blank string. LockerCount wraps an int bounded inclusively between 1 and 250. Both use require/else validations with distinct error labels.\nProvide exactly these files:\n- src/main/vernac/depot/lockers/model.vernac\n- src/test/vernac/depot/lockers/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsTypicalLockerCount, rejectsBlankLockerCode, rejectsTooLargeLockerCount, rejectsTooSmallLockerCount.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsTypicalLockerCount",
+      "rejectsBlankLockerCode",
+      "rejectsTooLargeLockerCount",
+      "rejectsTooSmallLockerCount"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-009",
+  "kind": "implementation",
+  "skill": "aggregate-invariant",
+  "ticket": "Workspace profile: domain.\nNamespace: quarry.haulage.\nTask: Model haul trucks of a quarry. A HaulTruck aggregate is identified by TruckId and carries a fixed capacity in Tons plus a mutable declaredLoad in Tons. Tons must be between 1 and 900. Declaring a load above capacity must be rejected with Overloaded and leave the previous load unchanged.\nProvide exactly these files:\n- src/main/vernac/quarry/haulage/model.vernac\n- src/test/vernac/quarry/haulage/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsWithinCapacity, rejectsNonPositiveLoad, rejectsOverload.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsWithinCapacity",
+      "rejectsNonPositiveLoad",
+      "rejectsOverload"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

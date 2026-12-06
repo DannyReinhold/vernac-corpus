@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-014",
+  "kind": "implementation",
+  "skill": "repository-queries",
+  "ticket": "Workspace profile: domain.\nNamespace: mail.routes.\nTask: Model delivery shifts with repository queries. A DeliveryShift aggregate is identified by ShiftId, carries a non-blank ShiftCode, an optional legacyCode, a positive StopsCount and a ShiftStatus (CREATED, ACTIVE, SETTLED), and is listed as Shifts. The ShiftRepository must provide: byState with an equality filter ordered by code; inStopsRange with a half-open range ordered by stops descending; withoutLegacyCode filtering absent legacy codes ordered by code; moreStopsThan with an optional StopsCount minimum guarded with when present; and uniquelyCoded returning at most one DeliveryShift.\nProvide exactly these files:\n- src/main/vernac/mail/routes/model.vernac\n- src/test/vernac/mail/routes/model_rules.vernac\nThe test suite must contain these scenario ids: rejectsBlankShiftCode, rejectsNonPositiveStopsCount.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "rejectsBlankShiftCode",
+      "rejectsNonPositiveStopsCount"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

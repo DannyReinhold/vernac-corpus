@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-012",
+  "kind": "implementation",
+  "skill": "aggregate-invariant",
+  "ticket": "Workspace profile: domain.\nNamespace: glacier.trailhead.\nTask: Model ascents of a glacier guiding service. An Ascent aggregate is identified by RouteId and carries a fixed porterLimit plus a mutable bookedPorters count in Porters. Porters must be between 1 and 50. Booking more porters than the limit must be rejected with CrewExceeded and leave the previous count unchanged.\nProvide exactly these files:\n- src/main/vernac/glacier/trailhead/model.vernac\n- src/test/vernac/glacier/trailhead/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsWithinCrewLimit, rejectsCrewExceeded, rejectsNonPositiveCrew.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsWithinCrewLimit",
+      "rejectsCrewExceeded",
+      "rejectsNonPositiveCrew"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

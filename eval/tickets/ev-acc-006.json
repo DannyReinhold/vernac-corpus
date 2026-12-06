@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-006",
+  "kind": "implementation",
+  "skill": "enum-lifecycle",
+  "ticket": "Workspace profile: domain.\nNamespace: choir.rehearsal.\nTask: Model anthems of a choir library. An Anthem aggregate is identified by RehearsalId, carries a non-blank AnthemTitle and a mutable AnthemStatus with values DRAFT, PUBLISHED and WITHDRAWN. Provide modify behaviors publish and withdraw that move a DRAFT anthem to PUBLISHED or WITHDRAWN.\nProvide exactly these files:\n- src/main/vernac/choir/rehearsal/model.vernac\n- src/test/vernac/choir/rehearsal/model_rules.vernac\nThe test suite must contain these scenario ids: publishesADraftAnthem, rejectsBlankAnthemTitle, withdrawsADraftAnthem.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "publishesADraftAnthem",
+      "rejectsBlankAnthemTitle",
+      "withdrawsADraftAnthem"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

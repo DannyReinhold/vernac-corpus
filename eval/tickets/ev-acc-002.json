@@ -1,0 +1,23 @@
+{
+  "id": "ev-acc-002",
+  "kind": "implementation",
+  "skill": "vo-bounds",
+  "ticket": "Workspace profile: domain.\nNamespace: theater.seating.\nTask: Model the bounded value objects of a theater seating plan. SeatLabel wraps a non-blank string. RowNumber wraps an int bounded inclusively between 1 and 40. Both use require/else validations with distinct error labels.\nProvide exactly these files:\n- src/main/vernac/theater/seating/model.vernac\n- src/test/vernac/theater/seating/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsTypicalRowNumber, rejectsBlankSeatLabel, rejectsTooLargeRowNumber, rejectsTooSmallRowNumber.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsTypicalRowNumber",
+      "rejectsBlankSeatLabel",
+      "rejectsTooLargeRowNumber",
+      "rejectsTooSmallRowNumber"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

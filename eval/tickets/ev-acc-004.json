@@ -1,0 +1,23 @@
+{
+  "id": "ev-acc-004",
+  "kind": "implementation",
+  "skill": "vo-bounds",
+  "ticket": "Workspace profile: domain.\nNamespace: circus.tickets.\nTask: Model the bounded value objects of a circus ticket office. TicketCode wraps a non-blank string. SeatCount wraps an int bounded inclusively between 1 and 90. Both use require/else validations with distinct error labels.\nProvide exactly these files:\n- src/main/vernac/circus/tickets/model.vernac\n- src/test/vernac/circus/tickets/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsTypicalSeatCount, rejectsBlankTicketCode, rejectsTooLargeSeatCount, rejectsTooSmallSeatCount.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsTypicalSeatCount",
+      "rejectsBlankTicketCode",
+      "rejectsTooLargeSeatCount",
+      "rejectsTooSmallSeatCount"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

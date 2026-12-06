@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-008",
+  "kind": "implementation",
+  "skill": "enum-lifecycle",
+  "ticket": "Workspace profile: domain.\nNamespace: planetarium.shows.\nTask: Model shows of a planetarium program. A PlanetariumShow aggregate is identified by ShowId, carries a non-blank ShowName and a mutable ShowStatus with values SCHEDULED, RUNNING and ARCHIVEDSHOW. Provide modify behaviors startRunning and archive that move a SCHEDULED show to RUNNING or ARCHIVEDSHOW.\nProvide exactly these files:\n- src/main/vernac/planetarium/shows/model.vernac\n- src/test/vernac/planetarium/shows/model_rules.vernac\nThe test suite must contain these scenario ids: archivesAScheduledShow, rejectsBlankShowName, startsAScheduledShow.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "archivesAScheduledShow",
+      "rejectsBlankShowName",
+      "startsAScheduledShow"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

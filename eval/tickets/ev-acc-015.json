@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-015",
+  "kind": "implementation",
+  "skill": "repository-queries",
+  "ticket": "Workspace profile: domain.\nNamespace: festival.stages.\nTask: Model stages of a festival site with repository queries. A Stage aggregate is identified by StageId, carries a non-blank StageName, an optional bannerTitle, a positive CapacityRows value and a StageStatus (BUILDING, OPENSTAGE, STRUCK), and is listed as Stages. The StageRepository must provide: byStatus with an equality filter ordered by name; inRowsRange with a half-open range ordered by rows descending; withoutBannerTitle filtering absent banner titles ordered by name; moreRowsThan with an optional CapacityRows minimum guarded with when present; and uniquelyNamed returning at most one Stage.\nProvide exactly these files:\n- src/main/vernac/festival/stages/model.vernac\n- src/test/vernac/festival/stages/model_rules.vernac\nThe test suite must contain these scenario ids: rejectsBlankStageName, rejectsNonPositiveCapacityRows.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "rejectsBlankStageName",
+      "rejectsNonPositiveCapacityRows"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

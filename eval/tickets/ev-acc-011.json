@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-011",
+  "kind": "implementation",
+  "skill": "aggregate-invariant",
+  "ticket": "Workspace profile: domain.\nNamespace: observatory.sightings.\nTask: Model telescope sightings of an observatory night shift. A Sighting aggregate is identified by SightingId and carries a fixed maxDuration in Minutes plus a mutable trackedDuration in Minutes. Minutes must be between 1 and 600. Tracking longer than maxDuration must be rejected with TooLong and leave the previous duration unchanged.\nProvide exactly these files:\n- src/main/vernac/observatory/sightings/model.vernac\n- src/test/vernac/observatory/sightings/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsWithinLimit, rejectsNonPositiveDuration, rejectsTooLongTracking.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsWithinLimit",
+      "rejectsNonPositiveDuration",
+      "rejectsTooLongTracking"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-005",
+  "kind": "implementation",
+  "skill": "enum-lifecycle",
+  "ticket": "Workspace profile: domain.\nNamespace: studio.rehearsal.\nTask: Model rehearsal sessions of a dance studio. A Rehearsal aggregate is identified by SessionId, carries a non-blank PieceTitle and a mutable SessionStatus with values PLANNED, HELD and CANCELLED. Provide modify behaviors markHeld and markCancelled that move a PLANNED session to HELD or CANCELLED.\nProvide exactly these files:\n- src/main/vernac/studio/rehearsal/model.vernac\n- src/test/vernac/studio/rehearsal/model_rules.vernac\nThe test suite must contain these scenario ids: cancelsAPlannedSession, holdsAPlannedSession, rejectsBlankPieceTitle.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "cancelsAPlannedSession",
+      "holdsAPlannedSession",
+      "rejectsBlankPieceTitle"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

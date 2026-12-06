@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-007",
+  "kind": "implementation",
+  "skill": "enum-lifecycle",
+  "ticket": "Workspace profile: domain.\nNamespace: orchard.cider.\nTask: Model cider batches of a pressing house. A CiderBatch aggregate is identified by BatchId, carries a non-blank CiderLabel and a mutable BatchStatus with values BREWING, READY and DISCARDED. Provide modify behaviors markReady and discard that move a BREWING batch to READY or DISCARDED.\nProvide exactly these files:\n- src/main/vernac/orchard/cider/model.vernac\n- src/test/vernac/orchard/cider/model_rules.vernac\nThe test suite must contain these scenario ids: discardsABrewingBatch, readiesABrewingBatch, rejectsBlankCiderLabel.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "discardsABrewingBatch",
+      "readiesABrewingBatch",
+      "rejectsBlankCiderLabel"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}
