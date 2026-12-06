@@ -1,0 +1,1 @@
+READERR:/home/danny/vibe/vc-flyway/replay-flyway.sh
