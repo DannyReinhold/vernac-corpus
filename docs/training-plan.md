@@ -96,6 +96,22 @@ the final patch (by reference), and the acceptance result. `author` and
   bodies (an emit inside an aggregate behavior fails the scenario run).
   Still open below the domain profile: views/mvc/postgres profiles, suite
   test configurations (`using` fixtures), `expect emitted` assertions.
+- **Corpus review 2 (2026-12-06, after ef1eef0)**: the 27 exported worker
+  runs were change tickets with pre-staged solutions and unrecorded
+  "repairs"; all were re-audited and reframed as honest runs over an
+  existing model - 16 verification, 9 diagnosis (real ERROR diagnostics
+  as training content), 2 escalation (human-side clarification marked).
+  No train-target response claims an edit that is not recorded in the
+  session. Full change traces now come only from the reference runs.
+  Export gate v2 (harness/export_sft.py) enforces this per task kind
+  (recorded apply_edits + before/after acceptance for change tickets;
+  flyway_verified required for full-Flyway tickets);
+  harness/test_export_gate.py is the regression test against the
+  verbatim pre-review wr-tr-0001. ref-mig-001 re-verified with real
+  Flyway 10.22.0 (transcript + replay script under
+  data/reference/runs/ref-mig-001/db/). Future batches: generate change
+  runs the ref-warm-001/ref-fix-001 way (edit in-session, before/after
+  acceptance) or as explicit verification/diagnosis tickets from the start.
 - Event-emission scenarios (`expect emitted`) require suite-level `using`
   fixtures (mvc/postgres profile); modeled for batch 2.
 - Suite `profile mvc using` fixtures and runtime HTTP behavior are not
