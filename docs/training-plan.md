@@ -44,6 +44,10 @@ Adjusted (deviations from the proposal, with reasons):
    diagnostics from deliberately broken workspaces and 2 real symbol
    describes). All records carry `execution: "daemon_verified"`
    (`"not_applicable"` for decision drills without an executable target).
+5. **Multi-read turns**: worker runs batch independent read operations
+   (e.g. two `describe_symbol` calls) into a single turn as parallel tool
+   calls, matching the current Axiomant worker guidance that workers request
+   multiple read operations per turn instead of serializing them.
 4. **Anti-pattern drills**: the recovery exercises encode the known
    anti-pattern list (Java-style predicates where native Vernac is required,
    `order by` without a list query, `!=` against nullable fields, long literals
