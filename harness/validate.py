@@ -10,7 +10,7 @@ TASKS = ROOT / "tasks"
 TRAIN = ROOT / "data" / "train"
 REFERENCE = ROOT / "data" / "reference"
 
-VERIFIED_EXECUTIONS = {"daemon_verified", "daemon_verified+postgres_verified"}
+VERIFIED_EXECUTIONS = {"daemon_verified", "daemon_verified+postgres_verified", "daemon_verified+postgres_verified+flyway_verified"}
 
 
 def main() -> int:
