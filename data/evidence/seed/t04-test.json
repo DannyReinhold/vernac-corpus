@@ -1,0 +1,1 @@
+{"revision":0,"selected":[{"id":"hiking.trails.TrailRules.rejectsBlankTrailName","reason":"NO_BASELINE"},{"id":"hiking.trails.TrailRules.rejectsNonPositiveLength","reason":"NO_BASELINE"}],"outcomes":{"hiking.trails.TrailRules.rejectsNonPositiveLength":"PASSED","hiking.trails.TrailRules.rejectsBlankTrailName":"PASSED"}}
