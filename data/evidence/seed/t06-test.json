@@ -1,0 +1,1 @@
+{"revision":0,"selected":[{"id":"greenhouse.climate.ClimateRules.rejectsBelowSensorRange","reason":"NO_BASELINE"},{"id":"greenhouse.climate.ClimateRules.acceptsReading","reason":"NO_BASELINE"}],"outcomes":{"greenhouse.climate.ClimateRules.rejectsBelowSensorRange":"PASSED","greenhouse.climate.ClimateRules.acceptsReading":"PASSED"}}

@@ -1,0 +1,1 @@
+{"revision":0,"selected":[{"id":"rental.shop.RentalRules.rejectsBlankModelName","reason":"NO_BASELINE"},{"id":"rental.shop.RentalRules.acceptsLongSerial","reason":"NO_BASELINE"}],"outcomes":{"rental.shop.RentalRules.rejectsBlankModelName":"PASSED","rental.shop.RentalRules.acceptsLongSerial":"PASSED"}}

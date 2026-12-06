@@ -1,0 +1,1 @@
+{"revision":0,"selected":[{"id":"courier.delivery.DeliveryRules.rejectsBlankParcelLabel","reason":"NO_BASELINE"},{"id":"courier.delivery.DeliveryRules.acceptsCrateLabel","reason":"NO_BASELINE"}],"outcomes":{"courier.delivery.DeliveryRules.acceptsCrateLabel":"PASSED","courier.delivery.DeliveryRules.rejectsBlankParcelLabel":"PASSED"}}
