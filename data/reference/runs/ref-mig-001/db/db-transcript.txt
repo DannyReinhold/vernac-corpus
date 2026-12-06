@@ -1,0 +1,40 @@
+# ref-mig-001 database transcript (disposable PostgreSQL 16, container vc-ref-pg, 2026-12-06)
+# commands executed via: docker run --rm --network container:<pg> -v <db-dir>:/sql:ro postgres:16-alpine psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -f /sql/<file>
+
+$ psql -f /sql/V1__init.sql
+CREATE TABLE
+ALTER TABLE
+
+$ psql -f /sql/V0__seed_existing_rows.sql   # existing production rows before the upgrade
+INSERT 0 1
+INSERT 0 1
+
+$ psql -f /sql/chk_rows_before.sql
+ id | quantity | price_cents 
+----+----------+-------------
+  1 |      480 |         250
+  2 |      500 |         999
+(2 rows)
+
+$ psql -f /sql/chk_insert_1000_before.sql   # pre-upgrade: 1000 must be rejected
+ERROR:  new row for relation "farm_order_line" violates check constraint "farm_order_line_quantity_bound"
+DETAIL:  Failing row contains (3, 1000, 250).
+
+$ psql -f /sql/V2__raise_quantity_bound.sql
+ALTER TABLE
+ALTER TABLE
+
+$ psql -f /sql/chk_insert_1000_after.sql    # post-upgrade: 1000 accepted
+INSERT 0 1
+
+$ psql -f /sql/chk_insert_1001_after.sql    # post-upgrade: 1001 still rejected
+ERROR:  new row for relation "farm_order_line" violates check constraint "farm_order_line_quantity_bound"
+DETAIL:  Failing row contains (5, 1001, 250).
+
+$ psql -f /sql/chk_rows_after.sql           # old rows preserved
+ id | quantity | price_cents 
+----+----------+-------------
+  1 |      480 |         250
+  2 |      500 |         999
+  4 |     1000 |         250
+(3 rows)
