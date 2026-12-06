@@ -69,6 +69,18 @@
     },
     "solution_ref": { "type": "string", "description": "Path to golden solution, e.g. solutions/T01-library-loan/" },
     "daemon_verified": { "type": "boolean", "default": false },
+    "daemon_verification": {
+      "type": "object",
+      "required": ["date", "method", "result"],
+      "additionalProperties": false,
+      "properties": {
+        "date": { "type": "string" },
+        "method": { "type": "string" },
+        "result": { "type": "string" }
+      },
+      "description": "How and when the solution was verified against the real daemon"
+    },
+    "verification_notes": { "type": "string", "description": "Free-form verification remarks" },
     "anonymization_review": {
       "type": "object",
       "required": ["status"],
