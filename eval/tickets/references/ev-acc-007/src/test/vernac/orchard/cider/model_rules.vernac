@@ -1,0 +1,19 @@
+namespace orchard.cider;
+
+suite CiderBatchLifecycle {
+    scenario readiesABrewingBatch {
+        given a = CiderBatch(CiderLabel("Dry sparkling press"), BatchStatus.BREWING);
+        when a.markReady();
+        expect a.status equals BatchStatus.READY;
+    }
+
+    scenario discardsABrewingBatch {
+        given a = CiderBatch(CiderLabel("Sweet single-variety press"), BatchStatus.BREWING);
+        when a.discard();
+        expect a.status equals BatchStatus.DISCARDED;
+    }
+
+    scenario rejectsBlankCiderLabel {
+        expect CiderLabel(" ") is invalid;
+    }
+}

@@ -1,0 +1,19 @@
+namespace planetarium.shows;
+
+suite ShowLifecycle {
+    scenario startsAScheduledShow {
+        given a = PlanetariumShow(ShowName("Autumn constellation tour"), ShowStatus.SCHEDULED);
+        when a.startRunning();
+        expect a.status equals ShowStatus.RUNNING;
+    }
+
+    scenario archivesAScheduledShow {
+        given a = PlanetariumShow(ShowName("Comet spotting evening"), ShowStatus.SCHEDULED);
+        when a.archive();
+        expect a.status equals ShowStatus.ARCHIVEDSHOW;
+    }
+
+    scenario rejectsBlankShowName {
+        expect ShowName(" ") is invalid;
+    }
+}

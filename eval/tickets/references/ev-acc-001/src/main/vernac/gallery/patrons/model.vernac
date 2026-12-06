@@ -1,0 +1,10 @@
+namespace gallery.patrons;
+
+value PatronName(String) validates {
+    require !(self string isBlank) else BlankPatronName.
+};
+
+value VisitorCount(int count) validates {
+    require (self count >= 1) else TooSmallVisitorCount.
+    require (self count <= 500) else TooLargeVisitorCount.
+};

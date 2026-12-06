@@ -1,0 +1,19 @@
+namespace studio.rehearsal;
+
+id SessionId;
+
+value PieceTitle(String) validates {
+    require !(self string isBlank) else BlankPieceTitle.
+};
+
+value SessionStatus = PLANNED | HELD | CANCELLED;
+
+aggregate Rehearsal[SessionId](PieceTitle title, mut SessionStatus status) behavior {
+    modify void markHeld() vernac {
+        self status = SessionStatus HELD.
+    }
+
+    modify void markCancelled() vernac {
+        self status = SessionStatus CANCELLED.
+    }
+};

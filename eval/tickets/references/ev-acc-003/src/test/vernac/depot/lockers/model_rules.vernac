@@ -1,0 +1,20 @@
+namespace depot.lockers;
+
+suite LockerRules {
+    scenario rejectsBlankLockerCode {
+        expect LockerCode(" ") is invalid;
+    }
+
+    scenario rejectsTooSmallLockerCount {
+        expect LockerCount(0) is invalid;
+    }
+
+    scenario rejectsTooLargeLockerCount {
+        expect LockerCount(251) is invalid;
+    }
+
+    scenario acceptsTypicalLockerCount {
+        given c = LockerCount(80);
+        expect c.count equals 80;
+    }
+}

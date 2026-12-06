@@ -1,0 +1,19 @@
+namespace orchard.cider;
+
+id BatchId;
+
+value CiderLabel(String) validates {
+    require !(self string isBlank) else BlankCiderLabel.
+};
+
+value BatchStatus = BREWING | READY | DISCARDED;
+
+aggregate CiderBatch[BatchId](CiderLabel label, mut BatchStatus status) behavior {
+    modify void markReady() vernac {
+        self status = BatchStatus READY.
+    }
+
+    modify void discard() vernac {
+        self status = BatchStatus DISCARDED.
+    }
+};

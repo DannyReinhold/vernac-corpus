@@ -1,0 +1,10 @@
+namespace depot.lockers;
+
+value LockerCode(String) validates {
+    require !(self string isBlank) else BlankLockerCode.
+};
+
+value LockerCount(int count) validates {
+    require (self count >= 1) else TooSmallLockerCount.
+    require (self count <= 250) else TooLargeLockerCount.
+};

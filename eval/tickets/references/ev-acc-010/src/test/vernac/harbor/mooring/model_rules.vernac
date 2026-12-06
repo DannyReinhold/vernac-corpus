@@ -1,0 +1,19 @@
+namespace harbor.mooring;
+
+suite MooringRules {
+    scenario rejectsUnsafeForce {
+        given a = Mooring(Kilonewtons(600), Kilonewtons(50));
+        when a.applyForce(Kilonewtons(700)) rejects UnsafeForce;
+        expect a.appliedForce equals Kilonewtons(50);
+    }
+
+    scenario acceptsSafeForce {
+        given a = Mooring(Kilonewtons(600), Kilonewtons(50));
+        when a.applyForce(Kilonewtons(550));
+        expect a.appliedForce equals Kilonewtons(550);
+    }
+
+    scenario rejectsNonPositiveForce {
+        expect Kilonewtons(0) is invalid;
+    }
+}

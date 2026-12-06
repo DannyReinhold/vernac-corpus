@@ -1,0 +1,19 @@
+namespace quarry.haulage;
+
+suite HaulageRules {
+    scenario rejectsOverload {
+        given a = HaulTruck(Tons(450), Tons(80));
+        when a.declareLoad(Tons(500)) rejects Overloaded;
+        expect a.declaredLoad equals Tons(80);
+    }
+
+    scenario acceptsWithinCapacity {
+        given a = HaulTruck(Tons(450), Tons(80));
+        when a.declareLoad(Tons(400));
+        expect a.declaredLoad equals Tons(400);
+    }
+
+    scenario rejectsNonPositiveLoad {
+        expect Tons(0) is invalid;
+    }
+}

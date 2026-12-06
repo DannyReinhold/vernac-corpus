@@ -1,0 +1,10 @@
+namespace theater.seating;
+
+value SeatLabel(String) validates {
+    require !(self string isBlank) else BlankSeatLabel.
+};
+
+value RowNumber(int row) validates {
+    require (self row >= 1) else TooSmallRowNumber.
+    require (self row <= 40) else TooLargeRowNumber.
+};

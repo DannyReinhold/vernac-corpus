@@ -1,0 +1,18 @@
+namespace quarry.haulage;
+
+id TruckId;
+
+value Tons(int tons) validates {
+    require (self tons >= 1) else NonPositiveTons.
+    require (self tons <= 900) else TonsTooLarge.
+};
+
+aggregate HaulTruck[TruckId](Tons capacity, mut Tons declaredLoad)
+    validates {
+        require (self declaredLoad tons) <= (self capacity tons) else Overloaded.
+    }
+    behavior {
+        modify void declareLoad(Tons declaredLoad) vernac {
+            self declaredLoad = declaredLoad.
+        }
+    };

@@ -1,0 +1,20 @@
+namespace gallery.patrons;
+
+suite PatronRules {
+    scenario rejectsBlankPatronName {
+        expect PatronName(" ") is invalid;
+    }
+
+    scenario rejectsTooSmallVisitorCount {
+        expect VisitorCount(0) is invalid;
+    }
+
+    scenario rejectsTooLargeVisitorCount {
+        expect VisitorCount(501) is invalid;
+    }
+
+    scenario acceptsTypicalVisitorCount {
+        given c = VisitorCount(120);
+        expect c.count equals 120;
+    }
+}

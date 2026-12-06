@@ -1,0 +1,20 @@
+namespace circus.tickets;
+
+suite TicketRules {
+    scenario rejectsBlankTicketCode {
+        expect TicketCode(" ") is invalid;
+    }
+
+    scenario rejectsTooSmallSeatCount {
+        expect SeatCount(0) is invalid;
+    }
+
+    scenario rejectsTooLargeSeatCount {
+        expect SeatCount(91) is invalid;
+    }
+
+    scenario acceptsTypicalSeatCount {
+        given c = SeatCount(45);
+        expect c.seats equals 45;
+    }
+}

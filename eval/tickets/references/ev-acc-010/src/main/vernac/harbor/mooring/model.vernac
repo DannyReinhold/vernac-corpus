@@ -1,0 +1,18 @@
+namespace harbor.mooring;
+
+id BerthId;
+
+value Kilonewtons(int kilonewtons) validates {
+    require (self kilonewtons >= 1) else NonPositiveForce.
+    require (self kilonewtons <= 800) else ForceTooLarge.
+};
+
+aggregate Mooring[BerthId](Kilonewtons safeLimit, mut Kilonewtons appliedForce)
+    validates {
+        require (self appliedForce kilonewtons) <= (self safeLimit kilonewtons) else UnsafeForce.
+    }
+    behavior {
+        modify void applyForce(Kilonewtons appliedForce) vernac {
+            self appliedForce = appliedForce.
+        }
+    };

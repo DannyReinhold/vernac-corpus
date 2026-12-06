@@ -1,0 +1,10 @@
+namespace circus.tickets;
+
+value TicketCode(String) validates {
+    require !(self string isBlank) else BlankTicketCode.
+};
+
+value SeatCount(int seats) validates {
+    require (self seats >= 1) else TooSmallSeatCount.
+    require (self seats <= 90) else TooLargeSeatCount.
+};

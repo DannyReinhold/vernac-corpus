@@ -1,0 +1,19 @@
+namespace planetarium.shows;
+
+id ShowId;
+
+value ShowName(String) validates {
+    require !(self string isBlank) else BlankShowName.
+};
+
+value ShowStatus = SCHEDULED | RUNNING | ARCHIVEDSHOW;
+
+aggregate PlanetariumShow[ShowId](ShowName name, mut ShowStatus status) behavior {
+    modify void startRunning() vernac {
+        self status = ShowStatus RUNNING.
+    }
+
+    modify void archive() vernac {
+        self status = ShowStatus ARCHIVEDSHOW.
+    }
+};

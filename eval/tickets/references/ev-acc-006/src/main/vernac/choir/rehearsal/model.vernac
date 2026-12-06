@@ -1,0 +1,19 @@
+namespace choir.rehearsal;
+
+id RehearsalId;
+
+value AnthemTitle(String) validates {
+    require !(self string isBlank) else BlankAnthemTitle.
+};
+
+value AnthemStatus = DRAFT | PUBLISHED | WITHDRAWN;
+
+aggregate Anthem[RehearsalId](AnthemTitle title, mut AnthemStatus status) behavior {
+    modify void publish() vernac {
+        self status = AnthemStatus PUBLISHED.
+    }
+
+    modify void withdraw() vernac {
+        self status = AnthemStatus WITHDRAWN.
+    }
+};

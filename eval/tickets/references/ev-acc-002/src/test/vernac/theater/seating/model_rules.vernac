@@ -1,0 +1,20 @@
+namespace theater.seating;
+
+suite SeatingRules {
+    scenario rejectsBlankSeatLabel {
+        expect SeatLabel(" ") is invalid;
+    }
+
+    scenario rejectsTooSmallRowNumber {
+        expect RowNumber(0) is invalid;
+    }
+
+    scenario rejectsTooLargeRowNumber {
+        expect RowNumber(41) is invalid;
+    }
+
+    scenario acceptsTypicalRowNumber {
+        given c = RowNumber(12);
+        expect c.row equals 12;
+    }
+}

@@ -1,0 +1,19 @@
+namespace studio.rehearsal;
+
+suite RehearsalLifecycle {
+    scenario holdsAPlannedSession {
+        given a = Rehearsal(PieceTitle("Evening scales in E minor"), SessionStatus.PLANNED);
+        when a.markHeld();
+        expect a.status equals SessionStatus.HELD;
+    }
+
+    scenario cancelsAPlannedSession {
+        given a = Rehearsal(PieceTitle("Percussion warm-up"), SessionStatus.PLANNED);
+        when a.markCancelled();
+        expect a.status equals SessionStatus.CANCELLED;
+    }
+
+    scenario rejectsBlankPieceTitle {
+        expect PieceTitle(" ") is invalid;
+    }
+}

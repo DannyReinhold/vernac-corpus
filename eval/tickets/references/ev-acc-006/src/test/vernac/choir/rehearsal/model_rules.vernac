@@ -1,0 +1,19 @@
+namespace choir.rehearsal;
+
+suite AnthemLifecycle {
+    scenario publishesADraftAnthem {
+        given a = Anthem(AnthemTitle("Morning cantata in G"), AnthemStatus.DRAFT);
+        when a.publish();
+        expect a.status equals AnthemStatus.PUBLISHED;
+    }
+
+    scenario withdrawsADraftAnthem {
+        given a = Anthem(AnthemTitle("Evening motet"), AnthemStatus.DRAFT);
+        when a.withdraw();
+        expect a.status equals AnthemStatus.WITHDRAWN;
+    }
+
+    scenario rejectsBlankAnthemTitle {
+        expect AnthemTitle(" ") is invalid;
+    }
+}
