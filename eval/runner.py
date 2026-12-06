@@ -46,7 +46,7 @@ def reference_files(refdir):
     return files
 
 def load_api_key(cfg):
-    key = load_api_key(cfg)
+    key = os.environ.get(cfg.get("api_key_env", "OPENAI_API_KEY"), "")
     f = cfg.get("api_key_file")
     if f and not key:
         want = cfg.get("api_key_var", "OPENROUTER_API_KEY")
@@ -70,7 +70,7 @@ def live_answer(cfg, context, ticket_text):
             {"role": "user", "content": ticket_text},
         ],
     }
-    key = os.environ.get(cfg.get("api_key_env", "OPENAI_API_KEY"), "")
+    key = load_api_key(cfg)
     req = urllib.request.Request(
         cfg["base_url"].rstrip("/") + "/chat/completions",
         data=json.dumps(body).encode(),
