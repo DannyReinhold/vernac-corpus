@@ -1,0 +1,20 @@
+namespace exhibits.crowds;
+
+suite CrowdRules {
+    scenario rejectsBlankVisitorBadge {
+        expect VisitorBadge(" ") is invalid;
+    }
+
+    scenario rejectsTooSmallGroupSize {
+        expect GroupSize(0) is invalid;
+    }
+
+    scenario rejectsTooLargeGroupSize {
+        expect GroupSize(31) is invalid;
+    }
+
+    scenario acceptsTypicalGroupSize {
+        given c = GroupSize(15);
+        expect c.size equals 15;
+    }
+}

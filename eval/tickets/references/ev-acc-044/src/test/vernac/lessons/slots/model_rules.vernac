@@ -1,0 +1,19 @@
+namespace lessons.slots;
+
+suite SlotLifecycle {
+    scenario booksAFreeSlot {
+        given a = LessonSlot(LessonTopic("Intro kayaking"), SlotStatus.FREE);
+        when a.book();
+        expect a.status equals SlotStatus.BOOKED;
+    }
+
+    scenario missesAFreeSlot {
+        given a = LessonSlot(LessonTopic("Rescue practice"), SlotStatus.FREE);
+        when a.markMissed();
+        expect a.status equals SlotStatus.MISSED;
+    }
+
+    scenario rejectsBlankLessonTopic {
+        expect LessonTopic(" ") is invalid;
+    }
+}

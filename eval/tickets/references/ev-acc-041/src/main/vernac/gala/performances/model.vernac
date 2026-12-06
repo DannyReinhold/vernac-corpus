@@ -1,0 +1,19 @@
+namespace gala.performances;
+
+id PerformanceId;
+
+value ActName(String) validates {
+    require !(self string isBlank) else BlankActName.
+};
+
+value ActStatus = LISTED | STAGED | DROPPED;
+
+aggregate Act[PerformanceId](ActName name, mut ActStatus status) behavior {
+    modify void markStaged() vernac {
+        self status = ActStatus STAGED.
+    }
+
+    modify void markDropped() vernac {
+        self status = ActStatus DROPPED.
+    }
+};

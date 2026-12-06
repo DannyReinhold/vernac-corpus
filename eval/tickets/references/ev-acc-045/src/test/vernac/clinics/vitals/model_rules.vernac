@@ -1,0 +1,19 @@
+namespace clinics.vitals;
+
+suite VitalRules {
+    scenario rejectsOutOfRange {
+        given a = VitalSet(MmHg(180), MmHg(40));
+        when a.recordDiastolic(MmHg(200)) rejects OutOfRange;
+        expect a.diastolic equals MmHg(40);
+    }
+
+    scenario acceptsWithinRange {
+        given a = VitalSet(MmHg(180), MmHg(40));
+        when a.recordDiastolic(MmHg(120));
+        expect a.diastolic equals MmHg(120);
+    }
+
+    scenario rejectsNonPositiveReading {
+        expect MmHg(0) is invalid;
+    }
+}

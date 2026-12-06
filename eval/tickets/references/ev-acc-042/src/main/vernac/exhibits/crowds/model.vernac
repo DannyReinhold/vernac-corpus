@@ -1,0 +1,10 @@
+namespace exhibits.crowds;
+
+value VisitorBadge(String) validates {
+    require !(self string isBlank) else BlankVisitorBadge.
+};
+
+value GroupSize(int size) validates {
+    require (self size >= 1) else TooSmallGroupSize.
+    require (self size <= 30) else TooLargeGroupSize.
+};
