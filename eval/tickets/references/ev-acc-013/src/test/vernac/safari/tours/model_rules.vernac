@@ -1,0 +1,11 @@
+namespace safari.tours;
+
+suite TourRules {
+    scenario rejectsBlankTourName {
+        expect TourName(" ") is invalid;
+    }
+
+    scenario rejectsNonPositiveDaysKm {
+        expect DaysKm(0) is invalid;
+    }
+}

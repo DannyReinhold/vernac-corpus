@@ -1,0 +1,23 @@
+namespace cinema.projections;
+
+id ProjectionId;
+
+value FilmTitle(String) validates {
+    require !(self string isBlank) else BlankFilmTitle.
+};
+
+recorded event ScreeningBooked(ProjectionId, FilmTitle);
+
+usecase BookScreening(ProjectionId projectionId, FilmTitle filmTitle)
+behavior {
+    execute vernac {
+        events emit: (ScreeningBooked projectionId: projectionId filmTitle: filmTitle).
+    }
+}
+
+synchronous listener CountBookedScreenings on ScreeningBooked
+behavior {
+    execute java {
+        System.out.println("Booked " + event.projectionId().asString());
+    }
+}

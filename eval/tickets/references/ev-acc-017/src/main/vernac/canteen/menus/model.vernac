@@ -1,0 +1,23 @@
+namespace canteen.menus;
+
+id MenuId;
+
+value DishLabel(String) validates {
+    require !(self string isBlank) else BlankDishLabel.
+};
+
+recorded event MenuPosted(MenuId, DishLabel);
+
+usecase PostMenu(MenuId menuId, DishLabel dishLabel)
+behavior {
+    execute vernac {
+        events emit: (MenuPosted menuId: menuId dishLabel: dishLabel).
+    }
+}
+
+synchronous listener CountPostedMenus on MenuPosted
+behavior {
+    execute java {
+        System.out.println("Posted " + event.menuId().asString());
+    }
+}

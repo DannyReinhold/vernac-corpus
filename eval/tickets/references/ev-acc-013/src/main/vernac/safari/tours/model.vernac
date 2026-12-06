@@ -1,0 +1,33 @@
+namespace safari.tours;
+
+id TourId;
+
+value TourName(String) validates {
+    require !(self string isBlank) else BlankTourName.
+};
+
+value DaysKm(int daysKm) validates {
+    require (self daysKm >= 1) else NonPositiveDistance.
+};
+
+value TourStatus = PLANNED | RUNNING | DONE;
+
+aggregate Tour[TourId](TourName name, TourName? alternateName, DaysKm distanceKm, TourStatus status)
+    list Tours;
+
+repository TourRepository for Tour {
+    find Tours byByStatus(TourStatus status)
+        where status = :status order by name;
+
+    find Tours inDistanceRange(DaysKm minimum, DaysKm maximum)
+        where distanceKm >= :minimum and distanceKm < :maximum order by distanceKm desc;
+
+    find Tours withoutAlternateName()
+        where alternateName is absent order by name;
+
+    find Tours longerThan(DaysKm? minimum)
+        where distanceKm > :minimum when present order by distanceKm desc;
+
+    find Tour? uniquelyNamed(TourName name)
+        where name = :name;
+}

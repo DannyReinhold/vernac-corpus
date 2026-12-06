@@ -1,0 +1,18 @@
+namespace glacier.trailhead;
+
+id RouteId;
+
+value Porters(int porters) validates {
+    require (self porters >= 1) else NonPositiveCrew.
+    require (self porters <= 50) else CrewTooLarge.
+};
+
+aggregate Ascent[RouteId](Porters porterLimit, mut Porters bookedPorters)
+    validates {
+        require (self bookedPorters porters) <= (self porterLimit porters) else CrewExceeded.
+    }
+    behavior {
+        modify void bookPorters(Porters bookedPorters) vernac {
+            self bookedPorters = bookedPorters.
+        }
+    };

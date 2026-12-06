@@ -1,0 +1,33 @@
+namespace mail.routes;
+
+id ShiftId;
+
+value ShiftCode(String) validates {
+    require !(self string isBlank) else BlankShiftCode.
+};
+
+value StopsCount(int stopsCount) validates {
+    require (self stopsCount >= 1) else NonPositiveStops.
+};
+
+value ShiftStatus = CREATED | ACTIVE | SETTLED;
+
+aggregate DeliveryShift[ShiftId](ShiftCode code, ShiftCode? legacyCode, StopsCount stops, ShiftStatus state)
+    list Shifts;
+
+repository ShiftRepository for DeliveryShift {
+    find Shifts byByState(ShiftStatus state)
+        where state = :state order by code;
+
+    find Shifts inStopsRange(StopsCount minimum, StopsCount maximum)
+        where stops >= :minimum and stops < :maximum order by stops desc;
+
+    find Shifts withoutLegacyCode()
+        where legacyCode is absent order by code;
+
+    find Shifts moreStopsThan(StopsCount? minimum)
+        where stops > :minimum when present order by stops desc;
+
+    find DeliveryShift? uniquelyCoded(ShiftCode code)
+        where code = :code;
+}

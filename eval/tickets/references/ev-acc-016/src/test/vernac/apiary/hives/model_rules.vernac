@@ -1,0 +1,11 @@
+namespace apiary.hives;
+
+suite HiveRules {
+    scenario rejectsBlankHiveLabel {
+        expect HiveLabel(" ") is invalid;
+    }
+
+    scenario rejectsNonPositiveFramesCount {
+        expect FramesCount(0) is invalid;
+    }
+}

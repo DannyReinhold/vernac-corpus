@@ -1,0 +1,11 @@
+namespace festival.stages;
+
+suite StageRules {
+    scenario rejectsBlankStageName {
+        expect StageName(" ") is invalid;
+    }
+
+    scenario rejectsNonPositiveCapacityRows {
+        expect CapacityRows(0) is invalid;
+    }
+}

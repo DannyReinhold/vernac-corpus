@@ -1,0 +1,12 @@
+namespace canteen.menus;
+
+suite MenuRules {
+    scenario rejectsBlankDishLabel {
+        expect DishLabel(" ") is invalid;
+    }
+
+    scenario acceptsDishLabel {
+        given label = DishLabel("soup-of-the-day");
+        expect label.string equals "soup-of-the-day";
+    }
+}

@@ -1,0 +1,23 @@
+namespace laundry.batches;
+
+id BatchCode;
+
+value BagTag(String) validates {
+    require !(self string isBlank) else BlankBagTag.
+};
+
+recorded event BagReceived(BatchCode, BagTag);
+
+usecase ReceiveBag(BatchCode batchCode, BagTag bagTag)
+behavior {
+    execute vernac {
+        events emit: (BagReceived batchCode: batchCode bagTag: bagTag).
+    }
+}
+
+synchronous listener CountReceivedBags on BagReceived
+behavior {
+    execute java {
+        System.out.println("Received " + event.batchCode().asString());
+    }
+}

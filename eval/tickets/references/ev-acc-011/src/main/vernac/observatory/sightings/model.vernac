@@ -1,0 +1,18 @@
+namespace observatory.sightings;
+
+id SightingId;
+
+value Minutes(int minutes) validates {
+    require (self minutes >= 1) else NonPositiveDuration.
+    require (self minutes <= 600) else DurationTooLarge.
+};
+
+aggregate Sighting[SightingId](Minutes maxDuration, mut Minutes trackedDuration)
+    validates {
+        require (self trackedDuration minutes) <= (self maxDuration minutes) else TooLong.
+    }
+    behavior {
+        modify void track(Minutes trackedDuration) vernac {
+            self trackedDuration = trackedDuration.
+        }
+    };

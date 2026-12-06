@@ -1,0 +1,12 @@
+namespace cinema.projections;
+
+suite ProjectionRules {
+    scenario rejectsBlankFilmTitle {
+        expect FilmTitle(" ") is invalid;
+    }
+
+    scenario acceptsFilmTitle {
+        given label = FilmTitle("night-doc-2041");
+        expect label.string equals "night-doc-2041";
+    }
+}

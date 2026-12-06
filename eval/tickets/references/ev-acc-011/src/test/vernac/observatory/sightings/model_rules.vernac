@@ -1,0 +1,19 @@
+namespace observatory.sightings;
+
+suite SightingRules {
+    scenario rejectsTooLongTracking {
+        given a = Sighting(Minutes(300), Minutes(15));
+        when a.track(Minutes(350)) rejects TooLong;
+        expect a.trackedDuration equals Minutes(15);
+    }
+
+    scenario acceptsWithinLimit {
+        given a = Sighting(Minutes(300), Minutes(15));
+        when a.track(Minutes(280));
+        expect a.trackedDuration equals Minutes(280);
+    }
+
+    scenario rejectsNonPositiveDuration {
+        expect Minutes(0) is invalid;
+    }
+}

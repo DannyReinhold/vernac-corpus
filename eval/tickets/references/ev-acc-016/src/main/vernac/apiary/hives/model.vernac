@@ -1,0 +1,33 @@
+namespace apiary.hives;
+
+id HiveId;
+
+value HiveLabel(String) validates {
+    require !(self string isBlank) else BlankHiveLabel.
+};
+
+value FramesCount(int framesCount) validates {
+    require (self framesCount >= 1) else NonPositiveFrames.
+};
+
+value HiveStatus = EMPTYHIVE | ACTIVEHIVE | RETIRED;
+
+aggregate Hive[HiveId](HiveLabel label, HiveLabel? queenTag, FramesCount frames, HiveStatus status)
+    list Hives;
+
+repository HiveRepository for Hive {
+    find Hives byByStatus(HiveStatus status)
+        where status = :status order by label;
+
+    find Hives inFramesRange(FramesCount minimum, FramesCount maximum)
+        where frames >= :minimum and frames < :maximum order by frames desc;
+
+    find Hives withoutQueenTag()
+        where queenTag is absent order by label;
+
+    find Hives moreFramesThan(FramesCount? minimum)
+        where frames > :minimum when present order by frames desc;
+
+    find Hive? uniquelyLabeled(HiveLabel label)
+        where label = :label;
+}

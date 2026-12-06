@@ -1,0 +1,19 @@
+namespace glacier.trailhead;
+
+suite AscentRules {
+    scenario rejectsCrewExceeded {
+        given a = Ascent(Porters(30), Porters(4));
+        when a.bookPorters(Porters(33)) rejects CrewExceeded;
+        expect a.bookedPorters equals Porters(4);
+    }
+
+    scenario acceptsWithinCrewLimit {
+        given a = Ascent(Porters(30), Porters(4));
+        when a.bookPorters(Porters(28));
+        expect a.bookedPorters equals Porters(28);
+    }
+
+    scenario rejectsNonPositiveCrew {
+        expect Porters(0) is invalid;
+    }
+}

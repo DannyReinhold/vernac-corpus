@@ -1,0 +1,12 @@
+namespace kitchen.orders;
+
+suite OrderRules {
+    scenario rejectsBlankItemName {
+        expect ItemName(" ") is invalid;
+    }
+
+    scenario acceptsItemName {
+        given label = ItemName("flat-white-2");
+        expect label.string equals "flat-white-2";
+    }
+}

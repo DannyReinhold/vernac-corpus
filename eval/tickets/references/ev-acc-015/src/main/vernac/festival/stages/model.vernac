@@ -1,0 +1,33 @@
+namespace festival.stages;
+
+id StageId;
+
+value StageName(String) validates {
+    require !(self string isBlank) else BlankStageName.
+};
+
+value CapacityRows(int capacityRows) validates {
+    require (self capacityRows >= 1) else NonPositiveRows.
+};
+
+value StageStatus = BUILDING | OPENSTAGE | STRUCK;
+
+aggregate Stage[StageId](StageName name, StageName? bannerTitle, CapacityRows rows, StageStatus status)
+    list Stages;
+
+repository StageRepository for Stage {
+    find Stages byByStatus(StageStatus status)
+        where status = :status order by name;
+
+    find Stages inRowsRange(CapacityRows minimum, CapacityRows maximum)
+        where rows >= :minimum and rows < :maximum order by rows desc;
+
+    find Stages withoutBannerTitle()
+        where bannerTitle is absent order by name;
+
+    find Stages moreRowsThan(CapacityRows? minimum)
+        where rows > :minimum when present order by rows desc;
+
+    find Stage? uniquelyNamed(StageName name)
+        where name = :name;
+}

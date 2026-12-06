@@ -1,0 +1,23 @@
+namespace kitchen.orders;
+
+id OrderId;
+
+value ItemName(String) validates {
+    require !(self string isBlank) else BlankItemName.
+};
+
+recorded event OrderPlaced(OrderId, ItemName);
+
+usecase PlaceOrder(OrderId orderId, ItemName itemName)
+behavior {
+    execute vernac {
+        events emit: (OrderPlaced orderId: orderId itemName: itemName).
+    }
+}
+
+synchronous listener CountPlacedOrders on OrderPlaced
+behavior {
+    execute java {
+        System.out.println("Placed " + event.orderId().asString());
+    }
+}

@@ -1,0 +1,12 @@
+namespace laundry.batches;
+
+suite LaundryRules {
+    scenario rejectsBlankBagTag {
+        expect BagTag(" ") is invalid;
+    }
+
+    scenario acceptsBagTag {
+        given label = BagTag("bag-114-starch");
+        expect label.string equals "bag-114-starch";
+    }
+}

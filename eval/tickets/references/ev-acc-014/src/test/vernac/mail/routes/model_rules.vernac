@@ -1,0 +1,11 @@
+namespace mail.routes;
+
+suite ShiftRules {
+    scenario rejectsBlankShiftCode {
+        expect ShiftCode(" ") is invalid;
+    }
+
+    scenario rejectsNonPositiveStopsCount {
+        expect StopsCount(0) is invalid;
+    }
+}
