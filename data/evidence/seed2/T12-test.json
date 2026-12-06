@@ -1,0 +1,1 @@
+{"revision":0,"selected":[{"id":"permits.export.PermitRules.rejectsBlankPermitCode","reason":"NO_BASELINE"},{"id":"permits.export.PermitRules.constructsPermit","reason":"NO_BASELINE"}],"outcomes":{"permits.export.PermitRules.constructsPermit":"PASSED","permits.export.PermitRules.rejectsBlankPermitCode":"PASSED"}}
