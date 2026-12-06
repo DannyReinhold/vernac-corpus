@@ -58,7 +58,10 @@ def main() -> int:
     ok, blocked = [], []
     for r in load_records():
         good, reasons = exportable(r)
-        (ok if good else blocked).append((r, reasons))
+        if good:
+            ok.append(r)
+        else:
+            blocked.append((r, reasons))
 
     for r, reasons in blocked:
         print(f"BLOCKED {r.get('run_id')}: {'; '.join(reasons)}")
