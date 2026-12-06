@@ -1,0 +1,55 @@
+namespace archive.documents;
+
+id DocumentId;
+
+value ShelfMark(String) validates {
+    require !(self string isBlank) else BlankShelfMark.
+};
+
+value ArchiveRejection = SEALED_DOCUMENT | MISSING_REASON;
+
+port Archive {
+    ShelfMark? lookup(DocumentId);
+    void purge();
+}
+
+adapter ArchiveHttp implements Archive {
+    configuration {
+        URI baseUri from "archive.base-url";
+    }
+    rest {
+        client http;
+        base baseUri;
+        ShelfMark? lookup(DocumentId documentId) {
+            GET "/documents/{documentId}";
+            response Payload using toShelfMark;
+            on 404 absent;
+            errors {
+                when status = 422 and response.code = "SEALED"
+                then reject ArchiveRejection.SEALED_DOCUMENT "The document is sealed";
+
+                when status = 409 and response.meta.reason is absent
+                then reject ArchiveRejection.MISSING_REASON "No reason was supplied";
+
+                when status = 429 and response.attempts >= 2
+                then fail remote RATE_LIMITED "The remote archive is limiting requests";
+
+                when status = 401
+                then fail local AUTHENTICATION "Check the configured credentials";
+
+                otherwise default;
+            }
+        }
+        void purge() {
+            DELETE "/documents";
+            errors {
+                when status = 409
+                then fail remote UNEXPECTED_STATUS "Purge conflict";
+            }
+        }
+    }
+    schema Payload(String shelfMark);
+    schema Problem(String? code, Meta? meta, int? attempts);
+    schema Meta(String? reason);
+    mapping toShelfMark: ShelfMark <- Payload { string <- source.shelfMark; }
+}

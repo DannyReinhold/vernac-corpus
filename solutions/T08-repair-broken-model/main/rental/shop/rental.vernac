@@ -1,0 +1,24 @@
+namespace rental.shop;
+
+id BikeId;
+
+value ModelName(String) validates {
+    require !(self string isBlank) else BlankModelName.
+};
+
+value SerialNumber(long);
+
+value Nickname(String);
+
+value RentalState = AVAILABLE | RENTED | RETIRED;
+
+aggregate Bike[BikeId](ModelName modelName, Nickname? nickname, SerialNumber serialNumber, mut RentalState rentalState)
+    list Bikes;
+
+repository BikeRepository for Bike {
+    find Bikes byState(RentalState rentalState)
+        where rentalState = :rentalState order by modelName;
+
+    find Bikes withoutNickname()
+        where nickname is absent order by modelName;
+}

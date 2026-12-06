@@ -1,0 +1,23 @@
+namespace courier.delivery;
+
+id DeliveryId;
+
+value ParcelLabel(String) validates {
+    require !(self string isBlank) else BlankParcelLabel.
+};
+
+recorded event DeliveryConfirmed(DeliveryId, ParcelLabel);
+
+usecase ConfirmDelivery(DeliveryId deliveryId, ParcelLabel parcelLabel)
+behavior {
+    execute vernac {
+        events emit: (DeliveryConfirmed deliveryId: deliveryId parcelLabel: parcelLabel).
+    }
+}
+
+synchronous listener CountConfirmedDelivery on DeliveryConfirmed
+behavior {
+    execute java {
+        System.out.println("Confirmed " + event.deliveryId().asString());
+    }
+}
