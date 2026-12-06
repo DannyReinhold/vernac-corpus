@@ -23,6 +23,17 @@
     ]
   },
   "solution_ref": "solutions/T03-bike-fleet-transitions/",
-  "daemon_verified": false,
-  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented freight domain; no real data." }
+  "daemon_verified": true,
+  "anonymization_review": {
+    "status": "passed",
+    "reviewer": "Danny Reinhold",
+    "date": "2026-12-06",
+    "notes": "Invented freight domain; no real data."
+  },
+  "daemon_verification": {
+    "date": "2026-12-06",
+    "method": "Vernac 1.0.0 ScenarioCli (check + test) executed against the real CLI on the build host",
+    "result": "workspace compiles, all listed scenarios PASSED"
+  },
+  "verification_notes": "Invariant expressed via aggregate validates comparing component values ((self declaredLoad grams) <= (self capacity grams)); 3/3 scenarios PASSED."
 }

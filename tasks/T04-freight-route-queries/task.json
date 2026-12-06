@@ -21,12 +21,30 @@
   "checks": {
     "compile": true,
     "daemon_green": true,
-    "scenario_ids": [],
+    "scenario_ids": [
+      "hiking.trails.TrailRules.rejectsBlankTrailName",
+      "hiking.trails.TrailRules.rejectsNonPositiveLength"
+    ],
     "textual": [
-      { "pattern": "reference\\s*!=\\s*:reference", "must_not_match": true, "note": "absence must use is absent" }
+      {
+        "pattern": "reference\\s*!=\\s*:reference",
+        "must_not_match": true,
+        "note": "absence must use is absent"
+      }
     ]
   },
   "solution_ref": "solutions/T04-freight-route-queries/",
-  "daemon_verified": false,
-  "anonymization_review": { "status": "passed", "reviewer": "Danny Reinhold", "date": "2026-12-06", "notes": "Invented hiking domain; no real data." }
+  "daemon_verified": true,
+  "anonymization_review": {
+    "status": "passed",
+    "reviewer": "Danny Reinhold",
+    "date": "2026-12-06",
+    "notes": "Invented hiking domain; no real data."
+  },
+  "daemon_verification": {
+    "date": "2026-12-06",
+    "method": "Vernac 1.0.0 ScenarioCli (check + test) executed against the real CLI on the build host",
+    "result": "workspace compiles, all listed scenarios PASSED"
+  },
+  "verification_notes": "Adjusted for real 1.0.0: the createdAt-ordering query was dropped (no timestamp field in the domain-profile aggregate); the optional-parameter query keeps its `when present` guard after the predicate; acceptance via two rejection scenarios (2/2 PASSED). Constructor calls with optional arguments require the optional to be supplied."
 }
