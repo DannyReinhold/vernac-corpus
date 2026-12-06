@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-023",
+  "kind": "implementation",
+  "skill": "entity-collections",
+  "ticket": "Workspace profile: domain.\nNamespace: roads.segments.\nTask: Model lighting of road segments. A RoadSegment aggregate is identified by SegmentId and holds a mutable collection of SegmentLamp entities (each identified by LampId with a non-blank LampCode) plus a mutable LampCount total. Provide an addLamp modify behavior, a SegmentRepository, a SegmentInspection service with a count method, and an AddSegmentLamp usecase that loads, adds, saves and returns the lamp id and code via Result.\nProvide exactly these files:\n- src/main/vernac/roads/segments/model.vernac\n- src/test/vernac/roads/segments/model_rules.vernac\nThe test suite must contain these scenario ids: addsLamps, rejectsBlankLampCode, startsEmpty.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "addsLamps",
+      "rejectsBlankLampCode",
+      "startsEmpty"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

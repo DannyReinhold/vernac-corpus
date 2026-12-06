@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-031",
+  "kind": "implementation",
+  "skill": "port-adapter",
+  "ticket": "Workspace profile: domain.\nNamespace: greenhouse.vents.\nTask: Model vent aperture sensing of a greenhouse wall. Define a bounded value object Aperture (raw int must stay above -200), a VentActuator port with a single current() operation, a VentServo adapter with an int offsetTenths configuration and a ThreadLocalRandom-based reading, and a ReadAperture usecase returning the sensor current value.\nProvide exactly these files:\n- src/main/vernac/greenhouse/vents/model.vernac\n- src/test/vernac/greenhouse/vents/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsReading, rejectsBelowVentRange.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsReading",
+      "rejectsBelowVentRange"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

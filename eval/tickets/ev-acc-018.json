@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-018",
+  "kind": "implementation",
+  "skill": "recorded-events",
+  "ticket": "Workspace profile: domain.\nNamespace: kitchen.orders.\nTask: Model orders of a cafe kitchen. Define a recorded event OrderPlaced carrying an OrderId and an ItemName. Provide a PlaceOrder usecase that emits OrderPlaced, and a synchronous listener CountPlacedOrders on OrderPlaced that prints the order id to the console.\nProvide exactly these files:\n- src/main/vernac/kitchen/orders/model.vernac\n- src/test/vernac/kitchen/orders/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsItemName, rejectsBlankItemName.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsItemName",
+      "rejectsBlankItemName"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

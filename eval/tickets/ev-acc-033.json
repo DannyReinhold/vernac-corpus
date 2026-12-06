@@ -1,0 +1,20 @@
+{
+  "id": "ev-acc-033",
+  "kind": "implementation",
+  "skill": "rest-errors",
+  "ticket": "Workspace profile: domain.\nNamespace: permits.archive.\nTask: Model a REST client for a permit archive. Define a non-blank SlotMark value object, a PermitArchiveRejection enum with SEALED_PERMIT and MISSING_NOTE, a PermitArchive port with lookup and purge, and a PermitArchiveHttp adapter: GET /permits/{id} with path binding, Payload response mapped to SlotMark, absent on 404, and error handling that rejects 422/SEALED as SEALED_PERMIT, rejects 409 with absent note as MISSING_NOTE, fails remote on 429 with attempts >= 2, fails local AUTHENTICATION on 401, otherwise default; plus DELETE /permits failing remote on 409. Declare the Payload, PermitProblem and PermitMeta schemas and the mapping.\nProvide exactly these files:\n- src/main/vernac/permits/archive/model.vernac\n- src/test/vernac/permits/archive/model_rules.vernac\nThe test suite must contain these scenario ids: rejectsBlankSlotMark.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "rejectsBlankSlotMark"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-030",
+  "kind": "implementation",
+  "skill": "port-adapter",
+  "ticket": "Workspace profile: domain.\nNamespace: weather.masts.\nTask: Model wind sensing of a measurement mast. Define a bounded value object WindSpeed (raw int must stay above -500), a MastAnemometer port with a single current() operation, a MastStation adapter with an int offsetTenths configuration and a ThreadLocalRandom-based reading, and a ReadWind usecase returning the sensor current value.\nProvide exactly these files:\n- src/main/vernac/weather/masts/model.vernac\n- src/test/vernac/weather/masts/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsReading, rejectsBelowMastRange.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsReading",
+      "rejectsBelowMastRange"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

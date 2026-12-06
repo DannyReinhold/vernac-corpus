@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-029",
+  "kind": "implementation",
+  "skill": "port-adapter",
+  "ticket": "Workspace profile: domain.\nNamespace: lighthouse.beacons.\nTask: Model beacon intensity sensing of a lighthouse. Define a Celsius-style bounded value object Candelas (tenths notation is not needed; the raw int must stay above -90000), a BeaconSensor port with a single current() operation, a LighthousePhotometer adapter with an int offsetCandelas configuration and a ThreadLocalRandom-based reading, and a ReadBeacon usecase returning the sensor current value.\nProvide exactly these files:\n- src/main/vernac/lighthouse/beacons/model.vernac\n- src/test/vernac/lighthouse/beacons/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsReading, rejectsBelowBeaconRange.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsReading",
+      "rejectsBelowBeaconRange"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

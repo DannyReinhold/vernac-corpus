@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-022",
+  "kind": "implementation",
+  "skill": "entity-collections",
+  "ticket": "Workspace profile: domain.\nNamespace: aquarium.tanks.\nTask: Model fish stocks of aquarium tanks. A Tank aggregate is identified by TankId and holds a mutable collection of TankFish entities (each identified by FishId with a non-blank SpeciesName) plus a mutable FishCount total. Provide an addFish modify behavior, a TankRepository, a TankInspection service with a count method, and an AddTankFish usecase that loads, adds, saves and returns the fish id and species via Result.\nProvide exactly these files:\n- src/main/vernac/aquarium/tanks/model.vernac\n- src/test/vernac/aquarium/tanks/model_rules.vernac\nThe test suite must contain these scenario ids: addsFish, rejectsBlankSpeciesName, startsEmpty.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "addsFish",
+      "rejectsBlankSpeciesName",
+      "startsEmpty"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

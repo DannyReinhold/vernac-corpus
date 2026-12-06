@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-026",
+  "kind": "implementation",
+  "skill": "service-computation",
+  "ticket": "Workspace profile: domain.\nNamespace: bicycle.baskets.\nTask: Model cargo baskets of a delivery bicycle. A Basket aggregate is identified by BasketId and holds a mutable collection of BasketItem entities (each identified by ItemId with a non-blank ItemName and a positive Grams weight) plus a mutable TotalGrams sum. Provide a putIn modify behavior, a BasketRepository, a BasketMath service whose sum method adds up all gram weights, and a PutItemInBasket usecase that loads, adds, saves and returns the item id.\nProvide exactly these files:\n- src/main/vernac/bicycle/baskets/model.vernac\n- src/test/vernac/bicycle/baskets/model_rules.vernac\nThe test suite must contain these scenario ids: accumulatesWeight, rejectsZeroGrams, startsEmpty.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "accumulatesWeight",
+      "rejectsZeroGrams",
+      "startsEmpty"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

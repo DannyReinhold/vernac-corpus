@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-019",
+  "kind": "implementation",
+  "skill": "recorded-events",
+  "ticket": "Workspace profile: domain.\nNamespace: laundry.batches.\nTask: Model laundry intake of a hotel laundry. Define a recorded event BagReceived carrying a BatchCode and a BagTag. Provide a ReceiveBag usecase that emits BagReceived, and a synchronous listener CountReceivedBags on BagReceived that prints the batch code to the console.\nProvide exactly these files:\n- src/main/vernac/laundry/batches/model.vernac\n- src/test/vernac/laundry/batches/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsBagTag, rejectsBlankBagTag.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsBagTag",
+      "rejectsBlankBagTag"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

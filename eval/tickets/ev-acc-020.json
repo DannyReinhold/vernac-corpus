@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-020",
+  "kind": "implementation",
+  "skill": "recorded-events",
+  "ticket": "Workspace profile: domain.\nNamespace: cinema.projections.\nTask: Model screenings of a repertory cinema. Define a recorded event ScreeningBooked carrying a ProjectionId and a FilmTitle. Provide a BookScreening usecase that emits ScreeningBooked, and a synchronous listener CountBookedScreenings on ScreeningBooked that prints the projection id to the console.\nProvide exactly these files:\n- src/main/vernac/cinema/projections/model.vernac\n- src/test/vernac/cinema/projections/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsFilmTitle, rejectsBlankFilmTitle.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsFilmTitle",
+      "rejectsBlankFilmTitle"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ev-acc-034",
+  "kind": "implementation",
+  "skill": "rest-errors",
+  "ticket": "Workspace profile: domain.\nNamespace: estates.registers.\nTask: Model a REST client for an estates register office. Define a non-blank FolioMark value object, a RegisterRejection enum with SEALED_FOLIO and MISSING_STAMP, a RegisterOffice port with lookup and purge, and a RegisterOfficeHttp adapter: GET /folios/{id} with path binding, FolioPayload response mapped to FolioMark, absent on 404, and error handling that rejects 422/SEALED as SEALED_FOLIO, rejects 409 with absent stamp as MISSING_STAMP, fails remote on 429 with attempts >= 2, fails local AUTHENTICATION on 401, otherwise default; plus DELETE /folios failing remote on 409. Declare the FolioPayload, RegisterProblem and RegisterMeta schemas and the mapping.\nProvide exactly these files:\n- src/main/vernac/estates/registers/model.vernac\n- src/test/vernac/estates/registers/model_rules.vernac\nThe test suite must contain these scenario ids: rejectsBlankFolioMark.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "rejectsBlankFolioMark"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

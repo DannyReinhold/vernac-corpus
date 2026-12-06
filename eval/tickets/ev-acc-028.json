@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-028",
+  "kind": "implementation",
+  "skill": "service-computation",
+  "ticket": "Workspace profile: domain.\nNamespace: station.platforms.\nTask: Model rolling stock on station platforms. A Platform aggregate is identified by PlatformId and holds a mutable collection of PlatformUnit entities (each identified by UnitId with a non-blank UnitCode and a positive Cars count) plus a mutable TotalCars sum. Provide an assign modify behavior, a PlatformRepository, a PlatformMath service whose sum method adds up all car counts, and an AssignUnit usecase that loads, assigns, saves and returns the unit id.\nProvide exactly these files:\n- src/main/vernac/station/platforms/model.vernac\n- src/test/vernac/station/platforms/model_rules.vernac\nThe test suite must contain these scenario ids: accumulatesCars, rejectsZeroCars, startsEmpty.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "accumulatesCars",
+      "rejectsZeroCars",
+      "startsEmpty"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

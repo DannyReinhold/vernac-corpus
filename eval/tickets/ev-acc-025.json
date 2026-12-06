@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-025",
+  "kind": "implementation",
+  "skill": "service-computation",
+  "ticket": "Workspace profile: domain.\nNamespace: orchard.crates.\nTask: Model fruit packing of an orchard. A Crate aggregate is identified by CrateId and holds a mutable collection of CrateFruit entities (each identified by FruitId with a non-blank FruitKind and a positive Pieces amount) plus a mutable TotalPieces sum that grows with each packed fruit. Provide a pack modify behavior, a CrateRepository, a CrateMath service whose sum method adds up all piece amounts, and a PackFruit usecase that loads, packs, saves and returns the fruit id.\nProvide exactly these files:\n- src/main/vernac/orchard/crates/model.vernac\n- src/test/vernac/orchard/crates/model_rules.vernac\nThe test suite must contain these scenario ids: accumulatesTotals, rejectsZeroPieces, startsEmpty.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "accumulatesTotals",
+      "rejectsZeroPieces",
+      "startsEmpty"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

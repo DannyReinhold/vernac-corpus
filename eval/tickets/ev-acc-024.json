@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-024",
+  "kind": "implementation",
+  "skill": "entity-collections",
+  "ticket": "Workspace profile: domain.\nNamespace: ferry.vehicles.\nTask: Model vehicle decks of a car ferry. A Deck aggregate is identified by DeckId and holds a mutable collection of DeckVehicle entities (each identified by VehicleId with a non-blank PlateCode) plus a mutable VehicleCount total. Provide an addVehicle modify behavior, a DeckRepository, a DeckInspection service with a count method, and an AddDeckVehicle usecase that loads, adds, saves and returns the vehicle id and plate via Result.\nProvide exactly these files:\n- src/main/vernac/ferry/vehicles/model.vernac\n- src/test/vernac/ferry/vehicles/model_rules.vernac\nThe test suite must contain these scenario ids: addsVehicles, rejectsBlankPlateCode, startsEmpty.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "addsVehicles",
+      "rejectsBlankPlateCode",
+      "startsEmpty"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

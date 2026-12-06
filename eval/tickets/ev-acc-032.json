@@ -1,0 +1,21 @@
+{
+  "id": "ev-acc-032",
+  "kind": "implementation",
+  "skill": "port-adapter",
+  "ticket": "Workspace profile: domain.\nNamespace: dams.gauges.\nTask: Model water level sensing of a dam gauge. Define a bounded value object WaterLevel (raw int must stay above -800), a GaugeSensor port with a single current() operation, a GaugeStation adapter with an int offsetTenths configuration and a ThreadLocalRandom-based reading, and a ReadLevel usecase returning the sensor current value.\nProvide exactly these files:\n- src/main/vernac/dams/gauges/model.vernac\n- src/test/vernac/dams/gauges/model_rules.vernac\nThe test suite must contain these scenario ids: acceptsReading, rejectsBelowGaugeRange.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "acceptsReading",
+      "rejectsBelowGaugeRange"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}

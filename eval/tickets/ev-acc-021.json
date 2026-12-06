@@ -1,0 +1,22 @@
+{
+  "id": "ev-acc-021",
+  "kind": "implementation",
+  "skill": "entity-collections",
+  "ticket": "Workspace profile: domain.\nNamespace: museum.exhibits.\nTask: Model exhibits of a museum depot. An Exhibit aggregate is identified by ExhibitId and holds a mutable collection of ExhibitPiece entities (each identified by PieceId with a non-blank PieceTitle) plus a mutable PieceCount total. Provide an addPiece modify behavior, an ExhibitRepository, an ExhibitInspection service with a count method, and an AddExhibitPiece usecase that loads, adds, saves and returns the piece id and title via Result.\nProvide exactly these files:\n- src/main/vernac/museum/exhibits/model.vernac\n- src/test/vernac/museum/exhibits/model_rules.vernac\nThe test suite must contain these scenario ids: addsPieces, rejectsBlankPieceTitle, startsEmpty.\nAll identifiers must stay in the given namespace. Invent no new bounded contexts.\nRespond with a single JSON object of the form {\"files\": {\"<path>\": \"<content>\"}}.",
+  "start": {
+    "files": {}
+  },
+  "expected": {
+    "compile": true,
+    "scenario_ids": [
+      "addsPieces",
+      "rejectsBlankPieceTitle",
+      "startsEmpty"
+    ],
+    "verdict": null
+  },
+  "anonymization_review": {
+    "status": "approved",
+    "notes": "Generic invented domain; no personal or real-world data."
+  }
+}
