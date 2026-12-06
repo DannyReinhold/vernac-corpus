@@ -1,0 +1,7 @@
+namespace archive.documents;
+
+suite ArchiveRules {
+    scenario rejectsBlankShelfMark {
+        expect ShelfMark(" ") is invalid;
+    }
+}

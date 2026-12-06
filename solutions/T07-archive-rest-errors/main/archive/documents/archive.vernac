@@ -22,9 +22,11 @@ adapter ArchiveHttp implements Archive {
         base baseUri;
         ShelfMark? lookup(DocumentId documentId) {
             GET "/documents/{documentId}";
+            path "documentId" <- documentId;
             response Payload using toShelfMark;
             on 404 absent;
             errors {
+                response Problem;
                 when status = 422 and response.code = "SEALED"
                 then reject ArchiveRejection.SEALED_DOCUMENT "The document is sealed";
 
