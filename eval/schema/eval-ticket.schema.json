@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DannyReinhold/vernac-corpus/eval/schema/eval-ticket.schema.json",
+  "title": "Acceptance eval ticket",
+  "type": "object",
+  "required": ["id", "kind", "skill", "ticket", "start", "expected", "anonymization_review"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ev-acc-[0-9]{3}$" },
+    "kind": { "enum": ["implementation", "repair", "verification"] },
+    "skill": { "type": "string" },
+    "ticket": { "type": "string", "minLength": 40 },
+    "start": {
+      "type": "object",
+      "required": ["files"],
+      "properties": {
+        "files": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "required": ["compile", "scenario_ids", "verdict"],
+      "properties": {
+        "compile": { "type": ["boolean", "null"] },
+        "scenario_ids": { "type": "array", "items": { "type": "string" } },
+        "verdict": { "enum": ["valid", "invalid", null] }
+      }
+    },
+    "anonymization_review": {
+      "type": "object",
+      "required": ["status", "notes"],
+      "properties": {
+        "status": { "enum": ["approved"] },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}
