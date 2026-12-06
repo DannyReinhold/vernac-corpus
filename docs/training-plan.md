@@ -89,6 +89,13 @@ the final patch (by reference), and the acceptance result. `author` and
 - Extend `schema/` with a JSON Schema for `exercise` and `worker_run` records.
 - Chat-template alignment for Qwen4-35B-A3B (chat template, mask boundaries
   for train targets) - coordinate with Axiomant A117.
+- **SFT ledger (2026-12-06 corpus review)**: 23/30 batch-1 runs approved, 7
+  persistence-upgrade runs excluded (ticketed change never applied in-run, outputs
+  verify the pre-change seed solution only). Three verified reference runs added
+  (warm daemon, correction loop, Flyway upgrade incl. real PostgreSQL verification);
+  `harness/export_sft.py` gates the export, `harness/validate.py` checks integrity.
+  Batches 2-4 must generate persistence runs the same way as `ref-mig-001`: the
+  change applied in-session with before/after acceptance evidence.
 - Batches 2-4: remaining 260 short exercises, remaining 90 full runs (needs
   new seed tasks with authorized, anonymized domains - batch 1 covers all 8
   existing seed workspaces), 60 validation cases, 80 hidden test tickets with
