@@ -36,15 +36,14 @@ Adjusted (deviations from the proposal, with reasons):
    generated in batches. Batch 1 (this commit) contains the proposal's own
    starting batch: 120 short exercises + 30 full worker runs. The generator
    (`harness/generate_dataset.py`) scales to the full plan by configuration.
-3. **Honesty gate first**: the proposal demands "do not invent tool outputs".
-   In the authoring sandbox no Vernac 1.0.0 daemon is reachable, so every
-   batch-1 run is marked `execution: "synthetic_unverified"` and each
-   `tool_result` is an explicitly labeled synthetic expected observation.
-   Nothing enters actual SFT training before the daemon gate passes (real
-   compile + scenario runs against 1.0.0, warm pool). The next milestone is
-   therefore: run the batch-1 runs (and the 8 seed solutions) against a real
-   daemon, replace synthetic observations with real ones, flip `verified` /
-   `daemon_verified`.
+3. **Honesty gate: passed for batch 1**. The proposal demands "do not invent
+   tool outputs". Batch 1 was regenerated on 2026-12-06 against a real Vernac
+   1.0.0 CLI (ScenarioCli check/test on the build host): 8/8 seed solutions and
+   49/49 syntax exercise workspaces compile and pass all scenarios; the 30
+   worker runs embed only captured CLI outputs (including 9 unique real
+   diagnostics from deliberately broken workspaces and 2 real symbol
+   describes). All records carry `execution: "daemon_verified"`
+   (`"not_applicable"` for decision drills without an executable target).
 4. **Anti-pattern drills**: the recovery exercises encode the known
    anti-pattern list (Java-style predicates where native Vernac is required,
    `order by` without a list query, `!=` against nullable fields, long literals
@@ -77,11 +76,16 @@ the final patch (by reference), and the acceptance result. `author` and
 
 ## Open items
 
-- Real daemon access for 1.0.0 (candidate: prod02 warm daemon via the Vernac
-  bridge, or RunPod worker) - blocks flipping `verified` flags.
-- Extend `schema/` with a JSON Schema for `exercise` and `worker_run` records
-  (currently documented in `data/README.md`).
+- ~~Real daemon access for 1.0.0~~ done: batch 1 verified against the real CLI
+  on the build host (ScenarioCli check + test).
+- Event-emission scenarios (`expect emitted`) require suite-level `using`
+  fixtures (mvc/postgres profile); modeled for batch 2.
+- Suite `profile mvc using` fixtures and runtime HTTP behavior are not
+  exercised by the plain domain profile used in batch 1.
+- Extend `schema/` with a JSON Schema for `exercise` and `worker_run` records.
 - Chat-template alignment for Qwen4-35B-A3B (chat template, mask boundaries
   for train targets) - coordinate with Axiomant A117.
-- Batches 2-4: remaining 260 short exercises, remaining 90 full runs,
-  validation cases, hidden test tickets with family hold-out.
+- Batches 2-4: remaining 260 short exercises, remaining 90 full runs (needs
+  new seed tasks with authorized, anonymized domains - batch 1 covers all 8
+  existing seed workspaces), 60 validation cases, 80 hidden test tickets with
+  family hold-out and two unseen projects.
