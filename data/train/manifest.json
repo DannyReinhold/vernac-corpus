@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0-batch1",
+  "generated": "2026-12-06",
+  "vernac_version": "1.0.0",
+  "execution": "daemon_verified",
+  "provenance": "Real Vernac 1.0.0 ScenarioCli outputs captured 2026-12-06 on the build host; tool_result contents are unmodified CLI JSON, never fabricated.",
+  "composition": {
+    "exercises": {
+      "syntax": 49,
+      "jdbc": 27,
+      "tools": 28,
+      "ddd": 16,
+      "total": 120
+    },
+    "worker_runs": {
+      "direct": 12,
+      "correction": 9,
+      "escalation": 2,
+      "persistence_upgrade": 7,
+      "total": 30
+    }
+  },
+  "verification": {
+    "seed_tasks": "8/8 workspaces compile and all listed scenarios PASSED against the real CLI",
+    "syntax_exercises": "49/49 workspaces compile and all scenarios PASSED against the real CLI",
+    "broken_diagnostics": "9 unique real diagnostics from 9 deliberately broken workspaces",
+    "describes": "2 real CLI symbol describes (library.loan.Loan, library.loan.BookTitle)",
+    "not_executed": "jdbc/tools/ddd drills are decision drills without an executable model target (marked not_applicable)"
+  },
+  "honesty_gate": "passed: no synthetic tool outputs; every tool_result is a captured CLI output or an explicitly marked human-side escalation response"
+}
