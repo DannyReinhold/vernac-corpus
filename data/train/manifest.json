@@ -1,5 +1,5 @@
 {
-  "version": "2.23.0",
+  "version": "2.24.0",
   "generated": "2026-12-07",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -72,6 +72,11 @@
       "date": "2026-12-07",
       "commit": "9a4191b34bbf93ebf07e1b10c08de8101720e6b7",
       "note": "ref-ev-003: java-compile-failure diagnose-repair change trace (bakery order) - cancel path with deferred CompensateOrder listener; model check green but scenario_compilation_failed (javac: cannot find symbol compensate()) with one-line diagnose-guided repair; new cancel_rules suite, pinned order_rules byte-identical; warm session + shared warm verification"
+    },
+    {
+      "date": "2026-12-07",
+      "commit": "ebf0cbc1ff31a71c2719f8c9219dde5b43b4216c",
+      "note": "ref-fixture-001: suite-fixtures change trace (ferry passage) - new BookStormSeasonCrossing usecase + stormSeasonCrossing fixture bean + suite scenario; daemon affected run 3/3 FerryRules PASSED with both fixture scenarios honestly FAILED (daemon cannot execute Spring fixture scenarios), authority via real Maven test run 5/5 PASSED with committed transcript; execution daemon_verified + maven_verified"
     }
   ],
   "composition": {
@@ -95,9 +100,9 @@
       "warm_daemon": "ref-warm-001",
       "correction_loop": "ref-fix-001",
       "flyway_upgrade": "ref-mig-001",
-      "total": 20,
+      "total": 22,
       "incremental_bound_change": "ref-inc-001",
-      "batch3_change_traces": "ref-nat-001 (freight container margin), ref-nat-002 (library loan renewal counter), ref-nat-003 (invoice single-line limit), ref-nat-004 (parcel ubiquitous-language rename), ref-nat-005 (permit lifecycle state), ref-nat-006 (greenhouse cold-range extension), ref-nat-007 (rental reserved serial bound), ref-nat-008 (farm staple price cap), ref-mvc-001 (coop task board view component extraction), ref-mvc-002 (vineyard cellar additive fallback view), ref-mvc-003 (observatory visit board restyle), ref-mvc-004 (harbor mooring component restructure with pagination move), ref-mvc-005 (railway departure board platform number, combined domain+view+suite), ref-ev-001 (fleet refuel event payload with suite realignment), ref-ev-002 (press dispatch deferred archive listener with status extension), ref-ev-003 (bakery order compile-failure diagnose repair with deferred listener)"
+      "batch3_change_traces": "ref-nat-001 (freight container margin), ref-nat-002 (library loan renewal counter), ref-nat-003 (invoice single-line limit), ref-nat-004 (parcel ubiquitous-language rename), ref-nat-005 (permit lifecycle state), ref-nat-006 (greenhouse cold-range extension), ref-nat-007 (rental reserved serial bound), ref-nat-008 (farm staple price cap), ref-mvc-001 (coop task board view component extraction), ref-mvc-002 (vineyard cellar additive fallback view), ref-mvc-003 (observatory visit board restyle), ref-mvc-004 (harbor mooring component restructure with pagination move), ref-mvc-005 (railway departure board platform number, combined domain+view+suite), ref-ev-001 (fleet refuel event payload with suite realignment), ref-ev-002 (press dispatch deferred archive listener with status extension), ref-ev-003 (bakery order compile-failure diagnose repair with deferred listener), ref-fixture-001 (ferry passage suite fixtures with maven-verified execution)"
     },
     "seed_tasks": {
       "batch1": 8,
@@ -131,13 +136,13 @@
       "wr-tr-0030"
     ],
     "exclusion_reason": "persistence-upgrade runs: the ticketed model change was never applied in the run; the embedded outputs verify only the unmodified seed solution (corpus review 2026-12-06, finding 1). They stay in the corpus marked sft_export=false / execution=unverified_change for transparency.",
-    "approved_reference_runs": 23,
+    "approved_reference_runs": 25,
     "gate": "harness/export_sft.py v2 (task-kind aware): blocks change tickets without a recorded in-session edit and without before/after acceptance; verification/diagnosis/escalation runs must contain no edit steps; full-Flyway tickets require flyway_verified evidence. Regression test harness/test_export_gate.py proves the pre-review wr-tr-0001 (change ticket, pre-staged) is rejected.",
     "exported_by_task_kind": {
       "verification": 16,
       "diagnosis": 9,
       "escalation": 2,
-      "change": 23
+      "change": 25
     },
     "exercises": {
       "exported": 182,
