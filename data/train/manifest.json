@@ -1,5 +1,5 @@
 {
-  "version": "2.25.0",
+  "version": "2.26.0",
   "generated": "2026-12-07",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -82,15 +82,20 @@
       "date": "2026-12-08",
       "commit": "af7ba089bfd8885def3d083385c04d51af380a10",
       "note": "ref-fixture-002: fixture-bean-failure repair change trace (harbor toll) - new CollectNightToll usecase + nightTollRoutedToExpressBooth suite scenario; daemon model check blind to fixture bean names, real Maven failure NoSuchBeanDefinitionException 'nightBooth' caught worker-side between overlay checks, one-line bean-name repair, final Maven 5/5 PASSED with both transcripts committed; execution daemon_verified + maven_verified"
+    },
+    {
+      "date": "2026-12-08",
+      "commit": "4f072f6c1e7bb68112fd1fcbcafa5ac6a9301ba2",
+      "note": "syntax coverage pack: 6 new daemon-verified exercises for hard-won syntax - deferred listener + emit (vine cellar), synchronous listener + emit (orchard hive), suite using fixtures with named bean binding (hotel desk, additionally maven-verified 3/3), view int bindings with list/empty/pagination (kiosk board), long-value L-suffix bounds (taxi fare), exact string boundary scenarios (press headline); all executed green against the real 1.0.0 CLI"
     }
   ],
   "composition": {
     "exercises": {
-      "syntax": 49,
+      "syntax": 55,
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 182,
+      "total": 188,
       "eval_protocol": 49,
       "verification_calibration": 13
     },
@@ -150,10 +155,10 @@
       "change": 26
     },
     "exercises": {
-      "exported": 182,
+      "exported": 188,
       "blocked": 0,
       "by_kind": {
-        "classic-exercise": 49,
+        "classic-exercise": 55,
         "not_applicable-decision-drill": 71,
         "one-shot-eval-protocol": 49,
         "one-shot-verdict-protocol": 13
