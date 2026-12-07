@@ -1,0 +1,16 @@
+namespace observatory.visits;
+
+suite VisitRules {
+    scenario rejectsBlankNote {
+        expect VisitNote(" ") is invalid;
+    }
+
+    scenario acceptsBoundaryNote {
+        given n = VisitNote("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        expect (n string length == 60);
+    }
+
+    scenario rejectsOverlongNote {
+        expect VisitNote("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa") is invalid;
+    }
+}

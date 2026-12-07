@@ -1,0 +1,37 @@
+namespace observatory.visits;
+
+id VisitId;
+value VisitNote(String) validates {
+    require !(self string isBlank) else BlankNote.
+    require (self string length) <= 60 else NoteTooLong.
+};
+value PageNumber(int) validates {
+    require self intValue > 0 else InvalidPageNumber.
+};
+value VisitCard(VisitId, VisitNote) list VisitCards;
+aggregate Visit[VisitId](VisitNote) list Visits;
+
+repository VisitRepository for Visit {
+    find offset Visits latest() order by id asc counting;
+}
+usecase ListVisits(PageNumber) returns counted offset VisitCards uses VisitRepository visits behavior {
+    execute vernac {
+        let page = visits latestPage: (pageNumber intValue) size: 12.
+        return page collect: [visit | VisitCard visitId: (visit id) visitNote: (visit visitNote)] into: VisitCards.
+    }
+}
+
+view VisitBoard(counted offset VisitCards cards) {
+    page "Observatory visits" layout observatoryPage theme "/observatory.css" {
+        group section style board {
+            heading "Observatory visits";
+            count cards style total;
+            list cards as card style cardList {
+                copy p style noteText card.visitNote;
+            } empty {
+                text "No visits booked yet - the dome is free.";
+            }
+            pagination cards at "/visits" style pagination;
+        }
+    }
+}
