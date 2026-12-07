@@ -1,1 +1,105 @@
-READERR:/home/danny/vibe/vc-flyway/repo-db/flyway-transcript.txt
+# ref-mig-001 Flyway acceptance transcript
+# Executed 2026-12-06 on the build host: Flyway OSS 10.22.0 (docker flyway/flyway:10-alpine)
+# against a disposable PostgreSQL 16.16 container (--link pgfarm). Raw outputs, unmodified.
+# Sequence: V1 migrate+validate -> seed bestand (psql, separate) -> 1000 rejected pre-upgrade
+# -> V2 migrate+validate -> flyway_schema_history -> old rows preserved -> 1000 ok -> 1001 rejected.
+# Replay: db/replay-flyway.sh
+
+===== 01-flyway-migrate-v1.txt =====
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Successfully validated 1 migration (execution time 00:00.020s)
+Creating Schema History table "public"."flyway_schema_history" ...
+Current version of schema "public": << Empty Schema >>
+Migrating schema "public" to version "1 - init"
+Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.018s)
+
+===== 02-flyway-validate-v1.txt =====
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Successfully validated 1 migration (execution time 00:00.050s)
+
+===== 03-seed.txt =====
+INSERT 0 1
+INSERT 0 1
+
+===== 04-reject1000-pre.txt =====
+psql:/sql/04-reject1000-pre.sql:2: ERROR:  new row for relation "farm_order_line" violates check constraint "farm_order_line_quantity_bound"
+DETAIL:  Failing row contains (3, 1000, 100).
+
+===== 05-flyway-migrate-v2.txt =====
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Successfully validated 2 migrations (execution time 00:00.050s)
+Current version of schema "public": 1
+Migrating schema "public" to version "2 - raise quantity bound"
+Successfully applied 1 migration to schema "public", now at version v2 (execution time 00:00.026s)
+
+===== 06-flyway-validate-v2.txt =====
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Successfully validated 2 migrations (execution time 00:00.061s)
+
+===== 07-flyway-info.txt =====
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Schema version: 2
+
++-----------+---------+----------------------+------+---------------------+---------+----------+
+| Category  | Version | Description          | Type | Installed On        | State   | Undoable |
++-----------+---------+----------------------+------+---------------------+---------+----------+
+| Versioned | 1       | init                 | SQL  | 2026-12-06 22:08:20 | Success | No       |
+| Versioned | 2       | raise quantity bound | SQL  | 2026-12-06 22:08:37 | Success | No       |
++-----------+---------+----------------------+------+---------------------+---------+----------+
+
+===== 08-history.txt =====
+ installed_rank | version |     description      | type |            script            | success | installed_by |        installed_on        
+----------------+---------+----------------------+------+------------------------------+---------+--------------+----------------------------
+              1 | 1       | init                 | SQL  | V1__init.sql                 | t       | postgres     | 2026-12-06 22:08:20.66581
+              2 | 2       | raise quantity bound | SQL  | V2__raise_quantity_bound.sql | t       | postgres     | 2026-12-06 22:08:37.139851
+(2 rows)
+
+===== 09-rows.txt =====
+ id | quantity | price_cents 
+----+----------+-------------
+  1 |      480 |         250
+  2 |      500 |         999
+(2 rows)
+
+===== 10-insert1000.txt =====
+INSERT 0 1
+
+===== 11-reject1001.txt =====
+psql:/sql/11-reject1001.sql:2: ERROR:  new row for relation "farm_order_line" violates check constraint "farm_order_line_quantity_bound"
+DETAIL:  Failing row contains (5, 1001, 100).
