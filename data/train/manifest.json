@@ -1,5 +1,5 @@
 {
-  "version": "2.27.1",
+  "version": "2.27.2",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -97,6 +97,16 @@
       "date": "2026-12-08",
       "commit": "48814dd6b8041a6f9cdbe49af2901f2423998d4e",
       "note": "tokenizer evidence: real Qwen4-35B-A3B token count of the 2.27.0 SFT chat export (data/evidence/qwen-token-count.json) - apply_chat_template with native tool definitions, tool_call arguments converted to dicts, 389280 tokens total (worker-multiturn 171321, one-shot-eval 121436, exercise-classic 64208, verdict 32315), 0 fallbacks; chars/4 heuristic 416085 overestimates by ~6.9%"
+    },
+    {
+      "date": "2026-12-08",
+      "commit": "a541e01d3593a38e3c8bb0581f6ba90b55caecff",
+      "note": "family manifest (review P5): docs/family-manifest.json - 191 exercises across 33 families with per-family/per-focus/per-difficulty counts, 60 worker runs by task_kind/run_type, and the train/eval disjointness audit: the 10 eval ticket namespaces (clinics.vitals, exhibits.crowds, festival.wristbands, gala.performances, lessons.slots, museum.tours, radio.playlists, rentals.gear, silos.stock, trails.gearing) are disjoint from all 79 namespaces appearing in train exercises and worker runs"
+    },
+    {
+      "date": "2026-12-08",
+      "commit": "e9453fdc75cd17783b062f205d880ef65b3caffb",
+      "note": "empty_tool_results gate: harness/validate.py now fails on empty tool_result content (policy: FAIL, not WARN - measured 527 tool_result steps across all worker/reference runs, 0 empty, so the gate cannot break on the existing corpus; regression probe with an injected empty result is flagged, clean corpus stays green)"
     }
   ],
   "composition": {
