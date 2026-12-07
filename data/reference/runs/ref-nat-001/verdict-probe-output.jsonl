@@ -1,0 +1,2 @@
+{"id":1,"result":{"protocolVersion":"2025-11-25","serverInfo":{"version":"1.0.0","name":"vernac"},"instructions":"MCP agent role: full. Writable areas: main, tests. Use saved revisions or private overlays for edits and tests. Read bundled language help with resources or search_docs.","capabilities":{"resources":{},"tools":{}}},"jsonrpc":"2.0"}
+{"id":2,"error":{"code":-32602,"message":"Unknown Vernac tool: submit-verdict"},"jsonrpc":"2.0"}

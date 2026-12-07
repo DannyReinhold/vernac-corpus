@@ -1,0 +1,19 @@
+# submit-verdict is not a Vernac daemon tool (probe evidence)
+# Executed 2026-12-07 in a real warm MCP session against ScenarioCli mcp
+# (same daemon and tool surface as the batch-3 reference runs).
+# Request: tools/call submit-verdict with a verdict payload after a completed task.
+# Daemon response (verbatim, runs/ref-nat-001/verdict-probe-output.jsonl):
+{"id":1,"result":{"protocolVersion":"2025-11-25","serverInfo":{"version":"1.0.0","name":"vernac"},"instructions":"MCP agent role: full. Writable areas: main, tests. Use saved revisions or private overlays for edits and tests. Read bundled language help with resources or search_docs.","capabilities":{"resources":{},"tools":{}}},"jsonrpc":"2.0"}
+{"id":2,"error":{"code":-32602,"message":"Unknown Vernac tool: submit-verdict"},"jsonrpc":"2.0"}
+
+# stderr (verbatim, runs/ref-nat-001/verdict-probe-stderr.txt):
+
+# Conclusion: submit-verdict is provided by the AXIOMANT harness layer, not by the Vernac
+# daemon MCP surface. Records therefore train the completion verdict as the final
+# train-target assistant message (formulated as the submit-verdict payload the worker
+# would send to Axiomant), and the tool surface of the daemon is recorded faithfully.
+# The probe input line was:
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"axiomant-worker","version":"1.0"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"submit-verdict","arguments":{"verdict":"SUCCESS","summary":"probe"}}}
+
