@@ -1,0 +1,16 @@
+namespace harbor.mooring;
+
+suite BerthRules {
+    scenario rejectsBlankLabel {
+        expect BerthLabel(" ") is invalid;
+    }
+
+    scenario acceptsBoundaryLabel {
+        given l = BerthLabel("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        expect (l string length == 40);
+    }
+
+    scenario rejectsOverlongLabel {
+        expect BerthLabel("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa") is invalid;
+    }
+}

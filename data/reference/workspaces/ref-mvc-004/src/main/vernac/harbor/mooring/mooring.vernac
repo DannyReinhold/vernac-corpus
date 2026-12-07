@@ -1,0 +1,37 @@
+namespace harbor.mooring;
+
+id BerthId;
+value BerthLabel(String) validates {
+    require !(self string isBlank) else BlankLabel.
+    require (self string length) <= 40 else LabelTooLong.
+};
+value PageNumber(int) validates {
+    require self intValue > 0 else InvalidPageNumber.
+};
+value BerthCard(BerthId, BerthLabel) list BerthCards;
+aggregate Berth[BerthId](BerthLabel) list Berths;
+
+repository BerthRepository for Berth {
+    find offset Berths latest() order by id asc counting;
+}
+usecase ListBerths(PageNumber) returns counted offset BerthCards uses BerthRepository berths behavior {
+    execute vernac {
+        let page = berths latestPage: (pageNumber intValue) size: 12.
+        return page collect: [berth | BerthCard berthId: (berth id) berthLabel: (berth berthLabel)] into: BerthCards.
+    }
+}
+component BerthRow(BerthCard card) {
+    copy p style labelText card.berthLabel;
+}
+view BerthBoard(counted offset BerthCards cards) {
+    page "Berths" layout berthPage theme "/berth.css" {
+        heading "Berths";
+        count cards style total;
+        list cards as card style cardList {
+            include BerthRow(card);
+        } empty {
+            text "No berths in use.";
+        }
+        pagination cards at "/harbor" style pagination;
+    }
+}
