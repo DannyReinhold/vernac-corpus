@@ -1,0 +1,320 @@
+{
+  "generated": "2026-12-08",
+  "corpus_manifest_version": "2.27.0",
+  "exercises": {
+    "total": 191,
+    "by_family": {
+      "ddd-aggregate-boundary": 4,
+      "ddd-event-naming": 4,
+      "ddd-port-signatures": 4,
+      "ddd-value-vs-entity": 4,
+      "enum-lifecycle": 26,
+      "events-deferred-listener": 1,
+      "events-synchronous-listener": 1,
+      "jdbc-column-mapping": 6,
+      "jdbc-migration-ordering": 6,
+      "jdbc-outbox-mapping": 5,
+      "jdbc-rls-event-tables": 5,
+      "jdbc-upgrade-with-data": 5,
+      "long-value-bounds": 1,
+      "ports-adapters": 9,
+      "recorded-events": 9,
+      "repository-queries": 19,
+      "rest-errors": 6,
+      "string-exact-boundary": 1,
+      "suite-fixtures-beans": 1,
+      "suite-fixtures-emitted-events": 1,
+      "tool-use-batched-reads": 4,
+      "tool-use-check-first": 4,
+      "tool-use-error-recovery": 3,
+      "tool-use-incremental": 4,
+      "tool-use-revision-hygiene": 3,
+      "tool-use-scenario-discipline": 3,
+      "tool-use-symbol-lookup": 3,
+      "tool-use-warm-daemon": 4,
+      "usecase-native-conditional-emit": 1,
+      "usecase-native-construction": 1,
+      "value-object-int-bounds": 21,
+      "value-object-string": 21,
+      "view-int-bindings": 1
+    },
+    "by_focus": {
+      "ddd": 16,
+      "eval-protocol": 49,
+      "jdbc": 27,
+      "syntax": 58,
+      "tools": 28,
+      "verification-calibration": 13
+    },
+    "by_difficulty": {
+      "easy": 68,
+      "hard": 12,
+      "medium": 111
+    },
+    "by_split": {
+      "train": 191
+    },
+    "family_files": {
+      "ddd-aggregate-boundary": [
+        "exercises-ddd-p1.jsonl",
+        "exercises-ddd-p2.jsonl"
+      ],
+      "ddd-event-naming": [
+        "exercises-ddd-p1.jsonl",
+        "exercises-ddd-p2.jsonl"
+      ],
+      "ddd-port-signatures": [
+        "exercises-ddd-p1.jsonl",
+        "exercises-ddd-p2.jsonl"
+      ],
+      "ddd-value-vs-entity": [
+        "exercises-ddd-p1.jsonl",
+        "exercises-ddd-p2.jsonl"
+      ],
+      "enum-lifecycle": [
+        "exercises-eval-protocol-p1.jsonl",
+        "exercises-eval-protocol-p2.jsonl",
+        "exercises-syntax-2-p1.jsonl",
+        "exercises-syntax-2-p2.jsonl",
+        "exercises-syntax-3-p1.jsonl",
+        "exercises-verdict-p1.jsonl"
+      ],
+      "events-deferred-listener": [
+        "exercises-syntax-coverage-p1.jsonl"
+      ],
+      "events-synchronous-listener": [
+        "exercises-syntax-coverage-p1.jsonl"
+      ],
+      "jdbc-column-mapping": [
+        "exercises-jdbc-p1.jsonl",
+        "exercises-jdbc-p2.jsonl",
+        "exercises-jdbc-p3.jsonl"
+      ],
+      "jdbc-migration-ordering": [
+        "exercises-jdbc-p1.jsonl",
+        "exercises-jdbc-p2.jsonl",
+        "exercises-jdbc-p3.jsonl"
+      ],
+      "jdbc-outbox-mapping": [
+        "exercises-jdbc-p1.jsonl",
+        "exercises-jdbc-p2.jsonl",
+        "exercises-jdbc-p3.jsonl"
+      ],
+      "jdbc-rls-event-tables": [
+        "exercises-jdbc-p1.jsonl",
+        "exercises-jdbc-p2.jsonl"
+      ],
+      "jdbc-upgrade-with-data": [
+        "exercises-jdbc-p1.jsonl",
+        "exercises-jdbc-p2.jsonl"
+      ],
+      "long-value-bounds": [
+        "exercises-syntax-coverage-p1.jsonl"
+      ],
+      "ports-adapters": [
+        "exercises-eval-protocol-p2.jsonl",
+        "exercises-syntax-4-p1.jsonl",
+        "exercises-verdict-p1.jsonl"
+      ],
+      "recorded-events": [
+        "exercises-eval-protocol-p2.jsonl",
+        "exercises-syntax-4-p1.jsonl",
+        "exercises-verdict-p1.jsonl"
+      ],
+      "repository-queries": [
+        "exercises-eval-protocol-p2.jsonl",
+        "exercises-syntax-3-p1.jsonl",
+        "exercises-syntax-3-p2.jsonl",
+        "exercises-verdict-p1.jsonl"
+      ],
+      "rest-errors": [
+        "exercises-eval-protocol-p2.jsonl",
+        "exercises-syntax-4-p2.jsonl"
+      ],
+      "string-exact-boundary": [
+        "exercises-syntax-coverage-p1.jsonl"
+      ],
+      "suite-fixtures-beans": [
+        "exercises-syntax-coverage-p1.jsonl"
+      ],
+      "suite-fixtures-emitted-events": [
+        "exercises-syntax-coverage-p2.jsonl"
+      ],
+      "tool-use-batched-reads": [
+        "exercises-tools-p1.jsonl",
+        "exercises-tools-p2.jsonl",
+        "exercises-tools-p3.jsonl"
+      ],
+      "tool-use-check-first": [
+        "exercises-tools-p1.jsonl",
+        "exercises-tools-p2.jsonl",
+        "exercises-tools-p3.jsonl"
+      ],
+      "tool-use-error-recovery": [
+        "exercises-tools-p1.jsonl",
+        "exercises-tools-p2.jsonl"
+      ],
+      "tool-use-incremental": [
+        "exercises-tools-p1.jsonl",
+        "exercises-tools-p2.jsonl",
+        "exercises-tools-p3.jsonl"
+      ],
+      "tool-use-revision-hygiene": [
+        "exercises-tools-p1.jsonl",
+        "exercises-tools-p2.jsonl"
+      ],
+      "tool-use-scenario-discipline": [
+        "exercises-tools-p1.jsonl",
+        "exercises-tools-p2.jsonl"
+      ],
+      "tool-use-symbol-lookup": [
+        "exercises-tools-p1.jsonl",
+        "exercises-tools-p2.jsonl"
+      ],
+      "tool-use-warm-daemon": [
+        "exercises-tools-p1.jsonl",
+        "exercises-tools-p2.jsonl",
+        "exercises-tools-p3.jsonl"
+      ],
+      "usecase-native-conditional-emit": [
+        "exercises-syntax-coverage-p2.jsonl"
+      ],
+      "usecase-native-construction": [
+        "exercises-syntax-coverage-p2.jsonl"
+      ],
+      "value-object-int-bounds": [
+        "exercises-eval-protocol-p1.jsonl",
+        "exercises-syntax-1-p2.jsonl",
+        "exercises-syntax-2-p1.jsonl",
+        "exercises-verdict-p1.jsonl"
+      ],
+      "value-object-string": [
+        "exercises-eval-protocol-p1.jsonl",
+        "exercises-syntax-1-p1.jsonl",
+        "exercises-verdict-p1.jsonl"
+      ],
+      "view-int-bindings": [
+        "exercises-syntax-coverage-p1.jsonl"
+      ]
+    }
+  },
+  "worker_runs": {
+    "total": 60,
+    "by_task_kind": {
+      "change": 26,
+      "diagnosis": 9,
+      "direct": 7,
+      "escalation": 2,
+      "verification": 16
+    },
+    "by_run_type": {
+      "change": 22,
+      "correction": 1,
+      "diagnosis": 9,
+      "direct": 10,
+      "escalation": 2,
+      "verification": 16
+    },
+    "by_split": {
+      "train": 60
+    }
+  },
+  "eval_disjointness_audit": {
+    "eval_tickets": 50,
+    "eval_namespaces": {
+      "clinics.vitals": 2,
+      "exhibits.crowds": 2,
+      "festival.wristbands": 2,
+      "gala.performances": 2,
+      "lessons.slots": 2,
+      "museum.tours": 2,
+      "radio.playlists": 2,
+      "rentals.gear": 2,
+      "silos.stock": 2,
+      "trails.gearing": 2
+    },
+    "train_namespaces": [
+      "apiary.hive",
+      "aquarium.tank",
+      "bakery.batch",
+      "bakery.order",
+      "bakery.records",
+      "billing.invoice",
+      "choir.season",
+      "choir.stand",
+      "cinema.booking",
+      "cinema.screening",
+      "cinema.seats",
+      "cinema.tickets",
+      "clinic.dose",
+      "clinic.shot",
+      "clinic.ward",
+      "coop.tasks",
+      "depot.shipping",
+      "farm.pricing",
+      "ferry.crossing",
+      "ferry.deck",
+      "ferry.passage",
+      "ferry.trip",
+      "fleet.refuel",
+      "fleet.vehicle",
+      "freight.container",
+      "freight.pallet",
+      "fuel.delivery",
+      "fuel.depot",
+      "garden.plant",
+      "greenhouse.climate",
+      "gym.booking",
+      "harbor.bell",
+      "harbor.crane",
+      "harbor.mooring",
+      "harbor.tank",
+      "harbor.toll",
+      "hotel.desk",
+      "kiosk.board",
+      "lab.sample",
+      "laundry.order",
+      "laundry.wash",
+      "library.loan",
+      "library.shelf",
+      "mail.box",
+      "mail.dispatch",
+      "mail.route",
+      "mill.silo",
+      "mine.cart",
+      "mine.ventilation",
+      "museum.exhibit",
+      "observatory.visits",
+      "orchard.harvest",
+      "orchard.hive",
+      "orchard.plot",
+      "orchard.row",
+      "permits.export",
+      "pottery.kiln",
+      "press.dispatch",
+      "press.headline",
+      "print.job",
+      "print.shop",
+      "railway.departures",
+      "railway.platform",
+      "railway.signal",
+      "rental.shop",
+      "roads.segment",
+      "roads.works",
+      "shipping.consignment",
+      "shipping.parcel",
+      "shipping.route",
+      "signal.deck",
+      "ski.lift",
+      "ski.slope",
+      "taxi.fare",
+      "vine.cellar",
+      "vineyard.cellar",
+      "warehouse.aisle",
+      "warehouse.zone",
+      "weather.station"
+    ],
+    "overlapping_namespaces": [],
+    "result": "DISJOINT - eval ticket namespaces vs namespaces appearing in train exercise solutions/scenarios and worker-run records"
+  }
+}
