@@ -146,8 +146,12 @@ One JSON object per line:
 
 - `id`, `kind: "exercise"`, `split`, `language: "en"`, `vernac_version: "1.0.0"`
 - `focus`: `syntax` | `jdbc` | `tools` | `ddd`; `family`, `difficulty`
-- `context`: Axiomant-style worker context (system prompt, project rules,
-  structured English ticket)
+- `context`: Axiomant context aligned to the REAL contextkit texts
+  (rsas/axiomant, contextkit.vernac): `system` = roleDefaultPrompt + Mission
+  of the matching role (CODER; ARCHITECT for ddd exercises) + the full
+  vernacSection() tech-stack text incl. daemon guidance; `project_rules` =
+  pinned project rules; `ticket` = structured Axiomant ticket section
+  (Ticket/Revision/Criteria/Binding rules/Known exceptions/Sources)
 - `expected`: reference answer (full verified module + scenarios for syntax
   exercises) - **never part of the worker context**
 - `real_verification` (syntax): captured check/test JSON of the real CLI run
@@ -157,6 +161,12 @@ One JSON object per line:
 One JSON object per line, an Axiomant worker session:
 
 - `run_id`, `focus`, `run_type`: `direct` | `correction` | `escalation`
+  (records additionally carry `task_kind`: `verification` | `diagnosis` |
+  `escalation` | `change`, mirroring run_type; the export gate never needs
+  ticket-verb inference)
+- `context.tool_schemas`: "Tool grants of your role" rendering with the real
+  tool names used in the run (schemas are attached as native tool definitions
+  in production; the SFT rendering lists the granted names)
 - `persistence_upgrade`: true when the ticket includes an upgrade with
   existing data
 - `steps[]`: `assistant` and `tool_call` steps carry `train_target: true`;
