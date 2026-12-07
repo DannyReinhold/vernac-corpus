@@ -1,0 +1,16 @@
+namespace coop.tasks;
+
+suite TaskRules {
+    scenario rejectsBlankTask {
+        expect TaskText(" ") is invalid;
+    }
+
+    scenario acceptsBoundaryTask {
+        given t = TaskText("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        expect (t string length == 120);
+    }
+
+    scenario rejectsOverlongTask {
+        expect TaskText("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa") is invalid;
+    }
+}

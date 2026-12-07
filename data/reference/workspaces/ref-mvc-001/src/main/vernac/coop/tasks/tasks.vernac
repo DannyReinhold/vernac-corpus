@@ -1,0 +1,48 @@
+namespace coop.tasks;
+
+id TaskId;
+value TaskText(String) validates {
+    require !(self string isBlank) else BlankTask.
+    require (self string length) <= 120 else TaskTooLong.
+};
+value PageNumber(int) validates {
+    require self intValue > 0 else InvalidPageNumber.
+};
+value TaskCard(TaskId, TaskText) list TaskCards;
+aggregate Task[TaskId](TaskText) list Tasks;
+
+repository TaskRepository for Task {
+    find offset Tasks latest() order by createdAt desc, id asc counting;
+}
+usecase ReadTasks(PageNumber) returns counted offset TaskCards uses TaskRepository behavior {
+    execute vernac {
+        let page = taskRepository latestPage: (pageNumber intValue) size: 12.
+        return page collect: [task | TaskCard taskId: (task id) taskText: (task taskText)] into: TaskCards.
+    }
+}
+
+component TaskRow(TaskCard card) {
+    copy p style taskText card.taskText;
+}
+
+view TaskBoard(counted offset TaskCards tasks) {
+    page "Your tasks" layout taskPage theme "/tasks.css" {
+        group section style board {
+            copy h1 style title "Your tasks";
+            count tasks style total;
+            list tasks as task style taskList {
+                include TaskRow(task);
+            } empty {
+                text "No tasks yet.";
+            }
+            pagination tasks at "/tasks" style pagination;
+        }
+    }
+}
+
+view TaskProblem() {
+    page "Tasks unavailable" {
+        heading "Something went wrong";
+        link "Back to your tasks" to "/tasks";
+    }
+}
