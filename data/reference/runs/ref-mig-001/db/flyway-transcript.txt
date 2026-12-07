@@ -3,7 +3,8 @@
 # against a disposable PostgreSQL 16.16 container (--link pgfarm). Raw outputs, unmodified.
 # Sequence: V1 migrate+validate -> seed bestand (psql, separate) -> 1000 rejected pre-upgrade
 # -> V2 migrate+validate -> flyway_schema_history -> old rows preserved -> 1000 ok -> 1001 rejected.
-# Replay: db/replay-flyway.sh
+# Replay: db/replay-flyway.sh (self-contained: all inputs committed under db/, incl. psql/)
+# Replay verified 2026-12-07 from a fresh pinned checkout of c0a41f2d: db/replay-from-checkout.txt
 
 ===== 01-flyway-migrate-v1.txt =====
 WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
