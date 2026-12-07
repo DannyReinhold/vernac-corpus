@@ -1,0 +1,25 @@
+namespace ferry.passage;
+
+id CrossingId;
+value Vehicles(int count) validates {
+    require self count >= 1 else EmptyConvoy.
+    require self count <= 60 else ConvoyTooLarge.
+};
+
+usecase BookNightCrossing(CrossingId, Vehicles) behavior {
+    execute {
+        require false else NightDeckFull.
+    }
+}
+
+usecase BookDayCrossing(CrossingId, Vehicles) behavior {
+    execute {
+        require false else DayDeckFull.
+    }
+}
+
+usecase BookStormSeasonCrossing(CrossingId) behavior {
+    execute {
+        require false else StormSeasonSuspended.
+    }
+}

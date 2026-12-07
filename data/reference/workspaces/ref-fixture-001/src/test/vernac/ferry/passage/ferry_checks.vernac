@@ -1,0 +1,18 @@
+namespace ferry.passage;
+
+suite FerryChecks using ferry.passage.FerryFixtures {
+    scenario nightCrossingRejected {
+        given tenant = bean TenantId;
+        expect tenant is present;
+        given crossing = bean CrossingId named "maidenVoyage";
+        when invoke BookNightCrossing(crossing, Vehicles(2)) rejects NightDeckFull;
+        when invoke BookDayCrossing(crossing, Vehicles(2)) rejects DayDeckFull;
+    }
+
+    scenario stormSeasonCrossingSuspended {
+        given crossing = bean CrossingId named "stormSeasonCrossing";
+        given expected = CrossingId("00000000-0000-4000-8000-000000000002");
+        expect crossing equals expected;
+        when invoke BookStormSeasonCrossing(crossing) rejects StormSeasonSuspended;
+    }
+}

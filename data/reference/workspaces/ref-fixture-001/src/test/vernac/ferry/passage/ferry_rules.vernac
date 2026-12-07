@@ -1,0 +1,16 @@
+namespace ferry.passage;
+
+suite FerryRules {
+    scenario rejectsEmptyConvoy {
+        expect Vehicles(0) is invalid;
+    }
+
+    scenario acceptsBoundaryConvoy {
+        given v = Vehicles(60);
+        expect (v count == 60);
+    }
+
+    scenario rejectsOverlargeConvoy {
+        expect Vehicles(61) is invalid;
+    }
+}
