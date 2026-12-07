@@ -1,0 +1,41 @@
+Flyway replay executed 2026-12-07 (Europe/Berlin) from a fresh pinned checkout of
+DannyReinhold/vernac-corpus @ c01401526c6836ee7d3e3470d42df433243d83c5 (manifest 2.15.1),
+directory data/reference/runs/ref-mig-005/db/ (sql/, migrations/, psql/).
+
+Environment: docker flyway/flyway:10-alpine (linked to disposable postgres:16-alpine
+"replay-pg" on 127.0.0.1:55433, db "farm", user postgres). All steps executed live on
+prod02; full command transcript: mig5-chk3-log.txt (referenced below).
+
+Executed steps and outcomes (all independently re-run from the checkout files):
+ 1. flyway migrate (only V1__init.sql present)          -> "now at version v1", success
+ 2. psql 03-seed.sql (existing stock rows incl. -50)      -> INSERT 0 1, seeded
+ 3. flyway migrate (V2-first-attempt, CHECK without
+    backfill of legacy negative rows)                    -> FAILED, SQLSTATE 23514
+ 4. psql 05-history-failed.sql                           -> failed V2 row NOT retained
+    (history still 1 success row)
+ 5. psql 04-diagnose-negative.sql                        -> offending legacy row
+    silo stock -50 identified
+ 6. flyway repair                                        -> "No failed migration
+    detected" (clean transactional rollback, repair is a no-op)
+ 7. V2__reject_negative_stock.sql (amended, with backfill
+    UPDATE ... SET stock_tons = 0 WHERE stock_tons < 0) deployed, flyway migrate
+                                                          -> "now at version v2"
+ 8. psql 07-history.sql                                  -> 2 success rows (v1, v2)
+ 9. psql 08-rows.sql                                     -> legacy row backfilled
+    -50 -> 0, other row 12000 preserved
+10. psql 09-reject-negative.sql (insert stock -1)         -> rejected, check
+    constraint violation
+11. psql 10-accept-zero.sql (insert stock 0)             -> INSERT 0 1, accepted
+12. psql 11-accept-cap.sql (insert stock 100000)          -> INSERT 0 1, accepted
+13. psql 12-reject-over.sql (insert stock 100001)         -> rejected, check
+    constraint violation
+
+Outcome summary (13/13 true):
+  migrateV1: true, seed: true, firstAttemptFailed23514: true,
+  historyFailedStill1row: true, diagnoseRow: true, repairNoop: true,
+  migrateV2Amended: true, history2rows: true, rowsBackfilled: true,
+  rejectNeg: true, acceptZero: true, acceptCap: true, rejectOver: true
+
+This proves the ref-mig-005 record is independently replayable from the repository
+alone: no host-local files outside the checkout were used for schema, migrations,
+or seed/check scripts. Raw transcript of this run: mig5-chk3-log.txt.
