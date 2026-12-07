@@ -1,0 +1,54 @@
+namespace shipping.parcel;
+
+id ParcelId;
+
+value Station(String) validates {
+    require !(self string isBlank) else BlankStation.
+};
+
+value ScanCount(int total) validates {
+    require (self total >= 0) else NegativeScanCount.
+};
+
+recorded event ParcelScanned(ParcelId parcelId, Station station);
+
+aggregate Parcel[ParcelId](mut Station lastScanStation, mut ScanCount scanCount) behavior {
+    modify void scan(Station station) java {
+        self.lastScanStation(station);
+        self.scanCount(ScanCount.of(self.scanCount().total() + 1));
+    }
+
+    modify void relocate(Station station) java {
+        self.lastScanStation(station);
+    }
+} list Parcels;
+
+repository ParcelRepository for Parcel {}
+
+usecase ScanParcel(ParcelId parcelId, Station station) returns ParcelId
+uses ParcelRepository parcels
+behavior {
+    execute java {
+        var parcel = self.parcels().byId(parcelId);
+        parcel.scan(station);
+        self.parcels().save(parcel);
+        self.emit(ParcelScanned.create(parcelId, station));
+        return parcelId;
+    }
+}
+
+synchronous listener AuditScan on ParcelScanned uses ParcelRepository parcels behavior {
+    execute java {
+        var parcel = self.parcels().byId(event.parcelId());
+        parcel.relocate(event.station());
+        self.parcels().save(parcel);
+    }
+}
+
+deferred listener NotifyCustoms on ParcelScanned uses ParcelRepository parcels behavior {
+    execute java {
+        var parcel = self.parcels().byId(event.parcelId());
+        parcel.relocate(event.station());
+        self.parcels().save(parcel);
+    }
+}

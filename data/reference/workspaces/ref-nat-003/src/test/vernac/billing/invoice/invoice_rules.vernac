@@ -1,0 +1,25 @@
+namespace billing.invoice;
+
+suite InvoiceRules {
+    scenario acceptsFirstLine {
+        given invoice = Invoice(InvoiceLines(), LineCount(0));
+        when invoice.addLine(InvoiceLine(Label("Consulting")));
+        expect (invoice lineCount total == 1);
+    }
+
+    scenario rejectsSecondLine {
+        given invoice = Invoice(InvoiceLines(), LineCount(0));
+        when invoice.addLine(InvoiceLine(Label("Consulting")));
+        when invoice.addLine(InvoiceLine(Label("Hosting"))) rejects TooManyLines;
+        expect (invoice lineCount total == 1);
+    }
+
+    scenario startsEmpty {
+        given invoice = Invoice(InvoiceLines(), LineCount(0));
+        expect (invoice lineCount total == 0);
+    }
+
+    scenario rejectsBlankLineLabel {
+        expect Label(" ") is invalid;
+    }
+}
