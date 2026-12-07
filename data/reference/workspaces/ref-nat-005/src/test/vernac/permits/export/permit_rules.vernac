@@ -1,0 +1,19 @@
+namespace permits.export;
+
+suite PermitRules {
+    scenario rejectsBlankPermitCode {
+        expect PermitCode(" ") is invalid;
+    }
+
+    scenario constructsActivePermit {
+        given permit = Permit(PermitCode("P-2026-014"), PermitState.ACTIVE);
+        expect (permit code string == "P-2026-014");
+        expect permit.state equals PermitState.ACTIVE;
+    }
+
+    scenario archivesActivePermit {
+        given permit = Permit(PermitCode("P-2026-014"), PermitState.ACTIVE);
+        when permit.archive();
+        expect permit.state equals PermitState.ARCHIVED;
+    }
+}
