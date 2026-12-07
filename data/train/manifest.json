@@ -1,5 +1,5 @@
 {
-  "version": "2.15.1",
+  "version": "2.16.0",
   "generated": "2026-12-07",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -32,6 +32,11 @@
       "date": "2026-12-07",
       "commit": "00fd6fe3",
       "note": "flyway evidence completeness: ref-mig-002..005 now carry execution=daemon_verified+postgres_verified+flyway_verified, replay.flyway_transcript and an explicit Flyway acceptance criterion so the export gate's full-Flyway check engages on all JDBC traces (found via ref-mig-005 being blocked)"
+    },
+    {
+      "date": "2026-12-07",
+      "commit": "a5065483",
+      "note": "ref-mvc-001: MVC/view change trace - typed component extraction TaskRow(TaskCard card) in coop.tasks with a real diagnose-led mid-run repair (first check_overlay failed on the undeclared view binding card.noteText, repair binds card.taskText) and a byte-identical unchanged regression suite (TaskRules 3/3, no realignment); warm session + shared warm verification; first batch-3 trace covering the views language area (no mvc adapter in this stage)"
     }
   ],
   "composition": {
@@ -55,9 +60,9 @@
       "warm_daemon": "ref-warm-001",
       "correction_loop": "ref-fix-001",
       "flyway_upgrade": "ref-mig-001",
-      "total": 12,
+      "total": 13,
       "incremental_bound_change": "ref-inc-001",
-      "batch3_change_traces": "ref-nat-001 (freight container margin), ref-nat-002 (library loan renewal counter), ref-nat-003 (invoice single-line limit), ref-nat-004 (parcel ubiquitous-language rename), ref-nat-005 (permit lifecycle state), ref-nat-006 (greenhouse cold-range extension), ref-nat-007 (rental reserved serial bound), ref-nat-008 (farm staple price cap)"
+      "batch3_change_traces": "ref-nat-001 (freight container margin), ref-nat-002 (library loan renewal counter), ref-nat-003 (invoice single-line limit), ref-nat-004 (parcel ubiquitous-language rename), ref-nat-005 (permit lifecycle state), ref-nat-006 (greenhouse cold-range extension), ref-nat-007 (rental reserved serial bound), ref-nat-008 (farm staple price cap), ref-mvc-001 (coop task board view component extraction)"
     },
     "seed_tasks": {
       "batch1": 8,
@@ -91,13 +96,13 @@
       "wr-tr-0030"
     ],
     "exclusion_reason": "persistence-upgrade runs: the ticketed model change was never applied in the run; the embedded outputs verify only the unmodified seed solution (corpus review 2026-12-06, finding 1). They stay in the corpus marked sft_export=false / execution=unverified_change for transparency.",
-    "approved_reference_runs": 15,
+    "approved_reference_runs": 16,
     "gate": "harness/export_sft.py v2 (task-kind aware): blocks change tickets without a recorded in-session edit and without before/after acceptance; verification/diagnosis/escalation runs must contain no edit steps; full-Flyway tickets require flyway_verified evidence. Regression test harness/test_export_gate.py proves the pre-review wr-tr-0001 (change ticket, pre-staged) is rejected.",
     "exported_by_task_kind": {
       "verification": 16,
       "diagnosis": 9,
       "escalation": 2,
-      "change": 15
+      "change": 16
     },
     "exercises": {
       "exported": 182,
@@ -113,7 +118,7 @@
   },
   "honesty_gate": "passed (re-audited 2026-12-06): no synthetic tool outputs; every tool_result is a captured CLI output or an explicitly marked human-side escalation response; no run claims edits it did not record; change tickets without recorded edits and insufficiently verified runs are excluded from the SFT export",
   "multi_read_turns": "every worker run batches its read operations (describe_symbol x2) in a single turn, mirroring the Axiomant multi-read guidance",
-  "language_coverage": "the seed2 pack trains previously uncovered Vernac language features: entity declarations inside aggregates (entity + list + mut collection), service behavior with collection computation, recorded events with synchronous and deferred listeners, permission types, roles, requires all authorization and ubiquitous-language terms. Known remaining gaps documented in docs/training-plan.md: views/mvc and postgres profiles, suite test configurations (using fixtures) and event-emission assertions inside scenarios (requires a suite test configuration outside the domain profile).",
+  "language_coverage": "the seed2 pack trains previously uncovered Vernac language features: entity declarations inside aggregates (entity + list + mut collection), service behavior with collection computation, recorded events with synchronous and deferred listeners, permission types, roles, requires all authorization and ubiquitous-language terms. Known remaining gaps documented in docs/training-plan.md: views/mvc and postgres profiles, suite test configurations (using fixtures) and event-emission assertions inside scenarios (requires a suite test configuration outside the domain profile). Batch-3 ref-mvc-001 (2026-12-07) starts covering views: typed component extraction, view-binding diagnostics and view-only scenarios; the inbound mvc adapter profile remains a documented gap (Spring web classes are not part of the daemon classpath).",
   "task_kinds": {
     "verification": "the run verifies an already-present saved implementation: ticket, trained responses and real tool outputs all describe work on an existing model (describes, check, scenarios); no in-session edits, no patch hand-over claim.",
     "diagnosis": "the run triages a reported failure: real ERROR diagnostics from the shared check, root-cause statement, then verification that the saved state no longer reproduces the failure.",
