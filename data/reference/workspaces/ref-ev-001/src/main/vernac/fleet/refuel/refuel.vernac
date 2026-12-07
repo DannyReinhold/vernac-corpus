@@ -1,0 +1,38 @@
+namespace fleet.refuel;
+
+id FuelCardId;
+value Liters(int total) validates {
+    require (self total >= 1) else InvalidLiters.
+    require (self total <= 300) else ExcessiveRefuel.
+};
+value Station(String) validates {
+    require !(self string isBlank) else BlankStation.
+};
+recorded event RefuelLogged(FuelCardId cardId, Liters liters, Station station);
+aggregate FuelCard[FuelCardId](mut Station homeBase) behavior {
+    modify void refuel(Liters liters, Station station) java {
+        var base = station;
+        self.homeBase(station);
+    }
+} list FuelCards;
+
+repository FuelCardRepository for FuelCard {}
+
+usecase LogRefuel(FuelCardId cardId, Liters liters, Station station) returns FuelCardId
+uses FuelCardRepository cards
+behavior {
+    execute java {
+        var card = self.cards().byId(cardId);
+        card.refuel(liters, station);
+        self.cards().save(card);
+        self.emit(RefuelLogged.create(cardId, liters, station));
+        return cardId;
+    }
+}
+
+synchronous listener AuditRefuel on RefuelLogged uses FuelCardRepository cards behavior {
+    execute java {
+        var card = self.cards().byId(event.cardId());
+        self.cards().save(card);
+    }
+}

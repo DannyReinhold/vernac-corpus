@@ -1,0 +1,15 @@
+namespace fleet.refuel;
+
+suite RefuelRules {
+    scenario rejectsBlankStation {
+        expect Station(" ") is invalid;
+    }
+    scenario rejectsZeroLiters {
+        expect Liters(0) is invalid;
+    }
+    scenario refuelRecordsStation {
+        given card = FuelCard(Station("Depot"));
+        when card.refuel(Liters(40), Station("Dock A"));
+        expect (card homeBase string == "Dock A");
+    }
+}
