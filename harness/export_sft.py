@@ -2,7 +2,7 @@
 """SFT export gate v2: writes only SFT-approved, verified records,
 classified by task kind.
 
-Task kinds:
+Task kinds (worker/reference runs):
   - change: a ticket demanding an implementation or repair. A change run
     needs a reproducible start, a RECORDED and applied in-session edit
     (apply_edits/apply_checked), the resulting patch reference, and a
@@ -16,6 +16,13 @@ Task kinds:
     executed scenarios > 0, a valid solution_ref and replay provenance.
     A diagnosis run must embed real ERROR diagnostics.
 
+Exercises (data/train/exercises-*.jsonl) are exported as well:
+  - classic drills and one-shot eval-protocol drills need
+    execution in VERIFIED_EXECUTIONS, verified: true and a parseable
+    answer protocol (answer_json / response.content) where present.
+  - one-shot verdict drills additionally need a verdict consistent with
+    the embedded real_verification capture.
+
 Anything unverified or inconsistent fails the gate.
 """
 import argparse
@@ -28,6 +35,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 VERIFIED_EXECUTIONS = {"daemon_verified", "daemon_verified+postgres_verified",
                        "daemon_verified+postgres_verified+flyway_verified"}
 EDIT_TOOLS = {"apply_edits", "apply_checked"}
+ONE_SHOT_KINDS = {"one-shot-eval-protocol", "one-shot-verdict-protocol"}
 CHANGE_VERBS = re.compile(
     r"\b(model|write|add|implement|repair|fix|refactor|extend|migrate|"
     r"introduce|extract|rename|change|remove|update)\b", re.I)
@@ -45,6 +53,18 @@ def load_records():
                     r = json.loads(line)
                     r["_source"] = str(f.relative_to(ROOT))
                     records.append(r)
+    return records
+
+
+def load_exercises():
+    records = []
+    ex_dir = ROOT / "data" / "train"
+    for f in sorted(ex_dir.glob("exercises-*.jsonl")):
+        for line in f.read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                r["_source"] = str(f.relative_to(ROOT))
+                records.append(r)
     return records
 
 
@@ -123,6 +143,53 @@ def exportable(r):
     return (not reasons), reasons
 
 
+def exercise_exportable(r):
+    reasons = []
+    if r.get("sft_export") is False:
+        reasons.append("sft_export=false")
+    if r.get("execution") == "not_applicable":
+        # honest decision drill without an executable model target; the
+        # record must state that explicitly
+        if not r.get("verification_note"):
+            reasons.append("not_applicable exercise without verification_note")
+        return (not reasons), reasons
+    if r.get("execution") not in VERIFIED_EXECUTIONS:
+        reasons.append(f"execution={r.get('execution')!r}")
+    if r.get("verified") is not True:
+        reasons.append("verified is not true")
+    tk = r.get("task_kind") or ""
+    expected = r.get("expected") or {}
+    answer_text = (r.get("response") or {}).get("content") or expected.get("answer_json")
+    if tk in ONE_SHOT_KINDS:
+        if not (r.get("context") or {}).get("user"):
+            reasons.append("one-shot record without context.user")
+        if not (r.get("response") or {}).get("content"):
+            reasons.append("one-shot record without response.content")
+        try:
+            answer = json.loads(answer_text)
+        except Exception:
+            answer = None
+            reasons.append("one-shot answer is not valid JSON")
+        if answer is not None:
+            if tk == "one-shot-eval-protocol":
+                files = answer.get("files")
+                if not isinstance(files, dict) or not files:
+                    reasons.append("eval-protocol answer has no files object")
+            elif tk == "one-shot-verdict-protocol":
+                verdict = answer.get("verdict")
+                if verdict not in ("valid", "invalid"):
+                    reasons.append(f"verdict-protocol answer has verdict {verdict!r}")
+                else:
+                    rv = r.get("real_verification") or {}
+                    chk = rv.get("check") or {}
+                    if verdict == "valid" and (chk.get("valid") is not True
+                                               or not all(v == "PASSED" for v in ((rv.get("test") or {}).get("outcomes") or {}).values())):
+                        reasons.append("verdict valid without a green captured check/test")
+                    if verdict == "invalid" and (chk.get("valid") is not False or not chk.get("diagnostics") or not answer.get("root_cause")):
+                        reasons.append("verdict invalid without a captured failure/root_cause")
+    return (not reasons), reasons
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, help="output directory for the SFT export")
@@ -141,22 +208,49 @@ def main() -> int:
     for r, reasons in blocked:
         print(f"BLOCKED {r.get('run_id')}: {'; '.join(reasons)}")
 
+    ex_ok, ex_blocked = [], []
+    for r in load_exercises():
+        good, reasons = exercise_exportable(r)
+        if good:
+            ex_ok.append(r)
+        else:
+            ex_blocked.append((r, reasons))
+
+    for r, reasons in ex_blocked:
+        print(f"BLOCKED {r.get('id')}: {'; '.join(reasons)}")
+
     for r in ok:
         r.pop("_source", None)
     (out / "worker-runs-sft.jsonl").write_text(
         "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in ok))
 
+    for r in ex_ok:
+        r.pop("_source", None)
+    (out / "exercises-sft.jsonl").write_text(
+        "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in ex_ok))
+
     kinds = {}
     for r in ok:
         kinds[classify(r)] = kinds.get(classify(r), 0) + 1
+    ex_kinds = {}
+    for r in ex_ok:
+        k = r.get("task_kind") or ""
+        if not k:
+            k = "not_applicable-decision-drill" if r.get("execution") == "not_applicable" else "classic-exercise"
+        ex_kinds[k] = ex_kinds.get(k, 0) + 1
     summary = {
         "exported": len(ok),
         "blocked": len(blocked),
         "blocked_ids": [r.get("run_id") for r, _ in blocked],
         "exported_by_task_kind": kinds,
+        "exercises_exported": len(ex_ok),
+        "exercises_blocked": len(ex_blocked),
+        "exercises_blocked_ids": [r.get("id") for r, _ in ex_blocked],
+        "exercises_by_task_kind": ex_kinds,
     }
     (out / "sft-export-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print(f"exported {len(ok)} records, blocked {len(blocked)} -> {out}")
+    print(f"exported {len(ok)} worker/reference records, blocked {len(blocked)}; "
+          f"exported {len(ex_ok)} exercises, blocked {len(ex_blocked)} -> {out}")
     return 0
 
 

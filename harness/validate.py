@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validates the corpus: task schema, duplicates, split hygiene,
-worker-run integrity, reference paths and SFT-export eligibility."""
+worker-run integrity, exercise integrity (incl. one-shot protocol
+drills), reference paths and SFT-export eligibility."""
 import json
 import pathlib
 import sys
@@ -11,6 +12,77 @@ TRAIN = ROOT / "data" / "train"
 REFERENCE = ROOT / "data" / "reference"
 
 VERIFIED_EXECUTIONS = {"daemon_verified", "daemon_verified+postgres_verified", "daemon_verified+postgres_verified+flyway_verified"}
+ONE_SHOT_KINDS = {"one-shot-eval-protocol", "one-shot-verdict-protocol"}
+
+
+def check_exercise(r, failures):
+    eid = r.get("id")
+    for field in ("kind", "split", "vernac_version", "focus", "context",
+                  "expected", "execution", "anonymization_review"):
+        if field not in r:
+            failures.append(f"{eid}: missing field {field}")
+
+    if r.get("execution") == "not_applicable":
+        # honest decision drill without an executable model target
+        if not r.get("verification_note"):
+            failures.append(f"{eid}: not_applicable exercise without verification_note")
+    elif r.get("sft_export") is not False:
+        if r.get("execution") not in VERIFIED_EXECUTIONS:
+            failures.append(f"{eid}: not SFT-exportable, execution is {r.get('execution')!r}")
+        if r.get("verified") is not True:
+            failures.append(f"{eid}: SFT-exportable exercise without verified: true")
+        if not r.get("verification_note"):
+            failures.append(f"{eid}: SFT-exportable exercise without verification_note")
+        if not r.get("real_verification"):
+            failures.append(f"{eid}: SFT-exportable exercise without real_verification block")
+
+    tk = r.get("task_kind") or ""
+    expected = r.get("expected") or {}
+    answer_text = (r.get("response") or {}).get("content") or expected.get("answer_json")
+
+    if tk in ONE_SHOT_KINDS:
+        if not (r.get("context") or {}).get("user"):
+            failures.append(f"{eid}: one-shot record without context.user (the composed prompt)")
+        if not (r.get("response") or {}).get("content"):
+            failures.append(f"{eid}: one-shot record without response.content")
+        try:
+            answer = json.loads(answer_text)
+        except Exception:
+            failures.append(f"{eid}: one-shot answer is not valid JSON")
+            answer = None
+        if answer is not None:
+            if tk == "one-shot-eval-protocol":
+                files = answer.get("files")
+                if not isinstance(files, dict) or not files:
+                    failures.append(f"{eid}: eval-protocol answer has no files object")
+                else:
+                    if expected.get("solution") not in files.values() or expected.get("scenarios") not in files.values():
+                        failures.append(f"{eid}: eval-protocol answer does not contain the expected solution/scenarios verbatim")
+                    for p in files:
+                        if not (p.startswith("src/main/vernac/") or p.startswith("src/test/vernac/")):
+                            failures.append(f"{eid}: eval-protocol answer has a path outside src/*/vernac: {p}")
+            elif tk == "one-shot-verdict-protocol":
+                verdict = answer.get("verdict")
+                if verdict not in ("valid", "invalid"):
+                    failures.append(f"{eid}: verdict-protocol answer has verdict {verdict!r}")
+                else:
+                    rv = r.get("real_verification") or {}
+                    chk = rv.get("check") or {}
+                    if verdict == "valid":
+                        if chk.get("valid") is not True:
+                            failures.append(f"{eid}: verdict valid but captured check is not valid")
+                        outcomes = (rv.get("test") or {}).get("outcomes") or {}
+                        if not outcomes or any(v != "PASSED" for v in outcomes.values()):
+                            failures.append(f"{eid}: verdict valid but captured test outcomes are not all PASSED")
+                    else:
+                        if chk.get("valid") is not False or not chk.get("diagnostics"):
+                            failures.append(f"{eid}: verdict invalid but captured check does not show a real failure")
+                        if not answer.get("root_cause"):
+                            failures.append(f"{eid}: verdict invalid without root_cause")
+    else:
+        # classic exercise: executable target needs solution + scenarios
+        if r.get("execution") in VERIFIED_EXECUTIONS and not (expected.get("solution") and expected.get("scenarios")):
+            failures.append(f"{eid}: daemon_verified exercise without expected.solution/scenarios")
 
 
 def main() -> int:
@@ -39,6 +111,31 @@ def main() -> int:
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
         failures.append(f"duplicate task ids: {sorted(dupes)}")
+
+    # --- exercises ------------------------------------------------------
+    ex_records = []
+    for f in sorted(TRAIN.glob("exercises-*.jsonl")):
+        for n, line in enumerate(f.read_text().splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError as e:
+                failures.append(f"{f}: line {n}: invalid JSON: {e}")
+                continue
+            r["_file"] = str(f.relative_to(ROOT))
+            ex_records.append(r)
+
+    ex_seen = {}
+    for r in ex_records:
+        eid = r.get("id")
+        if not eid:
+            failures.append(f"{r['_file']}: exercise without id")
+            continue
+        if eid in ex_seen:
+            failures.append(f"duplicate exercise id {eid} in {ex_seen[eid]} and {r['_file']}")
+        ex_seen[eid] = r["_file"]
+        check_exercise(r, failures)
 
     # --- worker runs + reference runs ---------------------------------
     records = []
@@ -92,8 +189,10 @@ def main() -> int:
 
     approved = [r for r in records if r.get("sft_export") is not False]
     excluded = [r for r in records if r.get("sft_export") is False]
+    ex_approved = [r for r in ex_records if r.get("sft_export") is not False]
     print(f"checked {len(ids)} tasks, {len(records)} worker-run records "
-          f"({len(approved)} SFT-approved, {len(excluded)} excluded)")
+          f"({len(approved)} SFT-approved, {len(excluded)} excluded), "
+          f"{len(ex_records)} exercise records ({len(ex_approved)} SFT-approved)")
     for f in failures:
         print(f"FAIL {f}")
     return 1 if failures else 0
