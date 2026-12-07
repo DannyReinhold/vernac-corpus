@@ -108,6 +108,7 @@ def exportable(r):
         reasons.append(f"invalid solution_ref {ref!r}")
     if not r.get("replay"):
         reasons.append("no replay provenance")
+    reasons.extend(replay_evidence_issues(r.get("replay")))
 
     kind = classify(r)
     if kind == "change":
@@ -124,10 +125,18 @@ def exportable(r):
         ticket = (r.get("context") or {}).get("ticket", "")
         if re.search(r"\bflyway\b", ticket, re.I) or "flyway" in str(r.get("focus", "")).lower():
             rp = r.get("replay") or {}
-            if "flyway_verified" not in (r.get("execution") or "") or not rp.get("flyway_transcript"):
+            tr = rp.get("flyway_transcript")
+            if "flyway_verified" not in (r.get("execution") or "") or not tr:
                 reasons.append(
                     "full-Flyway change ticket without flyway_verified evidence "
                     "(real flyway migrate/validate transcript required)")
+            elif not (ROOT / tr).is_file():
+                reasons.append(f"flyway transcript file missing: {tr}")
+            else:
+                tr_text = (ROOT / tr).read_text(errors="replace")
+                if "READERR" in tr_text or len(tr_text) < 500:
+                    reasons.append(
+                        f"flyway transcript is a placeholder or truncated: {tr}")
     else:
         if has_edit_steps(r):
             reasons.append(
@@ -141,6 +150,22 @@ def exportable(r):
             if not esc:
                 reasons.append("escalation run without a clarification step")
     return (not reasons), reasons
+
+
+def replay_evidence_issues(rp):
+    """Replay evidence must actually exist and must not be a READERR
+    placeholder (a committed error marker instead of file content)."""
+    issues = []
+    for key, val in (rp or {}).items():
+        if isinstance(val, str) and val.startswith("data/"):
+            p = ROOT / val
+            if not p.is_file():
+                issues.append(f"replay.{key}: missing file {val}")
+            else:
+                head = p.read_text(errors="replace")[:2000]
+                if "READERR" in head:
+                    issues.append(f"replay.{key}: READERR placeholder instead of content ({val})")
+    return issues
 
 
 def exercise_exportable(r):
