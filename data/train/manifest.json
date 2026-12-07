@@ -1,5 +1,5 @@
 {
-  "version": "2.27.0",
+  "version": "2.27.1",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -92,6 +92,11 @@
       "date": "2026-12-08",
       "commit": "5abc7c4ea255d28e12b4cc4be415f3973940241b",
       "note": "syntax coverage pack 2: 3 new daemon-verified exercises for hard-won native syntax - native aggregate construction with let/save:/return (garden plot), native conditional emission with byId/if/events emit (harbor bell), and the emitted-event assertion 'expect emitted E with <field> equals <value> count <n>' decoded from the compiler and executed through a fixture suite with real Maven verification (signal deck, 6/6 PASSED)"
+    },
+    {
+      "date": "2026-12-08",
+      "commit": "48814dd6b8041a6f9cdbe49af2901f2423998d4e",
+      "note": "tokenizer evidence: real Qwen4-35B-A3B token count of the 2.27.0 SFT chat export (data/evidence/qwen-token-count.json) - apply_chat_template with native tool definitions, tool_call arguments converted to dicts, 389280 tokens total (worker-multiturn 171321, one-shot-eval 121436, exercise-classic 64208, verdict 32315), 0 fallbacks; chars/4 heuristic 416085 overestimates by ~6.9%"
     }
   ],
   "composition": {
