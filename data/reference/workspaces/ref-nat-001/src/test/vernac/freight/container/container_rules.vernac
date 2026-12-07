@@ -1,0 +1,25 @@
+namespace freight.container;
+
+suite ContainerRules {
+    scenario rejectsOverload {
+        given container = Container(Mass(500), Mass(100));
+        when container.declareLoad(Mass(600)) rejects Overloaded;
+        expect container.declaredLoad equals Mass(100);
+    }
+
+    scenario acceptsWithinMargin {
+        given container = Container(Mass(500), Mass(100));
+        when container.declareLoad(Mass(400));
+        expect container.declaredLoad equals Mass(400);
+    }
+
+    scenario rejectsMissingMargin {
+        given container = Container(Mass(500), Mass(100));
+        when container.declareLoad(Mass(401)) rejects Overloaded;
+        expect container.declaredLoad equals Mass(100);
+    }
+
+    scenario rejectsInvalidCapacity {
+        expect Mass(0) is invalid;
+    }
+}
