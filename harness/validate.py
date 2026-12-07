@@ -175,6 +175,13 @@ def main() -> int:
         if not has_call or not has_result:
             failures.append(f"{rid}: run has no tool_call/tool_result steps")
 
+        for s in steps:
+            if s.get("type") != "tool_result":
+                continue
+            content = s.get("content")
+            if content is None or (isinstance(content, str) and not content.strip()) or content == {}:
+                failures.append(f"{rid}: empty tool_result content for tool {s.get('tool')!r} (an empty tool result teaches the model to accept silent no-op tools)")
+
         if r.get("sft_export") is False:
             if not r.get("verification_note"):
                 failures.append(f"{rid}: excluded from SFT but no verification_note")
