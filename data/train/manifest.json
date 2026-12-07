@@ -1,15 +1,17 @@
 {
-  "version": "2.4.0-axiomant-context-alignment",
+  "version": "2.5.0-eval-protocol-drills",
   "generated": "2026-12-07",
   "vernac_version": "1.0.0",
-  "provenance": "Real Vernac 1.0.0 outputs captured 2026-12-06 on the build host; worker-run tool_result contents are unmodified CLI captures. The three reference runs are complete real MCP warm sessions (session transcripts in data/reference/runs/), the Flyway reference additionally verified against a disposable PostgreSQL 16 database. The four language-coverage worker runs are complete real MCP warm sessions with transcripts in data/evidence/seed2/. Corpus review 2 (2026-12-06, commit ef1eef0): all 27 pre-staged worker runs were individually audited and reframed as honest runs over an existing saved model (16 verification, 9 diagnosis, 2 escalation); no run claims an unrecorded edit anymore. ref-mig-001 was re-verified with real Flyway OSS 10.22.0. Context alignment (2026-12-07): all train/reference contexts were rewritten to the REAL Axiomant contextkit texts (mirrored verbatim from rsas/axiomant main, contextkit.vernac): context.system = roleDefaultPrompt + Mission of the record role (CODER; ARCHITECT for ddd exercises) + the full vernacSection() tech-stack text incl. daemon guidance; context.tool_schemas = 'Tool grants of your role' rendering with the tool names actually used in the run; context.ticket = structured Axiomant ticket section (Ticket/Revision/Criteria/Binding rules/Known exceptions/Sources); explicit task_kind mirrors run_type. Steps, tool results, acceptances and provenance are unchanged. Gates re-run green: validate 12/37/30, gate tests 12/12, export 30/7.",
+  "provenance": "Real Vernac 1.0.0 outputs captured 2026-12-06 on the build host; worker-run tool_result contents are unmodified CLI captures. The three reference runs are complete real MCP warm sessions (session transcripts in data/reference/runs/), the Flyway reference additionally verified against a disposable PostgreSQL 16 database. The four language-coverage worker runs are complete real MCP warm sessions with transcripts in data/evidence/seed2/. Corpus review 2 (2026-12-06, commit ef1eef0): all 27 pre-staged worker runs were individually audited and reframed as honest runs over an existing saved model (16 verification, 9 diagnosis, 2 escalation); no run claims an unrecorded edit anymore. ref-mig-001 was re-verified with real Flyway OSS 10.22.0. Context alignment (2026-12-07): all train/reference contexts were rewritten to the REAL Axiomant contextkit texts (mirrored verbatim from rsas/axiomant main, contextkit.vernac): context.system = roleDefaultPrompt + Mission of the record role (CODER; ARCHITECT for ddd exercises) + the full vernacSection() tech-stack text incl. daemon guidance; context.tool_schemas = 'Tool grants of your role' rendering with the tool names actually used in the run; context.ticket = structured Axiomant ticket section (Ticket/Revision/Criteria/Binding rules/Known exceptions/Sources); explicit task_kind mirrors run_type. Steps, tool results, acceptances and provenance are unchanged. Gates re-run green: validate 12/37/30, gate tests 12/12, export 30/7. Eval-protocol drills (2026-12-07): 49 one-shot eval-protocol exercises rephrase daemon-verified syntax exercises in the frozen acceptance-eval ticket format (exact one-shot FULL context of the Axiomant eval harness: role contract, vernac reference, syntax reference, task; single JSON answer object), content identical to the verified sources. 13 verdict drills (6 valid, 7 invalid) were live-verified with the real Vernac 1.0.0 daemon on the build host (check + test for valid, check for invalid); the injected defect classes mirror the real captured diagnostics in data/evidence/broken/.",
   "composition": {
     "exercises": {
       "syntax": 49,
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 120
+      "total": 182,
+      "eval_protocol": 49,
+      "verification_calibration": 13
     },
     "worker_runs": {
       "verification": 16,
@@ -40,7 +42,8 @@
     "language_coverage_runs": "wr-tr-0031..wr-tr-0034 executed end-to-end as real single warm MCP sessions on 2026-12-06; each batches two describe_symbol reads in one turn, checks the saved model and runs every listed scenario (all PASSED)",
     "not_executed": "jdbc/tools/ddd drills are decision drills without an executable model target (marked not_applicable)",
     "reclassification_2026_12_06": "All 27 exported worker runs were reframed as work on an existing model after the corpus review found change tickets implemented by pre-staged solutions with patch hand-over claims (example wr-tr-0001). The final train-target responses no longer claim patches; the honest activities (verification/diagnosis/escalation) now match ticket, responses and real outputs.",
-    "flyway_acceptance": "ref-mig-001 re-verified with real Flyway OSS 10.22.0 on a disposable PostgreSQL 16: V1 migrate+validate, seed rows inserted separately, 1000 rejected pre-upgrade, V2 migrate+validate, flyway_schema_history shows both migrations success, old rows preserved, 1000 accepted, 1001 rejected (data/reference/runs/ref-mig-001/db/flyway-transcript.txt, replay: db/replay-flyway.sh)"
+    "flyway_acceptance": "ref-mig-001 re-verified with real Flyway OSS 10.22.0 on a disposable PostgreSQL 16: V1 migrate+validate, seed rows inserted separately, 1000 rejected pre-upgrade, V2 migrate+validate, flyway_schema_history shows both migrations success, old rows preserved, 1000 accepted, 1001 rejected (data/reference/runs/ref-mig-001/db/flyway-transcript.txt, replay: db/replay-flyway.sh)",
+    "eval_protocol_drills": "49/49 one-shot eval-protocol records carry the real_verification of their daemon-verified source exercises verbatim; no new vernac content was authored. 13/13 verdict records were live-verified on 2026-12-07 (6 valid: check valid + all scenarios PASSED; 7 invalid: check fails with the captured diagnostic, embedded per record)."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -70,6 +73,8 @@
     "verification": "the run verifies an already-present saved implementation: ticket, trained responses and real tool outputs all describe work on an existing model (describes, check, scenarios); no in-session edits, no patch hand-over claim.",
     "diagnosis": "the run triages a reported failure: real ERROR diagnostics from the shared check, root-cause statement, then verification that the saved state no longer reproduces the failure.",
     "escalation": "the run resolves a genuinely open decision human-side (marked as such) and verifies the saved model.",
-    "change": "a ticketed implementation/repair/migration: requires a reproducible start, a RECORDED in-session edit (apply_edits/apply_checked), the resulting patch reference and a before/after acceptance. Currently the three reference runs ref-warm-001, ref-fix-001, ref-mig-001."
+    "change": "a ticketed implementation/repair/migration: requires a reproducible start, a RECORDED in-session edit (apply_edits/apply_checked), the resulting patch reference and a before/after acceptance. Currently the three reference runs ref-warm-001, ref-fix-001, ref-mig-001.",
+    "one-shot-eval-protocol": "a one-shot acceptance-eval-style implementation task: single user message with role contract, vernac reference and syntax reference, eval ticket text requesting exact files and scenario ids; trained answer is the single JSON object {\"files\": {...}} with the daemon-verified solution.",
+    "one-shot-verdict-protocol": "a one-shot verification task: the ticket contains the workspace files; trained answer is {\"verdict\": \"valid\"} for models whose check and scenarios pass, or {\"verdict\": \"invalid\", \"root_cause\": \"...\"} grounded in the real captured daemon diagnostic."
   }
 }

@@ -183,3 +183,35 @@ diagnostics, symbol describes), or an explicitly marked human-side escalation
 response. Decision drills without an executable target are marked
 `not_applicable` instead of being passed off as verified. Nothing was
 fabricated.
+
+## Eval-protocol drills (2026-12-07)
+
+The acceptance-eval baseline (FULL 3/51 PASS, BARE 2/51 PASS with
+`openrouter:qwen/qwen4-35b-a3b`) showed that the base model knows multi-turn
+agent workflows but not the ONE-SHOT JSON protocol of the frozen acceptance
+tickets, and that it is over-sceptical on verification tickets. Two new
+drill packs close exactly these gaps:
+
+- **`exercises-eval-protocol-p1/p2.jsonl` (49 records)**: the daemon-verified
+  syntax exercises re-phrased as one-shot acceptance-eval tasks. The single
+  user message reproduces the exact FULL eval context of the Axiomant harness
+  (role contract, vernac reference, syntax reference, `# Task` section, eval
+  ticket text with namespace, exact file paths and required scenario ids);
+  the trained answer is the single JSON object `{"files": {...}}` containing
+  the verified module and scenario suite. No new vernac content was authored;
+  each record inherits `real_verification` from its source exercise and names
+  it in `derived_from`.
+- **`exercises-verdict-p1.jsonl` (13 records)**: one-shot verification
+  (verdict) drills. Valid cases present a workspace whose check passes and
+  whose scenarios all pass (trained answer `{"verdict": "valid"}`); invalid
+  cases present a workspace with one injected defect (trained answer
+  `{"verdict": "invalid", "root_cause": "..."}` grounded in the real captured
+  daemon diagnostic). All 13 workspaces were live-verified with the real
+  Vernac 1.0.0 daemon on 2026-12-07; the defect classes mirror the real
+  captured diagnostics in `data/evidence/broken/`.
+
+Record fields: `task_kind` (`one-shot-eval-protocol` /
+`one-shot-verdict-protocol`), `context.user` (the exact composed one-shot
+prompt), `response.content` / `expected.answer_json` (the JSON answer),
+`derived_from` (source exercise), `verified`/`execution`/`verification_note`
+and `anonymization_review` as in the rest of the corpus.
