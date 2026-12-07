@@ -1,0 +1,22 @@
+namespace bakery.order;
+
+suite OrderRules {
+    scenario rejectsBlankOrderNote {
+        expect OrderNote(" ") is invalid;
+    }
+
+    scenario acceptsBoundaryOrderNote {
+        given n = OrderNote("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        expect (n string length == 60);
+    }
+
+    scenario rejectsOverlongOrderNote {
+        expect OrderNote("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa") is invalid;
+    }
+
+    scenario placeSetsStatus {
+        given order = Order(OrderNote("Birthday cake"), OrderStatus.NEW);
+        when order.place();
+        expect (order status == OrderStatus PLACED);
+    }
+}

@@ -1,0 +1,9 @@
+namespace bakery.order;
+
+suite CancelRules {
+    scenario cancelMovesPlacedToCancelled {
+        given order = Order(OrderNote("Birthday cake"), OrderStatus.PLACED);
+        when order.cancel();
+        expect (order status == OrderStatus CANCELLED);
+    }
+}

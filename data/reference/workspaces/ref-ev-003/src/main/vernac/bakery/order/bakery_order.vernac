@@ -1,0 +1,61 @@
+namespace bakery.order;
+
+id OrderId;
+value OrderNote(String) validates {
+    require !(self string isBlank) else BlankOrderNote.
+    require (self string length) <= 60 else OrderNoteTooLong.
+};
+value OrderStatus = NEW | PLACED | CANCELLED;
+recorded event OrderPlaced(OrderId orderId, OrderNote note);
+aggregate Order[OrderId](OrderNote note, mut OrderStatus status) behavior {
+    modify void place() java {
+        self.status(OrderStatus.PLACED);
+    }
+    modify void cancel() java {
+        self.status(OrderStatus.CANCELLED);
+    }
+
+} list Orders;
+
+repository OrderRepository for Order {}
+
+usecase PlaceOrder(OrderId orderId, OrderNote note) returns OrderId
+uses OrderRepository orders
+behavior {
+    execute java {
+        var order = self.orders().byId(orderId);
+        order.place();
+        self.orders().save(order);
+        self.emit(OrderPlaced.create(orderId, note));
+        return orderId;
+    }
+}
+
+synchronous listener ConfirmOrder on OrderPlaced uses OrderRepository orders behavior {
+    execute java {
+        var order = self.orders().byId(event.orderId());
+        self.orders().save(order);
+    }
+}
+
+recorded event OrderCancelled(OrderId orderId);
+
+usecase CancelOrder(OrderId orderId) returns OrderId
+uses OrderRepository orders
+behavior {
+    execute java {
+        var order = self.orders().byId(orderId);
+        order.cancel();
+        self.orders().save(order);
+        self.emit(OrderCancelled.create(orderId));
+        return orderId;
+    }
+}
+
+deferred listener CompensateOrder on OrderCancelled uses OrderRepository orders behavior {
+    execute java {
+        var order = self.orders().byId(event.orderId());
+        order.cancel();
+        self.orders().save(order);
+    }
+}
