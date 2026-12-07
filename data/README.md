@@ -238,3 +238,38 @@ The mid-run failure and the recovery are real captured daemon outputs; the
 gate accepts the run as a recorded change (in-session edits + before/after
 acceptance). Gates green against main: validate 12 tasks / 38 worker-run
 records / 182 exercise records, gate-test 12/12, export 31 + 182.
+
+
+## Short worker context v1 + SFT converter (2026-12-07, manifest 2.6.0)
+
+Training target: a worker that solves unknown tickets from project rules and
+REAL tool schemas alone - no Vernac language reference in the prompt.
+
+- All 38 worker/reference records: the embedded "Vernac quick reference" was
+  removed from context.system (CODER role contract, stack and daemon usage
+  guidance stay). context.context_variant=worker-short-v1.
+- context.tool_schemas now carries NATIVE tool definitions
+  ({"type":"function","function":{"name","parameters":<json schema>}}),
+  mirrored from the Vernac 1.0.0 tool contract; the grants are exactly the
+  tools used in the recorded session. A text list of tool names is no longer
+  accepted as tool schema evidence.
+- harness/sft_converter.py serializes the export output into chat-format
+  samples: native tools field, parallel tool_calls preserved as one assistant
+  message, tool_call_id <-> result mapping, loss mask trains ONLY assistant
+  messages and tool calls (system, user, tool results and acceptance data
+  never train). Groups: worker-multiturn, exercise-classic,
+  one-shot-eval-protocol, one-shot-verdict-protocol; report.json carries the
+  token share per group (chars/4 heuristic until the Qwen tokenizer is used).
+- The 71 JDBC/tools/DDD decision drills carry review metadata but no trained
+  assistant answer; the converter skips them explicitly instead of
+  fabricating answers.
+- Converter report vs 2.6.0: 142 samples, ~295k approx tokens. Shares:
+  one-shot-eval-protocol 41.9%, worker-multiturn 26.4%, exercise-classic
+  20.6%, one-shot-verdict-protocol 11.1%. Native multiturn runs are the
+  training priority; the next change-trace batch is planned to shift the
+  worker share up.
+- Flyway evidence repair (review finding): ref-mig-001 transcript/replay in
+  the repo were READERR placeholders; the real raw outputs (V1/V2 migrate,
+  validate, flyway_schema_history, preserved legacy rows, 1000 ok, 1001
+  rejected) are restored and the export gate now rejects missing or
+  placeholder evidence files.
