@@ -1,0 +1,66 @@
+# ref-mig-004: independent Flyway replay from the repo checkout
+# Executed 2026-12-07 against a fresh SHA-pinned checkout of commit
+# a7f0ee301698c2c4b637841e266561bcdf701561 (codeload tar.gz), using only the files committed
+# under data/reference/runs/ref-mig-004/db/ (V1__init.sql, V2__tighten_load_cap.sql, psql/*).
+# Command sequence: identical to db/replay-flyway.sh (Flyway OSS 10.22.0, disposable PostgreSQL 16.16).
+# All 9 acceptance outcomes reproduced: V1 migrate OK, seed 600/700, rolled-back 1500 pre-probe,
+# V2 tightening migrate OK, flyway_schema_history 2x success, bestand rows preserved,
+# previously valid 1500 now REJECTED, new boundary 800 accepted, 801 REJECTED.
+
+===== start-pg =====
+7ae503101313d0365d2649be2025218368849c81f5533bbeed5b0106bc99c670
+===== 01-migrate-v1 =====
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Successfully validated 1 migration (execution time 00:00.032s)
+Creating Schema History table "public"."flyway_schema_history" ...
+Current version of schema "public": << Empty Schema >>
+Migrating schema "public" to version "1 - init"
+Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.023s)
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+===== 03-seed =====
+INSERT 0 1
+INSERT 0 1
+===== 04-accept1500-pre =====
+BEGIN
+INSERT 0 1
+ROLLBACK
+===== 05-migrate-v2 =====
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Successfully validated 2 migrations (execution time 00:00.054s)
+Current version of schema "public": 1
+Migrating schema "public" to version "2 - tighten load cap"
+Successfully applied 1 migration to schema "public", now at version v2 (execution time 00:00.030s)
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+===== 06-history =====
+installed_rank | version |   description    | success 
+----------------+---------+------------------+---------
+              1 | 1       | init             | t
+              2 | 2       | tighten load cap | t
+(2 rows)
+===== 07-rows =====
+id | kilograms | ore  
+----+-----------+------
+  1 |       600 | IRON
+  2 |       700 | SALT
+(2 rows)
+===== 08-reject1500-post =====
+psql:/sql/08-reject1500-post.sql:2: ERROR:  new row for relation "mine_cart_load" violates check constraint "mine_cart_load_bound"
+DETAIL:  Failing row contains (4, 1500, COPPER).
+===== 09-accept-cap =====
+INSERT 0 1
+===== 10-reject-over =====
+psql:/sql/10-reject-over.sql:2: ERROR:  new row for relation "mine_cart_load" violates check constraint "mine_cart_load_bound"
+DETAIL:  Failing row contains (6, 801, IRON).
