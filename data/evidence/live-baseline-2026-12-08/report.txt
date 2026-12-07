@@ -1,0 +1,25 @@
+tickets: 50 configs: ['qwen4-base-full', 'qwen4-base-short']
+
+== kind: implementation
+  qwen4-base-full          7/40
+  qwen4-base-short         0/40
+
+== kind: repair
+  qwen4-base-full          2/5
+  qwen4-base-short         0/5
+
+== kind: verification
+  qwen4-base-full          2/5
+  qwen4-base-short         2/5
+
+== per skill
+  aggregate-invariant | base-f 1/6 | base-s 1/6
+  entity-collections | base-f 0/5 | base-s 0/5
+  enum-lifecycle | base-f 4/8 | base-s 1/8
+  permissions-roles | base-f 0/4 | base-s 0/4
+  port-adapter | base-f 0/4 | base-s 0/4
+  recorded-events | base-f 0/4 | base-s 0/4
+  repository-queries | base-f 0/4 | base-s 0/4
+  rest-errors | base-f 0/4 | base-s 0/4
+  service-computation | base-f 0/4 | base-s 0/4
+  vo-bounds | base-f 6/7 | base-s 0/7

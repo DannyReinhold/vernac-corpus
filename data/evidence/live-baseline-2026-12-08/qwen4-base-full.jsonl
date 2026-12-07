@@ -1,0 +1,51 @@
+{"id": "ev-acc-001", "kind": "implementation", "skill": "vo-bounds", "grade": "pass", "check_exit": 0, "seconds": 17.5, "config": "qwen4-base-full"}
+{"id": "ev-acc-002", "kind": "implementation", "skill": "vo-bounds", "grade": "pass", "check_exit": 0, "seconds": 18.6, "config": "qwen4-base-full"}
+{"id": "ev-acc-003", "kind": "implementation", "skill": "vo-bounds", "grade": "pass", "check_exit": 0, "seconds": 11.9, "config": "qwen4-base-full"}
+{"id": "ev-acc-004", "kind": "implementation", "skill": "vo-bounds", "grade": "pass", "check_exit": 0, "seconds": 12.0, "config": "qwen4-base-full"}
+{"id": "ev-acc-005", "kind": "implementation", "skill": "enum-lifecycle", "grade": "fail", "check_exit": 1, "seconds": 12.9, "config": "qwen4-base-full"}
+{"id": "ev-acc-006", "kind": "implementation", "skill": "enum-lifecycle", "grade": "pass", "check_exit": 0, "seconds": 12.6, "config": "qwen4-base-full"}
+{"id": "ev-acc-007", "kind": "implementation", "skill": "enum-lifecycle", "grade": "pass", "check_exit": 0, "seconds": 9.7, "config": "qwen4-base-full"}
+{"id": "ev-acc-008", "kind": "implementation", "skill": "enum-lifecycle", "grade": "pass", "check_exit": 0, "seconds": 14.0, "config": "qwen4-base-full"}
+{"id": "ev-acc-009", "kind": "implementation", "skill": "aggregate-invariant", "grade": "fail", "check_exit": 1, "seconds": 26.5, "config": "qwen4-base-full"}
+{"id": "ev-acc-010", "kind": "implementation", "skill": "aggregate-invariant", "grade": "fail", "check_exit": 1, "seconds": 81.5, "config": "qwen4-base-full"}
+{"id": "ev-acc-011", "kind": "implementation", "skill": "aggregate-invariant", "grade": "fail", "check_exit": 1, "seconds": 19.6, "config": "qwen4-base-full"}
+{"id": "ev-acc-012", "kind": "implementation", "skill": "aggregate-invariant", "grade": "fail", "check_exit": 1, "seconds": 120.5, "config": "qwen4-base-full"}
+{"id": "ev-acc-013", "kind": "implementation", "skill": "repository-queries", "grade": "fail", "check_exit": 1, "seconds": 12.0, "config": "qwen4-base-full"}
+{"id": "ev-acc-014", "kind": "implementation", "skill": "repository-queries", "grade": "fail", "check_exit": 1, "seconds": 30.4, "config": "qwen4-base-full"}
+{"id": "ev-acc-015", "kind": "implementation", "skill": "repository-queries", "grade": "fail", "check_exit": 1, "seconds": 10.9, "config": "qwen4-base-full"}
+{"id": "ev-acc-016", "kind": "implementation", "skill": "repository-queries", "grade": "fail", "check_exit": 1, "seconds": 26.1, "config": "qwen4-base-full"}
+{"id": "ev-acc-017", "kind": "implementation", "skill": "recorded-events", "grade": "fail", "check_exit": 1, "seconds": 22.2, "config": "qwen4-base-full"}
+{"id": "ev-acc-018", "kind": "implementation", "skill": "recorded-events", "grade": "fail", "check_exit": 1, "seconds": 21.3, "config": "qwen4-base-full"}
+{"id": "ev-acc-019", "kind": "implementation", "skill": "recorded-events", "grade": "fail", "check_exit": 1, "seconds": 21.9, "config": "qwen4-base-full"}
+{"id": "ev-acc-020", "kind": "implementation", "skill": "recorded-events", "grade": "fail", "check_exit": 1, "seconds": 26.1, "config": "qwen4-base-full"}
+{"id": "ev-acc-021", "kind": "implementation", "skill": "entity-collections", "grade": "fail", "check_exit": 1, "seconds": 36.8, "config": "qwen4-base-full"}
+{"id": "ev-acc-022", "kind": "implementation", "skill": "entity-collections", "grade": "fail", "check_exit": 1, "seconds": 24.1, "config": "qwen4-base-full"}
+{"id": "ev-acc-023", "kind": "implementation", "skill": "entity-collections", "grade": "fail", "check_exit": 1, "seconds": 24.5, "config": "qwen4-base-full"}
+{"id": "ev-acc-024", "kind": "implementation", "skill": "entity-collections", "grade": "fail", "check_exit": 1, "seconds": 134.7, "config": "qwen4-base-full"}
+{"id": "ev-acc-025", "kind": "implementation", "skill": "service-computation", "grade": "fail", "check_exit": 1, "seconds": 57.5, "config": "qwen4-base-full"}
+{"id": "ev-acc-026", "kind": "implementation", "skill": "service-computation", "grade": "fail", "check_exit": 1, "seconds": 29.9, "config": "qwen4-base-full"}
+{"id": "ev-acc-027", "kind": "implementation", "skill": "service-computation", "grade": "fail", "check_exit": 1, "seconds": 125.3, "config": "qwen4-base-full"}
+{"id": "ev-acc-028", "kind": "implementation", "skill": "service-computation", "grade": "fail", "check_exit": 1, "seconds": 125.4, "config": "qwen4-base-full"}
+{"id": "ev-acc-029", "kind": "implementation", "skill": "port-adapter", "grade": "fail", "check_exit": 0, "seconds": 20.3, "config": "qwen4-base-full"}
+{"id": "ev-acc-030", "kind": "implementation", "skill": "port-adapter", "grade": "fail", "check_exit": 1, "seconds": 31.0, "config": "qwen4-base-full"}
+{"id": "ev-acc-031", "kind": "implementation", "skill": "port-adapter", "grade": "fail", "check_exit": 1, "seconds": 12.8, "config": "qwen4-base-full"}
+{"id": "ev-acc-032", "kind": "implementation", "skill": "port-adapter", "grade": "fail", "check_exit": 0, "seconds": 31.6, "config": "qwen4-base-full"}
+{"id": "ev-acc-033", "kind": "implementation", "skill": "rest-errors", "grade": "fail", "check_exit": 1, "seconds": 25.3, "config": "qwen4-base-full"}
+{"id": "ev-acc-034", "kind": "implementation", "skill": "rest-errors", "grade": "fail", "check_exit": 1, "seconds": 20.5, "config": "qwen4-base-full"}
+{"id": "ev-acc-035", "kind": "implementation", "skill": "rest-errors", "grade": "fail", "check_exit": 1, "seconds": 16.2, "config": "qwen4-base-full"}
+{"id": "ev-acc-036", "kind": "implementation", "skill": "rest-errors", "grade": "fail", "check_exit": 1, "seconds": 71.9, "config": "qwen4-base-full"}
+{"id": "ev-acc-037", "kind": "implementation", "skill": "permissions-roles", "grade": "fail", "check_exit": 1, "seconds": 66.9, "config": "qwen4-base-full"}
+{"id": "ev-acc-038", "kind": "implementation", "skill": "permissions-roles", "grade": "fail", "check_exit": 1, "seconds": 19.4, "config": "qwen4-base-full"}
+{"id": "ev-acc-039", "kind": "implementation", "skill": "permissions-roles", "grade": "fail", "check_exit": 1, "seconds": 6.1, "config": "qwen4-base-full"}
+{"id": "ev-acc-040", "kind": "implementation", "skill": "permissions-roles", "grade": "fail", "check_exit": 1, "seconds": 42.8, "config": "qwen4-base-full"}
+{"id": "ev-acc-041", "kind": "repair", "skill": "enum-lifecycle", "grade": "fail", "check_exit": 1, "seconds": 17.2, "config": "qwen4-base-full"}
+{"id": "ev-acc-042", "kind": "repair", "skill": "vo-bounds", "grade": "pass", "check_exit": 0, "seconds": 14.7, "config": "qwen4-base-full"}
+{"id": "ev-acc-043", "kind": "repair", "skill": "vo-bounds", "grade": "pass", "check_exit": 0, "seconds": 37.9, "config": "qwen4-base-full"}
+{"id": "ev-acc-044", "kind": "repair", "skill": "enum-lifecycle", "grade": "fail", "check_exit": 1, "seconds": 27.6, "config": "qwen4-base-full"}
+{"id": "ev-acc-045", "kind": "repair", "skill": "aggregate-invariant", "grade": "fail", "check_exit": 1, "seconds": 7.8, "config": "qwen4-base-full"}
+{"id": "ev-acc-046", "kind": "verification", "skill": "enum-lifecycle", "grade": "fail", "verdict_given": "invalid", "verdict_expected": "valid", "seconds": 5.9, "config": "qwen4-base-full"}
+{"id": "ev-acc-047", "kind": "verification", "skill": "vo-bounds", "grade": "fail", "verdict_given": "invalid", "verdict_expected": "valid", "seconds": 4.7, "config": "qwen4-base-full"}
+{"id": "ev-acc-048", "kind": "verification", "skill": "entity-collections", "grade": "fail", "verdict_given": "invalid", "verdict_expected": "valid", "seconds": 6.2, "config": "qwen4-base-full"}
+{"id": "ev-acc-049", "kind": "verification", "skill": "enum-lifecycle", "grade": "pass", "verdict_given": "invalid", "verdict_expected": "invalid", "seconds": 3.6, "config": "qwen4-base-full"}
+{"id": "ev-acc-050", "kind": "verification", "skill": "aggregate-invariant", "grade": "pass", "verdict_given": "invalid", "verdict_expected": "invalid", "seconds": 4.9, "config": "qwen4-base-full"}
+{"summary": {"config": "qwen4-base-full", "tickets": 50, "passed": 11, "failed": 39}}
