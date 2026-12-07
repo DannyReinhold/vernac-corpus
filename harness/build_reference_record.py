@@ -58,15 +58,15 @@ for line in tr_lines:
     if not line:
         continue
     m = json.loads(line)
-if m.get("id") is not None and m["id"] in calls:
-    r = m.get("result") or {}
-    sc = r.get("structuredContent") if isinstance(r, dict) else None
-    if sc is not None:
-        results[m["id"]] = json.dumps(sc, separators=(",", ":"))
-    elif isinstance(r, dict) and "content" in r:
-        results[m["id"]] = " ".join(c.get("text", "") for c in r["content"] if isinstance(c, dict))
-    else:
-        results[m["id"]] = json.dumps(r, separators=(",", ":"))
+    if m.get("id") is not None and m["id"] in calls:
+        r = m.get("result") or {}
+        sc = r.get("structuredContent") if isinstance(r, dict) else None
+        if sc is not None:
+            results[m["id"]] = json.dumps(sc, separators=(",", ":"))
+        elif isinstance(r, dict) and "content" in r:
+            results[m["id"]] = " ".join(c.get("text", "") for c in r["content"] if isinstance(c, dict))
+        else:
+            results[m["id"]] = json.dumps(r, separators=(",", ":"))
 
 steps = []
 for cid in order:
@@ -126,6 +126,6 @@ record = {
         "not_executed": ["no full Maven build in this session (daemon-only discipline)"],
         "session_feeder": "inputs A/B split by the workspace file write (apply_checked does not write files; the worker writes them)",
     },
-    "anonymization_review": {"status": "approved", "notes": "invented generic freight domain, no personal or project-internal data"},
+    "anonymization_review": {"status": "approved", "notes": spec.get("anonymization_notes", "invented generic freight domain, no personal or project-internal data")},
 }
 print(json.dumps(record))

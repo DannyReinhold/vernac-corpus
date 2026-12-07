@@ -1,0 +1,27 @@
+namespace library.loan;
+
+id LoanId;
+
+value BookTitle(String) validates {
+    require !(self string isBlank) else BlankTitle.
+};
+
+value RenewCount(int times) validates {
+    require (self times >= 0) else NegativeRenewCount.
+};
+
+value LoanStatus = OPEN | RETURNED | LOST;
+
+aggregate Loan[LoanId](BookTitle title, mut LoanStatus status, mut RenewCount renewals) behavior {
+    modify void markReturned() vernac {
+        self status = LoanStatus RETURNED.
+    }
+
+    modify void markLost() vernac {
+        self status = LoanStatus LOST.
+    }
+
+    modify void renew() java {
+        self.renewals(RenewCount.of(self.renewals().times() + 1));
+    }
+};
