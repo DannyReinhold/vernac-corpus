@@ -1,0 +1,46 @@
+namespace press.dispatch;
+
+id IssueId;
+value Headline(String) validates {
+    require !(self string isBlank) else BlankHeadline.
+    require (self string length) <= 80 else HeadlineTooLong.
+};
+value IssueStatus = DRAFT | PUBLISHED | ARCHIVED;
+recorded event IssuePublished(IssueId issueId, Headline headline);
+aggregate Issue[IssueId](Headline headline, mut IssueStatus status) behavior {
+    modify void publish() java {
+        self.status(IssueStatus.PUBLISHED);
+    }
+    modify void archive() java {
+        self.status(IssueStatus.ARCHIVED);
+    }
+
+} list Issues;
+
+repository IssueRepository for Issue {}
+
+usecase PublishIssue(IssueId issueId, Headline headline) returns IssueId
+uses IssueRepository issues
+behavior {
+    execute java {
+        var issue = self.issues().byId(issueId);
+        issue.publish();
+        self.issues().save(issue);
+        self.emit(IssuePublished.create(issueId, headline));
+        return issueId;
+    }
+}
+
+synchronous listener ProofIssue on IssuePublished uses IssueRepository issues behavior {
+    execute java {
+        var issue = self.issues().byId(event.issueId());
+        self.issues().save(issue);
+    }
+}
+deferred listener ArchiveIssue on IssuePublished uses IssueRepository issues behavior {
+    execute java {
+        var issue = self.issues().byId(event.issueId());
+        issue.archive();
+        self.issues().save(issue);
+    }
+}

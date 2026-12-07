@@ -1,0 +1,9 @@
+namespace press.dispatch;
+
+suite ArchiveRules {
+    scenario archiveMovesPublishedToArchived {
+        given issue = Issue(Headline("Morning edition"), IssueStatus.PUBLISHED);
+        when issue.archive();
+        expect (issue status == IssueStatus ARCHIVED);
+    }
+}

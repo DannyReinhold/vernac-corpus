@@ -1,0 +1,22 @@
+namespace press.dispatch;
+
+suite IssueRules {
+    scenario rejectsBlankHeadline {
+        expect Headline(" ") is invalid;
+    }
+
+    scenario acceptsBoundaryHeadline {
+        given h = Headline("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        expect (h string length == 80);
+    }
+
+    scenario rejectsOverlongHeadline {
+        expect Headline("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa") is invalid;
+    }
+
+    scenario publishSetsStatus {
+        given issue = Issue(Headline("Morning edition"), IssueStatus.DRAFT);
+        when issue.publish();
+        expect (issue status == IssueStatus PUBLISHED);
+    }
+}
