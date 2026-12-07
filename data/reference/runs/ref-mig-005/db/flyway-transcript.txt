@@ -1,0 +1,119 @@
+# ref-mig-005 Flyway acceptance transcript (lower bound with in-migration backfill repair)
+# Executed 2026-12-07 on the build host: Flyway OSS 10.22.0 (docker flyway/flyway:10-alpine)
+# against a disposable PostgreSQL 16.16 container. Raw outputs, unmodified.
+# Sequence: V1 migrate (mill_silo_stock, upper bound only) -> seed 12000 WHEAT and -50 RYE
+# -> V2 FIRST ATTEMPT (plain lower-bound constraint) FAILED with SQLSTATE 23514, rolled back cleanly
+# -> flyway_schema_history still 1 row (success) -> SQL diagnosis finds the violating bestand row (id 2, -50)
+# -> flyway repair (no failed entry, clean rollback) -> V2 amended (backfills violating rows to 0, then adds
+# the constraint) applied -> history 2x success -> bestand rows preserved (-50 backfilled to 0)
+# -> -1 REJECTED, 0 ACCEPTED, 50000 ACCEPTED, 50001 REJECTED.
+# Replay: db/replay-flyway.sh (self-contained).
+
+===== start-pg =====
+a72c086ebf40eecc787da0010fac03fc60f81daf5e6bae9a954df9736dcbe5c2
+===== 01-migrate-v1 =====
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Successfully validated 1 migration (execution time 00:00.038s)
+Creating Schema History table "public"."flyway_schema_history" ...
+Current version of schema "public": << Empty Schema >>
+Migrating schema "public" to version "1 - init"
+Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.041s)
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+===== 03-seed =====
+INSERT 0 1
+INSERT 0 1
+===== 05-migrate-v2-first-attempt =====
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Successfully validated 2 migrations (execution time 00:00.059s)
+Current version of schema "public": 1
+Migrating schema "public" to version "2 - reject negative stock"
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+ERROR: Migration of schema "public" to version "2 - reject negative stock" failed! Changes successfully rolled back.
+ERROR: Script V2__reject_negative_stock.sql failed
+-------------------------------------------
+SQL State  : 23514
+Error Code : 0
+Message    : ERROR: check constraint "mill_silo_stock_lower_bound" of relation "mill_silo_stock" is violated by some row
+Location   : /flyway/sql/V2__reject_negative_stock.sql (/flyway/sql/V2__reject_negative_stock.sql)
+Line       : 1
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+Caused by: Script V2__reject_negative_stock.sql failed
+-------------------------------------------
+SQL State  : 23514
+Error Code : 0
+Message    : ERROR: check constraint "mill_silo_stock_lower_bound" of relation "mill_silo_stock" is violated by some row
+Location   : /flyway/sql/V2__reject_negative_stock.sql (/flyway/sql/V2__reject_negative_stock.sql)
+Line       : 1
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+Caused by: org.postgresql.util.PSQLException: ERROR: check constraint "mill_silo_stock_lower_bound" of relation "mill_silo_stock" is violated by some row
+===== 05-history-failed =====
+installed_rank | version | description | success 
+----------------+---------+-------------+---------
+              1 | 1       | init        | t
+(1 row)
+===== 04-diagnose-negative =====
+id | kilograms | grain 
+----+-----------+-------
+  2 |       -50 | RYE
+(1 row)
+===== 06-flyway-repair =====
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Repair of failed migration in Schema History table "public"."flyway_schema_history" not necessary. No failed migration detected.
+Successfully repaired schema history table "public"."flyway_schema_history" (execution time 00:00.067s).
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+===== 07-migrate-v2-amended =====
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Successfully validated 2 migrations (execution time 00:00.073s)
+Current version of schema "public": 1
+Migrating schema "public" to version "2 - reject negative stock"
+Successfully applied 1 migration to schema "public", now at version v2 (execution time 00:00.025s)
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+===== 08-history =====
+installed_rank | version |      description      | success 
+----------------+---------+-----------------------+---------
+              1 | 1       | init                  | t
+              2 | 2       | reject negative stock | t
+(2 rows)
+===== 09-rows =====
+id | kilograms | grain 
+----+-----------+-------
+  1 |     12000 | WHEAT
+  2 |         0 | RYE
+(2 rows)
+===== 10-reject-negative =====
+psql:/sql/09-reject-negative.sql:2: ERROR:  new row for relation "mill_silo_stock" violates check constraint "mill_silo_stock_lower_bound"
+DETAIL:  Failing row contains (3, -1, OATS).
+===== 11-accept-zero =====
+INSERT 0 1
+===== 12-accept-cap =====
+INSERT 0 1
+===== 13-reject-over =====
+psql:/sql/12-reject-over.sql:2: ERROR:  new row for relation "mill_silo_stock" violates check constraint "mill_silo_stock_upper_bound"
+DETAIL:  Failing row contains (6, 50001, WHEAT).

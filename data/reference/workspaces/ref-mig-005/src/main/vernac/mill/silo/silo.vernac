@@ -1,0 +1,8 @@
+namespace mill.silo;
+
+value GrainStock(int kilograms) validates {
+    require (self kilograms >= 0) else NegativeStock.
+    require (self kilograms <= 50000) else SiloOverfull.
+};
+
+value Grain = WHEAT | RYE | OATS;

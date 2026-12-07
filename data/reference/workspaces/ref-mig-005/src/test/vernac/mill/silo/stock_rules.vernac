@@ -1,0 +1,21 @@
+namespace mill.silo;
+
+suite StockRules {
+    scenario rejectsNegativeStock {
+        expect GrainStock(-1) is invalid;
+    }
+
+    scenario acceptsEmptyStock {
+        given s = GrainStock(0);
+        expect s.kilograms equals 0;
+    }
+
+    scenario rejectsHugeStock {
+        expect GrainStock(60000) is invalid;
+    }
+
+    scenario acceptsTypicalStock {
+        given s = GrainStock(12000);
+        expect s.kilograms equals 12000;
+    }
+}
