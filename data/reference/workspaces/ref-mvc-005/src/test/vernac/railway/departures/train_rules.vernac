@@ -1,0 +1,16 @@
+namespace railway.departures;
+
+suite TrainRules {
+    scenario rejectsBlankDestination {
+        expect Destination(" ") is invalid;
+    }
+
+    scenario acceptsBoundaryDestination {
+        given d = Destination("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        expect (d string length == 30);
+    }
+
+    scenario rejectsOverlongDestination {
+        expect Destination("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa") is invalid;
+    }
+}

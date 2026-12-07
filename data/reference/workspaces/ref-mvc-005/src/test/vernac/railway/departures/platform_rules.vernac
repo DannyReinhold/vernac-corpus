@@ -1,0 +1,16 @@
+namespace railway.departures;
+
+suite PlatformRules {
+    scenario rejectsPlatformZero {
+        expect PlatformNumber(0) is invalid;
+    }
+
+    scenario acceptsBoundaryPlatform {
+        given p = PlatformNumber(20);
+        expect (p intValue == 20);
+    }
+
+    scenario rejectsPlatformTooHigh {
+        expect PlatformNumber(21) is invalid;
+    }
+}

@@ -1,0 +1,39 @@
+namespace railway.departures;
+
+id TrainId;
+value Destination(String) validates {
+    require !(self string isBlank) else BlankDestination.
+    require (self string length) <= 30 else DestinationTooLong.
+};
+value PlatformNumber(int) validates {
+    require (self intValue >= 1) else InvalidPlatform.
+    require (self intValue <= 20) else InvalidPlatform.
+};
+value PageNumber(int) validates {
+    require self intValue > 0 else InvalidPageNumber.
+};
+value TrainCard(TrainId, Destination, PlatformNumber) list TrainCards;
+aggregate Train[TrainId](Destination, PlatformNumber) list Trains;
+
+repository TrainRepository for Train {
+    find offset Trains departures() order by id asc counting;
+}
+usecase ListDepartures(PageNumber) returns counted offset TrainCards uses TrainRepository trains behavior {
+    execute vernac {
+        let page = trains departuresPage: (pageNumber intValue) size: 12.
+        return page collect: [train | TrainCard trainId: (train id) destination: (train destination) platformNumber: (train platformNumber)] into: TrainCards.
+    }
+}
+
+view DepartureBoard(counted offset TrainCards cards) {
+    page "Departures" layout stationPage theme "/station.css" {
+        heading "Departures";
+        list cards as card style cardList {
+            copy p style destText card.destination;
+            copy span style platformBadge card.platformNumber;
+        } empty {
+            text "No departures scheduled.";
+        }
+        pagination cards at "/departures" style pagination;
+    }
+}
