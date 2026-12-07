@@ -1,0 +1,8 @@
+namespace mine.cart;
+
+value OreLoad(int kilograms) validates {
+    require (self kilograms >= 0) else NegativeLoad.
+    require (self kilograms <= 800) else LoadTooHeavy.
+};
+
+value Ore = IRON | COPPER | SALT;

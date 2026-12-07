@@ -1,0 +1,12 @@
+namespace mine.cart;
+
+suite LoadBoundaryRules {
+    scenario acceptsLoadAtTightenedCap {
+        given l = OreLoad(800);
+        expect l.kilograms equals 800;
+    }
+
+    scenario rejectsLoadAboveTightenedCap {
+        expect OreLoad(801) is invalid;
+    }
+}

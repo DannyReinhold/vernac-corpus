@@ -1,0 +1,16 @@
+namespace mine.cart;
+
+suite LoadRules {
+    scenario rejectsNegativeLoad {
+        expect OreLoad(-5) is invalid;
+    }
+
+    scenario rejectsHugeLoad {
+        expect OreLoad(2500) is invalid;
+    }
+
+    scenario acceptsNormalLoad {
+        given l = OreLoad(500);
+        expect l.kilograms equals 500;
+    }
+}
