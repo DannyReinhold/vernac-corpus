@@ -1,0 +1,33 @@
+namespace farm.pricing;
+
+suite PriceRules {
+    scenario rejectsNegativePrice {
+        expect PriceCents(-150) is invalid;
+    }
+
+    scenario rejectsZeroPrice {
+        expect PriceCents(0) is invalid;
+    }
+
+    scenario rejectsSmallQuantity {
+        expect Quantity(0) is invalid;
+    }
+
+    scenario rejectsLargeQuantity {
+        expect Quantity(501) is invalid;
+    }
+
+    scenario acceptsValidPrice {
+        given price = PriceCents(150);
+        expect price.cents equals 150;
+    }
+
+    scenario acceptsPriceAtCap {
+        given price = PriceCents(200);
+        expect price.cents equals 200;
+    }
+
+    scenario rejectsPriceAboveCap {
+        expect PriceCents(201) is invalid;
+    }
+}

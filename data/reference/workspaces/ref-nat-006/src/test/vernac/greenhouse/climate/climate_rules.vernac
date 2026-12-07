@@ -1,0 +1,17 @@
+namespace greenhouse.climate;
+
+suite ClimateRules {
+    scenario rejectsBelowSensorRange {
+        expect Celsius(-2500) is invalid;
+    }
+
+    scenario acceptsExtendedColdRange {
+        given c = Celsius(-2000);
+        expect c.tenths equals -2000;
+    }
+
+    scenario acceptsReading {
+        given c = Celsius(200);
+        expect c.tenths equals 200;
+    }
+}

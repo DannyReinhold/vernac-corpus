@@ -1,0 +1,35 @@
+namespace greenhouse.climate;
+
+value Celsius(int tenths) validates {
+    require (self tenths > -2500) else BelowSensorRange.
+};
+
+port TemperatureSensor {
+    Celsius current();
+}
+
+adapter GreenhouseThermometer implements TemperatureSensor {
+    configuration {
+        int offsetTenths from "greenhouse.sensor.offset-tenths";
+    }
+    behavior {
+        java uses {
+            java.time.Clock clock;
+        }
+
+        public Celsius current() java {
+            int reading = (int) java.util.concurrent.ThreadLocalRandom
+                .current().nextInt(150, 350);
+            return Celsius.of(reading + self.offsetTenths());
+        }
+    }
+}
+
+usecase ReadTemperature()
+    returns Celsius
+    uses TemperatureSensor
+behavior {
+    execute vernac {
+        return temperatureSensor current.
+    }
+}

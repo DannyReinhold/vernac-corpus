@@ -1,0 +1,16 @@
+namespace rental.shop;
+
+suite RentalRules {
+    scenario rejectsBlankModelName {
+        expect ModelName(" ") is invalid;
+    }
+
+    scenario acceptsLongSerial {
+        given serial = SerialNumber(1500000L);
+        expect serial.serial equals 1500000L;
+    }
+
+    scenario rejectsReservedSerial {
+        expect SerialNumber(2000000L) is invalid;
+    }
+}

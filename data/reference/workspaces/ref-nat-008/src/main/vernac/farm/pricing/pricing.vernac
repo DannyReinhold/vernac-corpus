@@ -1,0 +1,13 @@
+namespace farm.pricing;
+
+value PriceCents(int cents) validates {
+    require (self cents >= 1) else NonPositivePrice.
+    require (self cents <= 200) else PriceTooHigh.
+};
+
+value Quantity(int quantity) validates {
+    require (self quantity >= 1) else QuantityTooSmall.
+    require (self quantity <= 500) else QuantityTooLarge.
+};
+
+value Produce = APPLE | PEAR | PLUM;
