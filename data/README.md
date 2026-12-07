@@ -215,3 +215,26 @@ Record fields: `task_kind` (`one-shot-eval-protocol` /
 prompt), `response.content` / `expected.answer_json` (the JSON answer),
 `derived_from` (source exercise), `verified`/`execution`/`verification_note`
 and `anonymization_review` as in the rest of the corpus.
+
+## Incremental change run (2026-12-07)
+
+`ref-inc-001` (`data/reference/ref-inc-001.jsonl`, workspace under
+`data/reference/workspaces/ref-inc-001/`, full MCP session transcript under
+`data/reference/runs/ref-inc-001/`) adds a fourth real reference run that
+trains the **incremental warm-daemon loop** on a small ticket (raise the
+AirFlow bound from 120 to 250):
+
+1. baseline `check_shared_saved` + two batched `describe_symbol` reads,
+2. in-session model edit (`apply_edits`), `check_overlay` valid,
+3. **one targeted scenario run** (`test_scenario`) that really FAILED -
+   the stale suite still pinned the old bound,
+4. diagnosis from the scenario outcome alone, suite realigned in the next
+   edit (reject case 300, new 250/251 boundary pair),
+5. `check_overlay` + `test_affected_overlay` (4/4 PASSED),
+6. `apply_checked` publish, working-tree persistence, shared warm
+   verification of the two decisive scenarios at saved revision 1.
+
+The mid-run failure and the recovery are real captured daemon outputs; the
+gate accepts the run as a recorded change (in-session edits + before/after
+acceptance). Gates green against main: validate 12 tasks / 38 worker-run
+records / 182 exercise records, gate-test 12/12, export 31 + 182.
