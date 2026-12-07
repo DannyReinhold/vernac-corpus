@@ -1,0 +1,45 @@
+namespace vineyard.cellar;
+
+id BarrelId;
+value PageNumber(int) validates {
+    require self intValue > 0 else InvalidPageNumber.
+};
+
+value BarrelNote(String) validates {
+    require !(self string isBlank) else BlankNote.
+    require (self string length) <= 40 else NoteTooLong.
+};
+value BarrelCard(BarrelId, BarrelNote) list BarrelCards;
+aggregate Barrel[BarrelId](BarrelNote) list Barrels;
+
+repository BarrelRepository for Barrel {
+    find offset Barrels cellar() order by id asc counting;
+}
+usecase ListBarrels(PageNumber) returns counted offset BarrelCards uses BarrelRepository behavior {
+    execute vernac {
+        let page = barrelRepository cellarPage: (pageNumber intValue) size: 12.
+        return page collect: [barrel | BarrelCard barrelId: (barrel id) barrelNote: (barrel barrelNote)] into: BarrelCards.
+    }
+}
+
+view CellarBoard(counted offset BarrelCards cards) {
+    page "Cellar" layout cellarPage theme "/cellar.css" {
+        group section style cellar {
+            copy h1 style title "Cellar";
+            count cards style total;
+            list cards as card style cardList {
+                copy p style noteText card.barrelNote;
+            } empty {
+                text "No barrels in the cellar.";
+            }
+            pagination cards at "/cellar" style pagination;
+        }
+    }
+}
+
+view CellarProblem() {
+    page "Cellar unavailable" {
+        heading "Something went wrong";
+        link "Back to the cellar" to "/cellar";
+    }
+}

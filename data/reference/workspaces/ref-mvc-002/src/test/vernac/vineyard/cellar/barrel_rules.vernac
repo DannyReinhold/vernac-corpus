@@ -1,0 +1,16 @@
+namespace vineyard.cellar;
+
+suite BarrelRules {
+    scenario rejectsBlankNote {
+        expect BarrelNote(" ") is invalid;
+    }
+
+    scenario acceptsBoundaryNote {
+        given n = BarrelNote("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        expect (n string length == 40);
+    }
+
+    scenario rejectsOverlongNote {
+        expect BarrelNote("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa") is invalid;
+    }
+}
