@@ -1,0 +1,75 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< probe:harbor-fix2-live >-----------------------
+[INFO] Building harbor-fix2-live 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- vernac:1.0.0:compile (default) @ harbor-fix2-live ---
+[INFO] Successfully generated 10 Java source file(s).
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ harbor-fix2-live ---
+[INFO] skip non existing resourceDirectory /job/fix2-mvn-live/src/main/resources
+[INFO] skip non existing resourceDirectory /job/fix2-mvn-live/src/main/resources
+[INFO] Copying 1 resource from target/generated-resources/vernac-roles to target/classes
+[INFO] Copying 4 resources from target/generated-resources/vernac-native to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ harbor-fix2-live ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug parameters release 25] to target/classes
+[INFO] 
+[INFO] --- vernac:1.0.0:test-compile (vernac-scenarios) @ harbor-fix2-live ---
+[INFO] Selected 5 Vernac scenario(s) for the default profiles.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ harbor-fix2-live ---
+[INFO] skip non existing resourceDirectory /job/fix2-mvn-live/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ harbor-fix2-live ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ harbor-fix2-live ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.vernac.generated.VernacScenariosTest
+[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.737 s <<< FAILURE! -- in org.vernac.generated.VernacScenariosTest
+[ERROR] org.vernac.generated.VernacScenariosTest.harbor$dtoll$dHarborChecks$dnightTollRoutedToExpressBooth -- Time elapsed: 0.034 s <<< FAILURE!
+java.lang.AssertionError: src/test/vernac/harbor/toll/harbor_checks.vernac:14:9 [harbor.toll.HarborChecks.nightTollRoutedToExpressBooth]
+	at org.vernac.generated.VernacScenariosTest.harbor$dtoll$dHarborChecks$dnightTollRoutedToExpressBooth(VernacScenariosTest.java:71)
+Caused by: org.springframework.beans.factory.NoSuchBeanDefinitionException: No bean named 'nightBooth' available
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBeanDefinition(DefaultListableBeanFactory.java:971)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getMergedLocalBeanDefinition(AbstractBeanFactory.java:1369)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:296)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1305)
+	at org.vernac.generated.VernacScenariosTest.harbor$dtoll$dHarborChecks$dnightTollRoutedToExpressBooth(VernacScenariosTest.java:61)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   VernacScenariosTest.harbor$dtoll$dHarborChecks$dnightTollRoutedToExpressBooth:71 src/test/vernac/harbor/toll/harbor_checks.vernac:14:9 [harbor.toll.HarborChecks.nightTollRoutedToExpressBooth]
+[INFO] 
+[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.308 s
+[INFO] Finished at: 2026-12-07T15:41:53Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project harbor-fix2-live: There are test failures.
+[ERROR] 
+[ERROR] See /job/fix2-mvn-live/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+MID_MVN_RC:1

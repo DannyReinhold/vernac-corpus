@@ -1,0 +1,19 @@
+namespace harbor.toll;
+
+id BoothId;
+value TollEur(long cents) validates {
+    require self cents >= 100L else TollTooLow.
+    require self cents <= 2000L else TollTooHigh.
+};
+
+usecase CollectToll(BoothId, TollEur) behavior {
+    execute {
+        require false else TollBoothClosed.
+    }
+}
+
+usecase CollectNightToll(BoothId, TollEur) behavior {
+    execute {
+        require false else NightTariffSuspended.
+    }
+}

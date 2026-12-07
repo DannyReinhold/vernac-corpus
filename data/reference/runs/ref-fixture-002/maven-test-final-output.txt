@@ -1,0 +1,50 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< probe:harbor-fix2-live >-----------------------
+[INFO] Building harbor-fix2-live 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- vernac:1.0.0:compile (default) @ harbor-fix2-live ---
+[INFO] Successfully generated 10 Java source file(s).
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ harbor-fix2-live ---
+[INFO] skip non existing resourceDirectory /job/fix2-mvn-live/src/main/resources
+[INFO] skip non existing resourceDirectory /job/fix2-mvn-live/src/main/resources
+[INFO] Copying 1 resource from target/generated-resources/vernac-roles to target/classes
+[INFO] Copying 4 resources from target/generated-resources/vernac-native to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ harbor-fix2-live ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug parameters release 25] to target/classes
+[INFO] 
+[INFO] --- vernac:1.0.0:test-compile (vernac-scenarios) @ harbor-fix2-live ---
+[INFO] Selected 5 Vernac scenario(s) for the default profiles.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ harbor-fix2-live ---
+[INFO] skip non existing resourceDirectory /job/fix2-mvn-live/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ harbor-fix2-live ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ harbor-fix2-live ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.vernac.generated.VernacScenariosTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.768 s -- in org.vernac.generated.VernacScenariosTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.772 s
+[INFO] Finished at: 2026-12-07T15:42:06Z
+[INFO] ------------------------------------------------------------------------
+FINAL_MVN_RC:0

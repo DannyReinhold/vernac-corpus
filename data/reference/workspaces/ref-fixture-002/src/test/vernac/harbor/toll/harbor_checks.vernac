@@ -1,0 +1,19 @@
+namespace harbor.toll;
+
+suite HarborChecks using harbor.toll.HarborFixtures {
+    scenario tollRejectedAtMainBooth {
+        given tenant = bean TenantId;
+        expect tenant is present;
+        given booth = bean BoothId named "mainBooth";
+        given expected = BoothId("00000000-0000-4000-8000-000000000001");
+        expect booth equals expected;
+        when invoke CollectToll(booth, TollEur(350L)) rejects TollBoothClosed;
+    }
+
+    scenario nightTollRoutedToExpressBooth {
+        given booth = bean BoothId named "expressBooth";
+        given expected = BoothId("00000000-0000-4000-8000-000000000002");
+        expect booth equals expected;
+        when invoke CollectNightToll(booth, TollEur(120L)) rejects NightTariffSuspended;
+    }
+}

@@ -1,0 +1,16 @@
+namespace harbor.toll;
+
+suite HarborRules {
+    scenario rejectsTollTooLow {
+        expect TollEur(99L) is invalid;
+    }
+
+    scenario acceptsLowerBoundaryToll {
+        given v = TollEur(100L);
+        expect (v cents == 100L);
+    }
+
+    scenario rejectsTollTooHigh {
+        expect TollEur(2001L) is invalid;
+    }
+}
