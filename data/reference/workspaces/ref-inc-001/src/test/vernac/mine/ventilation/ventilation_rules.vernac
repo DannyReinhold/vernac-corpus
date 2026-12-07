@@ -1,0 +1,22 @@
+namespace mine.ventilation;
+
+suite VentRules {
+    scenario rejectsHugeAirFlow {
+        expect AirFlow(300) is invalid;
+    }
+
+    scenario acceptsTypicalAirFlow {
+        given vent = Vent(AirFlow(40));
+        when vent.raiseTo(AirFlow(60));
+        expect vent.airflow equals AirFlow(60);
+    }
+
+    scenario acceptsBoundaryAirFlow {
+        given vent = Vent(AirFlow(250));
+        expect vent.airflow equals AirFlow(250);
+    }
+
+    scenario rejectsJustAboveBoundary {
+        expect AirFlow(251) is invalid;
+    }
+}

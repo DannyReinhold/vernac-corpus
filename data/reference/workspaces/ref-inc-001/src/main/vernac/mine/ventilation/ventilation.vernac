@@ -1,0 +1,14 @@
+namespace mine.ventilation;
+
+id VentId;
+
+value AirFlow(int cubicMeters) validates {
+    require (self cubicMeters) >= 1 else TooLittleAir.
+    require (self cubicMeters) <= 250 else TooMuchAir.
+};
+
+aggregate Vent[VentId](mut AirFlow airflow) behavior {
+    modify void raiseTo(AirFlow flow) {
+        self airflow = flow.
+    }
+};
