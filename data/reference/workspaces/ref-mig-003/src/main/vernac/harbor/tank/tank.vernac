@@ -1,0 +1,8 @@
+namespace harbor.tank;
+
+value TankStock(long milliliters) validates {
+    require (self milliliters >= 0L) else NegativeStock.
+    require (self milliliters <= 3000000000L) else StockTooLarge.
+};
+
+value Cargo = CRUDE | DIESEL | KEROSENE;

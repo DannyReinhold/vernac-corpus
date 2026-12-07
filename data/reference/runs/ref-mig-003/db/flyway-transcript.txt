@@ -1,0 +1,64 @@
+# ref-mig-003 Flyway acceptance transcript (cap raise with existing rows, diagnose-led repair trace)
+# Executed 2026-12-07 on the build host: Flyway OSS 10.22.0 (docker flyway/flyway:10-alpine)
+# against a disposable PostgreSQL 16.16 container. Raw outputs, unmodified.
+# Sequence: V1 migrate (harbor_tank_stock, cap 2000000000) -> seed 1800000000/900000000
+# -> 2000000001 REJECTED pre-upgrade -> V2 migrate (cap 3000000000, constraint swap)
+# -> flyway_schema_history 2x success -> rows preserved -> new boundary 3000000000 accepted
+# -> 3000000001 REJECTED -> old rejected boundary 2000000001 now valid.
+# Replay: db/replay-flyway.sh (self-contained).
+
+===== start-pg =====
+6ad2fc3b300312827f57e735841ca0c088508ea56cd1d15a23b0e0156e0ad5b3
+===== 01-migrate-v1 =====
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Successfully validated 1 migration (execution time 00:00.033s)
+Creating Schema History table "public"."flyway_schema_history" ...
+Current version of schema "public": << Empty Schema >>
+Migrating schema "public" to version "1 - init"
+Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.042s)
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+===== 03-seed =====
+INSERT 0 1
+INSERT 0 1
+===== 04-reject-cap-pre =====
+psql:/sql/04-reject-cap-pre.sql:2: ERROR:  new row for relation "harbor_tank_stock" violates check constraint "harbor_tank_stock_bound"
+DETAIL:  Failing row contains (3, 2000000001, CRUDE).
+===== 05-migrate-v2 =====
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Successfully validated 2 migrations (execution time 00:00.075s)
+Current version of schema "public": 1
+Migrating schema "public" to version "2 - raise tank cap"
+Successfully applied 1 migration to schema "public", now at version v2 (execution time 00:00.024s)
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+===== 06-history =====
+installed_rank | version |  description   | success 
+----------------+---------+----------------+---------
+              1 | 1       | init           | t
+              2 | 2       | raise tank cap | t
+(2 rows)
+===== 07-rows =====
+id | milliliters | cargo  
+----+-------------+--------
+  1 |  1800000000 | CRUDE
+  2 |   900000000 | DIESEL
+(2 rows)
+===== 08-insert-cap =====
+INSERT 0 1
+===== 09-reject-over =====
+psql:/sql/09-reject-over.sql:2: ERROR:  new row for relation "harbor_tank_stock" violates check constraint "harbor_tank_stock_bound"
+DETAIL:  Failing row contains (5, 3000000001, KEROSENE).
+===== 10-old-boundary-ok =====
+INSERT 0 1

@@ -1,0 +1,26 @@
+namespace harbor.tank;
+
+suite TankRules {
+    scenario rejectsNegativeStock {
+        expect TankStock(-5L) is invalid;
+    }
+
+    scenario rejectsHugeStock {
+        expect TankStock(3000000001L) is invalid;
+    }
+
+    scenario acceptsTypicalStock {
+        given t = TankStock(1500000L);
+        expect t.milliliters equals 1500000L;
+    }
+
+    scenario acceptsStockAtNewCap {
+        given t = TankStock(3000000000L);
+        expect t.milliliters equals 3000000000L;
+    }
+
+    scenario acceptsOldCapValue {
+        given t = TankStock(2000000000L);
+        expect t.milliliters equals 2000000000L;
+    }
+}
