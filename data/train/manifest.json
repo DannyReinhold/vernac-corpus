@@ -1,5 +1,5 @@
 {
-  "version": "2.27.2",
+  "version": "2.27.3",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -107,6 +107,11 @@
       "date": "2026-12-08",
       "commit": "e9453fdc75cd17783b062f205d880ef65b3caffb",
       "note": "empty_tool_results gate: harness/validate.py now fails on empty tool_result content (policy: FAIL, not WARN - measured 527 tool_result steps across all worker/reference runs, 0 empty, so the gate cannot break on the existing corpus; regression probe with an injected empty result is flagged, clean corpus stays green)"
+    },
+    {
+      "date": "2026-12-08",
+      "commit": "d59c3fbf3e8247aca5fb4c3e1ac4eba60ad4a6a4",
+      "note": "live baseline evidence: the unfine-tuned Qwen4-35B-A3B base model ran the 50 frozen eval tickets (record mode) against the real Vernac 1.0.0 daemon in two context configurations - full reference context 11/50 (22%), short context without language reference 2/50 (4%); per-ticket records and report committed under data/evidence/live-baseline-2026-12-08/; short-context failures are dominated by real daemon syntax errors (legitimate baseline), and scenario c (fine-tuned model, short context) stays open until the SFT run"
     }
   ],
   "composition": {
