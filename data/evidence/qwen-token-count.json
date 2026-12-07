@@ -1,0 +1,32 @@
+{
+  "tokenizer": "Qwen/Qwen4-35B-A3B (HF snapshot e45bb952, tokenizer-compat)",
+  "method": "apply_chat_template with native tools, tool_call arguments converted to dicts; encode with add_special_tokens=False",
+  "groups": {
+    "exercise-classic": {
+      "samples": 58,
+      "tokens": 64208,
+      "avg_tokens_per_sample": 1107.0,
+      "chars": 286948
+    },
+    "one-shot-eval-protocol": {
+      "samples": 49,
+      "tokens": 121436,
+      "avg_tokens_per_sample": 2478.3,
+      "chars": 479290
+    },
+    "one-shot-verdict-protocol": {
+      "samples": 13,
+      "tokens": 32315,
+      "avg_tokens_per_sample": 2485.8,
+      "chars": 126182
+    },
+    "worker-multiturn": {
+      "samples": 53,
+      "tokens": 171321,
+      "avg_tokens_per_sample": 3232.5,
+      "chars": 707762
+    }
+  },
+  "total_tokens": 389280,
+  "fallback_records": 0
+}
