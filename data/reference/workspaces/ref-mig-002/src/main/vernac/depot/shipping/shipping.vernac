@@ -1,0 +1,13 @@
+namespace depot.shipping;
+
+value PackageGrams(int grams) validates {
+    require (self grams >= 100) else PackageTooLight.
+    require (self grams <= 20000) else PackageTooHeavy.
+};
+
+value InsuranceCents(int cents) validates {
+    require (self cents >= 0) else NegativeInsurance.
+    require (self cents <= 50000) else InsuranceTooHigh.
+};
+
+value Route = NORTH | SOUTH | EAST | WEST;

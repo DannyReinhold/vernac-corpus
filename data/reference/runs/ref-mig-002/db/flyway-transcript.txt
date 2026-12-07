@@ -1,0 +1,70 @@
+# ref-mig-002 Flyway acceptance transcript (additive upgrade, green first check)
+# Executed 2026-12-07 on the build host: Flyway OSS 10.22.0 (docker flyway/flyway:10-alpine)
+# against a disposable PostgreSQL 16.16 container. Raw outputs, unmodified.
+# Sequence: V1 migrate (depot_shipment, grams bound) -> seed 4200/15000 -> rows pre
+# -> V2 migrate (additive insurance_cents INT NOT NULL DEFAULT 0, bound 0..50000)
+# -> flyway_schema_history 2x success -> rows preserved with default 0 -> insert with default
+# -> insured insert at cap 50000 -> insurance 50001 REJECTED -> grams 25000 still REJECTED
+# (unchanged regression constraint). Replay: db/replay-flyway.sh (self-contained).
+
+===== start-pg =====
+0cb5b74df69b3b676d5ca8856cbf268d99fecfba2e712bc76c8158777fedf62c
+===== 01-migrate-v1 =====
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Successfully validated 1 migration (execution time 00:00.027s)
+Creating Schema History table "public"."flyway_schema_history" ...
+Current version of schema "public": << Empty Schema >>
+Migrating schema "public" to version "1 - init"
+Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.024s)
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+===== 03-seed =====
+INSERT 0 1
+INSERT 0 1
+===== 04-rows-pre =====
+id | grams | route 
+----+-------+-------
+  1 |  4200 | NORTH
+  2 | 15000 | SOUTH
+(2 rows)
+===== 05-migrate-v2 =====
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.13.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 10.22.0 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://pgfarm:5432/farm (PostgreSQL 16.16)
+Successfully validated 2 migrations (execution time 00:00.073s)
+Current version of schema "public": 1
+Migrating schema "public" to version "2 - add insurance"
+Successfully applied 1 migration to schema "public", now at version v2 (execution time 00:00.024s)
+WARNING: Links on the default bridge network are deprecated and will be removed in a future release. Use a custom network instead.
+===== 06-history =====
+installed_rank | version |  description  | success 
+----------------+---------+---------------+---------
+              1 | 1       | init          | t
+              2 | 2       | add insurance | t
+(2 rows)
+===== 07-rows-post =====
+id | grams | route | insurance_cents 
+----+-------+-------+-----------------
+  1 |  4200 | NORTH |               0
+  2 | 15000 | SOUTH |               0
+(2 rows)
+===== 08-insert-default =====
+INSERT 0 1
+===== 09-insert-insured =====
+INSERT 0 1
+===== 10-reject50001 =====
+psql:/sql/10-reject50001.sql:2: ERROR:  new row for relation "depot_shipment" violates check constraint "depot_shipment_insurance_bound"
+DETAIL:  Failing row contains (5, 5000, WEST, 50001).
+===== 11-reject-overweight =====
+psql:/sql/11-reject-overweight.sql:2: ERROR:  new row for relation "depot_shipment" violates check constraint "depot_shipment_grams_bound"
+DETAIL:  Failing row contains (6, 25000, NORTH, 0).

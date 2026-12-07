@@ -1,5 +1,5 @@
 {
-  "version": "2.11.1",
+  "version": "2.12.0",
   "generated": "2026-12-07",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -7,6 +7,11 @@
       "date": "2026-12-07",
       "commit": "c0a41f2d",
       "note": "ref-mig-001: self-contained Flyway replay committed (psql check scripts, rewritten replay-flyway.sh); independent replay executed from pinned checkout c0a41f2d (see db/replay-from-checkout.txt)"
+    },
+    {
+      "date": "2026-12-07",
+      "commit": "4bc40a39",
+      "note": "ref-mig-002: additive insurance change with green first check (no mid-run failure), unchanged regression scenarios, warm session + real Flyway additive upgrade V1->V2 with existing rows; verdict trained as final submit-verdict train-target message; submit-verdict daemon probe evidence committed under runs/ref-nat-001/ (harness-level tool)"
     }
   ],
   "composition": {
@@ -66,13 +71,13 @@
       "wr-tr-0030"
     ],
     "exclusion_reason": "persistence-upgrade runs: the ticketed model change was never applied in the run; the embedded outputs verify only the unmodified seed solution (corpus review 2026-12-06, finding 1). They stay in the corpus marked sft_export=false / execution=unverified_change for transparency.",
-    "approved_reference_runs": 11,
+    "approved_reference_runs": 12,
     "gate": "harness/export_sft.py v2 (task-kind aware): blocks change tickets without a recorded in-session edit and without before/after acceptance; verification/diagnosis/escalation runs must contain no edit steps; full-Flyway tickets require flyway_verified evidence. Regression test harness/test_export_gate.py proves the pre-review wr-tr-0001 (change ticket, pre-staged) is rejected.",
     "exported_by_task_kind": {
       "verification": 16,
       "diagnosis": 9,
       "escalation": 2,
-      "change": 11
+      "change": 12
     },
     "exercises": {
       "exported": 182,

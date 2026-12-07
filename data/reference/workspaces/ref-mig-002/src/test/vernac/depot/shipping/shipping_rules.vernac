@@ -1,0 +1,30 @@
+namespace depot.shipping;
+
+suite ShippingRules {
+    scenario rejectsFeatherweight {
+        expect PackageGrams(50) is invalid;
+    }
+
+    scenario rejectsOverweight {
+        expect PackageGrams(25000) is invalid;
+    }
+
+    scenario acceptsTypicalPackage {
+        given p = PackageGrams(4200);
+        expect p.grams equals 4200;
+    }
+
+    scenario acceptsZeroInsurance {
+        given i = InsuranceCents(0);
+        expect i.cents equals 0;
+    }
+
+    scenario acceptsCappedInsurance {
+        given i = InsuranceCents(50000);
+        expect i.cents equals 50000;
+    }
+
+    scenario rejectsExcessInsurance {
+        expect InsuranceCents(50001) is invalid;
+    }
+}
