@@ -1,5 +1,5 @@
 {
-  "version": "2.19.0",
+  "version": "2.20.0",
   "generated": "2026-12-07",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -52,6 +52,11 @@
       "date": "2026-12-07",
       "commit": "8773a9e9",
       "note": "ref-mvc-004: MVC view restructure trace (harbor mooring) - list extracted into typed component BerthRow with empty state and pagination move, real diagnose-led mid-run repair (first check_overlay failed with 'Unknown view component BerthRow', repair declares the component) and byte-identical unchanged regression suite (BerthRules 3/3); warm session + shared warm verification"
+    },
+    {
+      "date": "2026-12-07",
+      "commit": "28678127",
+      "note": "ref-mvc-005: combined domain+view+suite change trace (railway departures) - new PlatformNumber value (1..20) joins TrainCard, board renders the badge binding, new PlatformRules suite file pins both boundaries; one combined apply batch, green first check, affected 6/6 with TrainRules byte-identical; warm session + shared warm verification; completes the batch-3 MVC group"
     }
   ],
   "composition": {
@@ -75,9 +80,9 @@
       "warm_daemon": "ref-warm-001",
       "correction_loop": "ref-fix-001",
       "flyway_upgrade": "ref-mig-001",
-      "total": 16,
+      "total": 17,
       "incremental_bound_change": "ref-inc-001",
-      "batch3_change_traces": "ref-nat-001 (freight container margin), ref-nat-002 (library loan renewal counter), ref-nat-003 (invoice single-line limit), ref-nat-004 (parcel ubiquitous-language rename), ref-nat-005 (permit lifecycle state), ref-nat-006 (greenhouse cold-range extension), ref-nat-007 (rental reserved serial bound), ref-nat-008 (farm staple price cap), ref-mvc-001 (coop task board view component extraction), ref-mvc-002 (vineyard cellar additive fallback view), ref-mvc-003 (observatory visit board restyle), ref-mvc-004 (harbor mooring component restructure with pagination move)"
+      "batch3_change_traces": "ref-nat-001 (freight container margin), ref-nat-002 (library loan renewal counter), ref-nat-003 (invoice single-line limit), ref-nat-004 (parcel ubiquitous-language rename), ref-nat-005 (permit lifecycle state), ref-nat-006 (greenhouse cold-range extension), ref-nat-007 (rental reserved serial bound), ref-nat-008 (farm staple price cap), ref-mvc-001 (coop task board view component extraction), ref-mvc-002 (vineyard cellar additive fallback view), ref-mvc-003 (observatory visit board restyle), ref-mvc-004 (harbor mooring component restructure with pagination move), ref-mvc-005 (railway departure board platform number, combined domain+view+suite)"
     },
     "seed_tasks": {
       "batch1": 8,
@@ -111,13 +116,13 @@
       "wr-tr-0030"
     ],
     "exclusion_reason": "persistence-upgrade runs: the ticketed model change was never applied in the run; the embedded outputs verify only the unmodified seed solution (corpus review 2026-12-06, finding 1). They stay in the corpus marked sft_export=false / execution=unverified_change for transparency.",
-    "approved_reference_runs": 19,
+    "approved_reference_runs": 20,
     "gate": "harness/export_sft.py v2 (task-kind aware): blocks change tickets without a recorded in-session edit and without before/after acceptance; verification/diagnosis/escalation runs must contain no edit steps; full-Flyway tickets require flyway_verified evidence. Regression test harness/test_export_gate.py proves the pre-review wr-tr-0001 (change ticket, pre-staged) is rejected.",
     "exported_by_task_kind": {
       "verification": 16,
       "diagnosis": 9,
       "escalation": 2,
-      "change": 19
+      "change": 20
     },
     "exercises": {
       "exported": 182,
