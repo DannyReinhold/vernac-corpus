@@ -44,7 +44,7 @@ def load_jsonl(path):
 
 def group_of(r):
     tk = r.get("task_kind") or r.get("kind") or ""
-    if tk in ("one-shot-eval-protocol", "one-shot-verdict-protocol"):
+    if tk.startswith("one-shot"):
         return tk
     if r.get("kind") == "worker_run" or "run_id" in r:
         return "worker-multiturn"
@@ -154,6 +154,7 @@ def convert_exercise(r, failures):
         # one-shot protocol drill: prompt and answer are self-contained
         user = ctx.get("user") or ctx.get("ticket") or r.get("prompt")
         answer = (r.get("response") or {}).get("content") or r.get("answer_json")
+        system = ctx.get("system")
     elif exp.get("solution"):
         # classic syntax drill: ticket asks for module + suite; the
         # daemon-verified solution IS the trained answer
@@ -170,10 +171,20 @@ def convert_exercise(r, failures):
     if not user or not answer:
         failures.append((r.get("id"), "missing user prompt or trained answer"))
         return None
+    messages = []
+    if ctx.get("system"):
+        # BARE eval-parity variant: harness sends system=<short context> and
+        # user=<ticket text> as separate messages; loss only on the assistant
+        messages.append({"role": "system", "content": ctx["system"].strip()})
+        messages.append({"role": "user", "content": user.strip()})
+        messages.append({"role": "assistant", "content": answer.strip()})
+        loss_mask = [False, False, True]
+    else:
+        messages.append({"role": "user", "content": user.strip()})
+        messages.append({"role": "assistant", "content": answer.strip()})
+        loss_mask = [False, True]
     return {"id": r.get("id"), "group": group_of(r),
-            "messages": [{"role": "user", "content": user.strip()},
-                         {"role": "assistant", "content": answer.strip()}],
-            "tools": [], "loss_mask": [False, True]}
+            "messages": messages, "tools": [], "loss_mask": loss_mask}
 
 
 def main():
