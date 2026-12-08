@@ -22,42 +22,41 @@
 ## Result: ft5-short (BARE) 13/50 (26%)
 
 References: ft4-short 10/50 (20%), ft3-short 8/50, ft2-short 3/50,
-base-short 2/50, base-full 11/50.
+base-short 2/50, base-full 11/50. First generation to beat base-full.
 
 ### Passes (13)
 
-Implementation (11): ev-acc-001, 002, 003, 004, 005, 006, 007, 008, 010, 011, 016
-- vo-bounds: 001, 002, 003, 004 (003 recovered - ft4 lost it to a paraphrased
-  scenario id; exact scenario-id naming held this time)
-- enum-lifecycle: 005, 006, 007, 008 (full sweep, held from Gen 4)
-- aggregate-invariant: 016 (new pass; ft4 lost 009 and 012 this generation:
-  009 construct-boundary regression persisted, 012 regressed pass -> fail)
-- repository-queries: 010, 011 pass for the first time (ft4: 0/4 domain)
+Implementation (11): ev-acc-001-008, 010, 011, 016
+- vo-bounds: 001, 002, 003, 004 (4/4; 003 recovered - the ft4 scenario-id
+  near-miss is fixed, exact required scenario ids held)
+- enum-lifecycle: 005, 006, 007, 008 (4/4, held from Gen 4)
+- aggregate-invariant: 010, 011 (2/4, both recovered vs ft4)
+- repository-queries: 016 (1/4) - the first repository-queries pass of any
+  SFT generation
 
 Verification (2): ev-acc-049, 050 (both invalid-verdicts correct)
 
 ### Skill distribution
 
-- vo-bounds 4/8, enum-lifecycle 4/8, aggregate-invariant 1/6 (016; 009/012 fail)
-- repository-queries 2/4 (010, 011 NEW) - first hard-skill domain passes ever
-- recorded-events 0/4, entity-collections 0/4, service-computation 0/4,
-  port-adapter 0/4, rest-errors 0/4, permissions-roles 0/4
-- repair 0/5 (unchanged: 041-045 all daemon-check fails - the Gen 5
-  diagnostic-recovery training did NOT transfer to the BARE repair tickets)
-- verification 2/5 (046-048 still invalid-on-valid; calibration unchanged)
+- vo-bounds 4/4, enum-lifecycle 4/4 (block-1 tickets)
+- aggregate-invariant 2/4 (010, 011 pass; 009 and 012 fail - 012 regressed
+  pass -> fail on the construct-boundary form)
+- repository-queries 1/4 (016), recorded-events 0/4, entity-collections 0/4,
+  service-computation 0/4, port-adapter 0/4, rest-errors 0/4,
+  permissions-roles 0/4
+- repair 0/5 (041-045: the Gen 5 diagnostic-recovery training did not transfer
+  to BARE one-shot repair - see raw-analysis-ft5.md section 3.2)
+- verification 2/5 (046-048 still invalid-on-valid with invented diagnostics)
 
 ### Pair comparison vs ft4-short (10/50)
 
-- Won: 003 (scenario-id near-miss -> pass), 010 (fail -> pass), 011 (fail -> pass),
-  016 (fail -> pass)
-- Lost: 012 (pass -> daemon-check fail)
+- Won: 003 (scenario-id exactness), 010, 011 (aggregate-invariant recovered),
+  016 (first repository pass)
+- Lost: 012 (construct-boundary regression)
 - Net +3 tickets.
 
-### Notable failure classes
-
-- ev-acc-038: parse error (json escape) - malformed JSON output, protocol-level
-- verdicts 046-048: invalid-on-valid persists (over-sceptical calibration)
-- repairs 041-045: unchanged despite the diagnostic-recovery focus of Gen 5
+See raw-analysis-ft5.md for the quantitative failure-class breakdown and the
+Gen 6 priorities derived from it.
 
 ## Files
 
