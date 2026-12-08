@@ -1,0 +1,44 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_slug": "qwen3-4b-instruct-2507",
+  "task_kind": "experiment-small-model-baseline",
+  "started_at": "2026-12-08T21:21:08Z",
+  "compute": {
+    "provider": "RunPod",
+    "pod_id": "pthdc9oszfydic",
+    "pod_name": "vc-sft-a100-4b",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "gpu_count": 1,
+    "cloud": "SECURE",
+    "data_center": "CA-MTL-3",
+    "rate_usd_per_hour": 2.09,
+    "cost_cap_usd": 85
+  },
+  "data": {
+    "sft_chat_exports": "sft-chat (manifest 2.11.0 state, 581 samples)",
+    "tokenizer": "Qwen3-4B-Instruct-2507 native chat template",
+    "train_samples": 567,
+    "dev_samples": 14,
+    "total_tokens": 647465,
+    "split_seed": 20261208
+  },
+  "training": {
+    "method": "LoRA SFT",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"],
+    "epochs": 2.0,
+    "lr": 1e-4,
+    "scheduler": "cosine",
+    "warmup_steps": 8,
+    "micro_bs": 1,
+    "grad_accum": 4,
+    "max_len": 8192,
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "seed": 42
+  },
+  "notes": "Same corpus exports, split seed and LoRA hyperparameters as the qwen4-35b-a3b gen5 run for comparability. Patches applied: rotary hub-kernel mapping removed, liger-kernels v4 + einops v1 prefetched (see train/README.md). Raw logs and final metrics committed to this directory after run completion.",
+  "status": "training"
+}
