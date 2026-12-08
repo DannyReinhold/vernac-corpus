@@ -68,40 +68,11 @@ tasks are assigned to the same split. The 50 frozen acceptance tickets
 (`eval/tickets/ev-acc-001..050`) are disjoint from all training namespaces
 and never used as training data.
 
-## How to train (short guide)
+## Training and acceptance
 
-1. Prepare the corpus: `python harness/validate.py`, then
-   `python harness/export_sft.py` (the export gate: only daemon-verified,
-   replay-backed records pass; unverified runs are blocked).
-2. Convert to chat samples: `python harness/sft_converter.py` (native tool
-   definitions, parallel tool calls, loss on assistant tokens only; includes
-   the BARE short-context groups that match the eval prompt exactly).
-3. Copy the training stack from [training/](training/) to your GPU machine
-   and read [docs/runpod-h200-setup.md](docs/runpod-h200-setup.md) first -
-   it documents every pitfall we hit on RunPod H200 (model loading, Triton
-   kernels, /dev/shm sizing, HF rate limits) and the working setup.
-4. Run `training/pipeline4.sh` (gates + pretokenize), then
-   `training/train_launch.sh` (cost-capped launcher -> `train_lora.py`).
-   LoRA hyperparameters that worked: r=16, alpha=32, lr=1e-4, BF16, 2 epochs,
-   microbatch 1, grad-accum 4, seq 8192, best checkpoint by dev eval_loss.
-5. The adapter lands in `run/final_adapter`. Keep per-generation backups.
-
-## How to run the acceptance eval
-
-1. Serve base + adapter with `training/serve_eval.py` (vLLM, OpenAI-compatible;
-   token via `VCF_API_KEY` env).
-2. Point a model config at your endpoint (template:
-   `eval/model-configs/`); the config also holds the daemon check/test
-   commands (docker + the real Vernac 1.0.0 ScenarioCli).
-3. Run the harness:
-   ```
-   python eval/runner.py --eval-dir eval \
-       --config my-config.json --out results.jsonl [--only ev-acc-001 ...]
-   ```
-   The runner asks the model one-shot per ticket, writes the answer into a
-   throwaway workspace, grades with the real daemon (check + scenario test),
-   and captures the raw answer plus full daemon outputs per ticket
-   (`raw/<config>/`). Compare runs with `eval/report.py --results a b`.
+Use the [Gen 5 preparation, training and acceptance commands](docs/round5.md).
+They record the exact train/dev inputs and keep the first-attempt and
+diagnostic-recovery scores visible separately.
 
 ## Honest results so far
 
@@ -122,10 +93,8 @@ Current strengths: value-object bounds, enum lifecycles, small aggregates,
 protocol/namespace compliance. Current honest gaps: repository queries,
 recorded events, entity collections, service computation, port/adapter,
 rest errors, permissions/roles (0/28 at Gen 4), verdict calibration on
-valid workspaces, and multi-construct repair tickets. The corpus method
-works - where daemon-verified drill packs exist, passes follow; where they
-are missing, they do not. The Gen-5 drill plan lives in
-[data/evidence/scenario-c4-2026-12-08/raw-analysis-ft4.md](data/evidence/scenario-c4-2026-12-08/raw-analysis-ft4.md).
+valid workspaces, and multi-construct repair tickets. The Gen 5 preparation and evaluation changes address evidence from the
+[Gen 4 raw analysis](data/evidence/scenario-c4-2026-12-08/raw-analysis-ft4.md).
 
 ## Status
 

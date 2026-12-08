@@ -1,3 +1,5 @@
+> For new runs, use the [Gen 5 pipeline](../docs/round5.md). The workflow below records the historical RunPod setup.
+
 # Training pipeline (H200 / RunPod)
 
 This directory contains the complete LoRA fine-tuning stack used for the

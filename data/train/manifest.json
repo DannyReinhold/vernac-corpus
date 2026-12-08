@@ -1,5 +1,5 @@
 {
-  "version": "2.35.0-scenario-c4",
+  "version": "2.36.0-gen5-diagnostic-recovery",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -166,7 +166,7 @@
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 645,
+      "total": 669,
       "eval_protocol": 49,
       "verification_calibration": 13,
       "eval_protocol_bare": 49,
@@ -179,7 +179,8 @@
       "workflow_implementation_bare": 5,
       "gen4_composition": 56,
       "gen4_repairs": 43,
-      "gen4_verdicts": 56
+      "gen4_verdicts": 56,
+      "gen5_observed_repairs": 24
     },
     "worker_runs": {
       "verification": 16,
@@ -229,7 +230,8 @@
     "raw_eval_followup": "Four new BARE implementation drills, nine passing ScenarioCli scenarios. Coverage: aggregate identity, mutable enum state and native behavior, optional-parameter guards and absent-field searches. Frozen acceptance tickets were not used as source files.",
     "round3": "187 language coverage checks passed; 374 per-record scenario outcomes passed across 173 language coverage drills. 14 drills have separate generated-code verification. 16 compiler repairs have real red/green checks and 36 passing scenarios; six also have warm MCP replays.",
     "behavior_contracts": "Five new BARE workflows passed 14 runtime checks against generated code. The six existing DTO/PATCH and eight existing inbound HTTP answers also passed 34 generated-code checks. Evidence and replay in data/evidence/behavior-contracts.",
-    "gen4": "56 combined workspaces passed model check and 152 named Vernac scenarios. 32 additionally passed 112 generated-code checks. 43 isolated one-file repairs have captured red/green outcomes. 56 paired verdicts and seven saved-state MCP replays."
+    "gen4": "56 combined workspaces passed model check and 152 named Vernac scenarios. 32 additionally passed 112 generated-code checks. 43 isolated one-file repairs have captured red/green outcomes. 56 paired verdicts and seven saved-state MCP replays.",
+    "gen5": "24 replayed actual error classes on known independent workspaces, including six generated-Java failures. 67 diagnostic-recovery chat records assembled from these and the prior replay-backed repair corpus."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -253,11 +255,11 @@
       "change": 41
     },
     "exercises": {
-      "exported": 577,
+      "exported": 601,
       "blocked": 68,
       "by_kind": {
         "workflow-implementation-bare": 5,
-        "one-shot-eval-protocol-bare": 364,
+        "one-shot-eval-protocol-bare": 388,
         "not_applicable-decision-drill": 71,
         "one-shot-verdict-protocol-bare": 68,
         "classic-exercise": 57,
@@ -287,5 +289,11 @@
     "train": 480,
     "dev": 35,
     "manifest": "data/evidence/gen4/mix.json"
+  },
+  "gen5_training_mix": {
+    "train": 548,
+    "dev": 58,
+    "diagnostic_recovery": 67,
+    "manifest": "data/evidence/gen5/mix.json"
   }
 }

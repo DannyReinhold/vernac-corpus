@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Build a pinned dataset with diagnostic-feedback recovery turns."""
+from collections import Counter
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from assemble_gen4 import DEV_ID, GROUPS, write
+from export_sft import ROOT, declared_namespaces, holdout_issues
+from sft_converter import load_jsonl
+
+sys.path.insert(0, str(ROOT / "eval"))
+from feedback import recovery_feedback
+
+
+def recovery_samples():
+    folder = ROOT / "data/train"
+    implementations = {r["id"]: r for r in load_jsonl(folder / "exercises-gen4-composition-bare.jsonl")}
+    for name in ("repair", "semantic-repair", "observed-repair"):
+        prefix = "gen5" if name == "observed-repair" else "gen4"
+        for record in load_jsonl(folder / f"exercises-{prefix}-{name}-bare.jsonl"):
+            parent = record["id"].removesuffix("-" + name)
+            source = implementations[parent]
+            evidence = record["real_verification"]
+            semantic = evidence["start_check"]["valid"]
+            yield {
+                "id": record["id"] + "-feedback",
+                "group": "diagnostic-recovery",
+                "parent": parent,
+                "messages": [
+                    {"role": "system", "content": source["context"]["system"]},
+                    {"role": "user", "content": source["context"]["user"]},
+                    {"role": "assistant", "content": json.dumps({"files": record["expected"]["start_files"]})},
+                    {"role": "user", "content": recovery_feedback(
+                        {"reason": "daemon test failed" if semantic else "daemon check failed"},
+                        json.dumps(evidence["start_check"]), json.dumps(evidence.get("start_test", {})),
+                    )},
+                    {"role": "assistant", "content": record["response"]["content"]},
+                ],
+                "tools": [], "loss_mask": [False, False, False, False, True],
+            }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--chat", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    samples = [s for group in GROUPS for s in load_jsonl(args.chat / f"{group}.jsonl")]
+    samples.extend(recovery_samples())
+    splits = {"train": [], "dev": []}
+    seen = set()
+    for sample in samples:
+        sid = sample["id"]
+        if sid in seen or holdout_issues(sample["messages"]):
+            parser.error(f"duplicate or acceptance overlap: {sid}")
+        seen.add(sid)
+        parent = sample.get("parent", sid.removesuffix("-observed-repair"))
+        split = "dev" if DEV_ID.fullmatch(parent) else "train"
+        splits[split].append(sample)
+    namespaces = [declared_namespaces([s["messages"] for s in split]) for split in splits.values()]
+    if not all(splits.values()) or namespaces[0] & namespaces[1]:
+        parser.error("empty split or train/dev namespace overlap")
+    args.out.mkdir(parents=True, exist_ok=True)
+    manifest = {}
+    for split, rows in splits.items():
+        manifest[split] = {
+            "sha256": write(args.out / f"{split}-chat.jsonl", rows),
+            "samples": len(rows),
+            "groups": dict(Counter(r["group"] for r in rows)),
+            "ids": [r["id"] for r in rows],
+        }
+    (args.out / "mix.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print({name: row["samples"] for name, row in manifest.items()})
+
+
+if __name__ == "__main__":
+    main()

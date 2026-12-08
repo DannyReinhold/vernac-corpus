@@ -1,8 +1,11 @@
-import argparse, json, os
+import argparse, hashlib, json
+from pathlib import Path
+import shutil
 import torch
 from torch.utils.data import Dataset
 from transformers import AutoTokenizer, AutoModelForCausalLM, Trainer, TrainingArguments
 from peft import LoraConfig, get_peft_model
+from pretokenize import tokenizer_fingerprint
 p = argparse.ArgumentParser()
 p.add_argument("--base", default="/workspace/vc-sft/models/qwen4-35b-a3b")
 p.add_argument("--tok", default="/workspace/vc-sft/models/qwen4-35b-a3b/tokenizer-compat")
@@ -14,14 +17,38 @@ p.add_argument("--lr", type=float, default=1e-4)
 p.add_argument("--micro-bs", type=int, default=1)
 p.add_argument("--grad-accum", type=int, default=4)
 a = p.parse_args()
-def load(pth):
-    rows, drop = [], 0
-    for l in open(pth):
-        r = json.loads(l)
-        if len(r["input_ids"]) <= a.max_len: rows.append(r)
-        else: drop += 1
-    print(pth, len(rows), "kept,", drop, "dropped(maxlen)", flush=True)
+data_dir = Path(a.data)
+output = Path(a.out)
+if output.exists() and any(output.iterdir()):
+    p.error("--out must be a fresh run directory")
+stats = json.loads((data_dir / "tokenization.json").read_text())
+mix = json.loads((data_dir / "mix.json").read_text())
+
+def load(split):
+    payload = (data_dir / f"{split}.jsonl").read_bytes()
+    if hashlib.sha256(payload).hexdigest() != stats[split]["sha256"]:
+        raise ValueError(f"{split}: tokenized data hash mismatch")
+    rows = [json.loads(line) for line in payload.splitlines()]
+    if not rows or [row["id"] for row in rows] != mix[split]["ids"]:
+        raise ValueError(f"{split}: tokenized split differs from the training mix")
+    for row in rows:
+        ids, labels = row["input_ids"], row["labels"]
+        if (not 0 < len(ids) <= a.max_len or len(ids) != len(labels)
+                or not any(label != -100 for label in labels)
+                or any(label not in (-100, token) for token, label in zip(ids, labels))):
+            raise ValueError(f"{row['id']}: invalid pretokenized row")
     return rows
+
+train_rows, dev_rows = load("train"), load("dev")
+if {row["id"] for row in train_rows} & {row["id"] for row in dev_rows}:
+    raise ValueError("train/dev ID overlap")
+tok = AutoTokenizer.from_pretrained(a.tok, local_files_only=True)
+if tokenizer_fingerprint(tok) != stats["tokenizer_sha256"]:
+    raise ValueError("training tokenizer differs from the pretokenizer")
+output.mkdir(parents=True, exist_ok=True)
+for name in ("mix.json", "tokenization.json"):
+    shutil.copyfile(data_dir / name, output / name)
+
 class DS(Dataset):
     def __init__(self, rows): self.rows = rows
     def __len__(self): return len(self.rows)
@@ -38,7 +65,6 @@ def collate(batch, pad=0):
         att.append([1]*len(b["input_ids"]) + [0]*k)
     return {"input_ids": torch.tensor(ids), "labels": torch.tensor(lab),
             "attention_mask": torch.tensor(att)}
-tok = AutoTokenizer.from_pretrained(a.tok)
 model = AutoModelForCausalLM.from_pretrained(a.base, dtype=torch.bfloat16,
     attn_implementation="sdpa")
 model.config.use_cache = False
@@ -56,8 +82,8 @@ args = TrainingArguments(output_dir=a.out, num_train_epochs=a.epochs,
     gradient_checkpointing_kwargs={"use_reentrant": False},
     report_to=[], load_best_model_at_end=True, metric_for_best_model="eval_loss",
     greater_is_better=False, dataloader_num_workers=2, seed=42)
-tr = Trainer(model=model, args=args, train_dataset=DS(load(a.data + "/train.jsonl")),
-    eval_dataset=DS(load(a.data + "/dev.jsonl")), data_collator=collate)
+tr = Trainer(model=model, args=args, train_dataset=DS(train_rows),
+    eval_dataset=DS(dev_rows), data_collator=collate)
 tr.train()
 model.save_pretrained(a.out + "/final_adapter")
 tok.save_pretrained(a.out + "/final_adapter")

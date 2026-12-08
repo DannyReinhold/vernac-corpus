@@ -1,11 +1,15 @@
+import os
 import json, time, threading, uuid, re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
-BASE = "/dev/shm/qwen4-35b-a3b"
-ADAPTER = "/workspace/vc-sft/run/final_adapter"
+BASE = os.environ.get("VERNAC_BASE", "/dev/shm/qwen4-35b-a3b")
+ADAPTER = os.environ.get("VERNAC_ADAPTER", "/workspace/vc-sft/run/final_adapter")
+VC_KEY = os.environ["VCF_API_KEY"]
+if not VC_KEY:
+    raise ValueError("VCF_API_KEY must not be empty")
 
 print("loading tokenizer...", flush=True)
 tok = AutoTokenizer.from_pretrained(BASE + "/tokenizer-compat")
@@ -27,7 +31,7 @@ def gen(body):
     ctk = body.get("chat_template_kwargs") or {"enable_thinking": False}
     if ctk: kw.update(ctk)
     text = tok.apply_chat_template(messages, **kw)
-    ids = tok(text, return_tensors="pt").to("cuda")
+    ids = tok(text, return_tensors="pt", add_special_tokens=False).to("cuda")
     temperature = body.get("temperature")
     top_p = body.get("top_p")
     max_tokens = int(body.get("max_tokens") or 4096)
@@ -39,7 +43,6 @@ def gen(body):
     new = out[0][ids["input_ids"].shape[1]:]
     return strip_think(tok.decode(new, skip_special_tokens=True))
 
-VC_KEY = os.environ.get("VCF_API_KEY", "set-me")
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_GET(self):

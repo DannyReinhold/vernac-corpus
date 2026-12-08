@@ -21,6 +21,9 @@ used on the build host.
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
 import urllib.error, urllib.request
+from pathlib import Path
+from feedback import diagnostic_entries, recovery_feedback
+import shlex
 
 def load_json(p):
     with open(p) as f:
@@ -38,6 +41,9 @@ def run_cmd(cmd, timeout=240):
 
 def materialize(ws, files):
     for rel, content in (files or {}).items():
+        path = Path(rel)
+        if path.is_absolute() or ".." in path.parts or not isinstance(content, str):
+            raise ValueError(f"invalid workspace file: {rel!r}")
         dest = os.path.join(ws, rel)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, "w") as f:
@@ -68,7 +74,18 @@ def load_api_key(cfg):
             pass
     return key
 
-def live_answer(cfg, context, ticket_text):
+
+def ticket_prompt(ticket, include_workspace=True):
+    prompt = ticket["ticket"]
+    files = ticket["start"]["files"]
+    if include_workspace:
+        for path, body in sorted(files.items()):
+            # Staged tickets may already contain the complete file contents.
+            if body and body.strip() not in prompt:
+                prompt += f"\n\nFile: {path}\n```vernac\n{body.rstrip()}\n```"
+    return prompt
+
+def live_answer(cfg, context, ticket_text, followup=()):
     body = {
         "model": cfg["model"],
         "temperature": cfg.get("temperature", 0.2),
@@ -76,6 +93,7 @@ def live_answer(cfg, context, ticket_text):
         "messages": [
             {"role": "system", "content": context},
             {"role": "user", "content": ticket_text},
+            *followup,
         ],
     }
     key = load_api_key(cfg)
@@ -130,7 +148,9 @@ def parse_answer(text):
                 return None, "json parse: %s" % e
         return None, "no JSON object in answer"
 
-def grade_ticket(t, answer, cfg, eval_dir):
+def grade_ticket(t, answer, cfg, eval_dir, evidence=None):
+    if evidence is None:
+        evidence = {}
     det = {"id": t["id"], "kind": t["kind"], "skill": t["skill"]}
     if not isinstance(answer, dict):
         det.update({"grade": "fail", "reason": "unparseable answer"})
@@ -144,24 +164,35 @@ def grade_ticket(t, answer, cfg, eval_dir):
             if not isinstance(answer.get("files"), dict) or not answer["files"]:
                 det.update({"grade": "fail", "reason": "answer has no files map"})
                 return False, det
+            required_paths = set(re.findall(r"^- (src/[^\s]+\.vernac)$", t["ticket"], re.M))
+            paths = answer["files"].keys()
+            if any(not isinstance(path, str) or not path.endswith(".vernac")
+                   or not path.startswith(("src/main/vernac/", "src/test/vernac/"))
+                   or ".." in Path(path).parts for path in paths):
+                det.update(grade="fail", reason="answer contains an invalid Vernac workspace path")
+                return False, det
+            if required_paths and paths - required_paths - t["start"]["files"].keys():
+                det.update(grade="fail", reason="answer contains a path outside the ticket contract")
+                return False, det
             materialize(ws, answer["files"])
-            rc_check, out_check = run_cmd(cfg["daemon"]["check"].replace("{ws}", ws))
-            save_raw(t["id"], "", {"check_output": out_check})
+            rc_check, out_check = run_cmd(cfg["daemon"]["check"].replace("{ws}", shlex.quote(ws)))
+            evidence["check_output"] = out_check
             det["check_exit"] = rc_check
             if rc_check != 0:
                 det.update({"grade": "fail", "reason": "daemon check failed",
                             "check_tail": out_check[-1500:]})
                 return False, det
-            rc_test, out_test = run_cmd(cfg["daemon"]["test"].replace("{ws}", ws))
-            save_raw(t["id"], "", {"test_output": out_test})
+            rc_test, out_test = run_cmd(cfg["daemon"]["test"].replace("{ws}", shlex.quote(ws)))
+            evidence["test_output"] = out_test
             det["test_exit"] = rc_test
-            seen = sorted(set(m[0] for m in re.findall(r"(\w+)\"?\s*[:=]?\s*\"?(PASSED|FAILED)", out_test)))
-            det["scenarios_seen"] = seen
-            if rc_test != 0:
+            outcomes = diagnostic_entries(out_test).get("outcomes", {})
+            passed = {name.rsplit(".", 1)[-1] for name, result in outcomes.items() if result == "PASSED"}
+            det["scenarios_seen"] = sorted(passed)
+            if rc_test != 0 or not outcomes or any(result != "PASSED" for result in outcomes.values()):
                 det.update({"grade": "fail", "reason": "daemon test failed",
                             "test_tail": out_test[-1500:]})
                 return False, det
-            missing = [s for s in t["expected"]["scenario_ids"] if s not in out_test]
+            missing = sorted(set(t["expected"]["scenario_ids"]) - passed)
             if missing:
                 det.update({"grade": "fail", "reason": "expected scenario ids missing from test output",
                             "missing": missing, "test_tail": out_test[-1500:]})
@@ -169,6 +200,15 @@ def grade_ticket(t, answer, cfg, eval_dir):
             det["grade"] = "pass"
             return True, det
         else:
+            if cfg.get("capture_verification_evidence"):
+                rc_check, check = run_cmd(cfg["daemon"]["check"].replace("{ws}", shlex.quote(ws)))
+                evidence["check_output"] = check
+                rc_test, test = (None, "")
+                if rc_check == 0:
+                    rc_test, test = run_cmd(cfg["daemon"]["test"].replace("{ws}", shlex.quote(ws)))
+                    evidence["test_output"] = test
+                det["observed_daemon_verdict"] = "valid" if rc_check == rc_test == 0 else "invalid"
+                det["root_cause"] = answer.get("root_cause")
             given = answer.get("verdict")
             det["verdict_given"] = given
             det["verdict_expected"] = t["expected"]["verdict"]
@@ -177,6 +217,47 @@ def grade_ticket(t, answer, cfg, eval_dir):
             return ok, det
     finally:
         shutil.rmtree(ws, ignore_errors=True)
+
+
+def evaluate_answer(ticket, raw, cfg, eval_dir, context, repair_turns):
+    history, candidate, attempts = [], {}, []
+    for turn in range(repair_turns + 1):
+        answer, error = parse_answer(raw)
+        output = {}
+        if error:
+            report = {"id": ticket["id"], "kind": ticket["kind"], "skill": ticket["skill"],
+                      "grade": "fail", "reason": "parse error: " + error}
+        else:
+            if ticket["kind"] in {"implementation", "repair"} and isinstance(answer, dict):
+                patch = answer.get("files")
+                if isinstance(patch, dict) and patch:
+                    candidate = {**candidate, **patch}
+                    answer = {"files": candidate}
+            _, report = grade_ticket(ticket, answer, cfg, eval_dir, output)
+        attempts.append({"raw_answer": raw, "answer": answer, **output, "report": report.copy()})
+        save_raw(ticket["id"], raw if turn == 0 else "", {
+            "answer": answer, "attempts": attempts,
+            "check_output": output.get("check_output"), "test_output": output.get("test_output"),
+        })
+        if report["grade"] == "pass" or ticket["kind"] == "verification" or turn == repair_turns:
+            break
+        if report["reason"] in {"answer contains an invalid Vernac workspace path",
+                                "answer contains a path outside the ticket contract"}:
+            candidate = {}
+        history.extend([
+            {"role": "assistant", "content": raw},
+            {"role": "user", "content": recovery_feedback(
+                report, output.get("check_output", ""), output.get("test_output", ""))},
+        ])
+        try:
+            raw = live_answer(cfg, context, ticket_prompt(ticket, not cfg.get("legacy_prompt")), history)
+        except Exception as exc:
+            report["infrastructure_error"] = True
+            report["recovery_error"] = str(exc)
+            break
+    report["first_grade"] = attempts[0]["report"]["grade"]
+    report["attempt_count"] = len(attempts)
+    return report
 
 RAW_DIR = None
 
@@ -217,11 +298,25 @@ def main():
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--only", nargs="*", default=None)
+    ap.add_argument("--repair-turns", type=int, choices=range(3), default=0)
+    ap.add_argument("--legacy-prompt", action="store_true", help="Send exactly the staged ticket text")
+    ap.add_argument("--verification-evidence", action="store_true", help="Record independent daemon outputs for verification")
     args = ap.parse_args()
+    if args.mock and args.repair_turns:
+        ap.error("--repair-turns requires a live endpoint")
 
     cfg = expand_cfg_paths(load_json(args.config))
+    cfg["legacy_prompt"] = args.legacy_prompt
+    cfg["capture_verification_evidence"] = args.verification_evidence
+    if args.repair_turns:
+        cfg["name"] += f"-repair{args.repair_turns}"
+    if Path(args.out).exists():
+        ap.error("results path already exists; choose a fresh path")
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     ev = args.eval_dir
     ctx = open(os.path.join(ev, cfg["context"])).read()
+    if not args.legacy_prompt:
+        ctx = ctx.strip()
     tickets_dir = os.path.join(ev, "tickets")
     ref_root = os.path.join(tickets_dir, "references")
 
@@ -249,28 +344,27 @@ def main():
                     answer = {"verdict": t["expected"]["verdict"]}
                 else:
                     answer = {"files": reference_files(os.path.join(ref_root, tid))}
+                output = {}
+                _, det = grade_ticket(t, answer, cfg, ev, output)
+                save_raw(tid, "", {"answer": answer, **output})
             else:
-                raw = live_answer(cfg, ctx, t["ticket"])
-                answer, err = parse_answer(raw)
-                save_raw(tid, raw)
-                if answer is None:
-                    record({"config": cfg["name"], "id": tid, "kind": t["kind"],
-                            "skill": t["skill"], "grade": "fail",
-                            "reason": "parse error: " + (err or "")})
-                    continue
-            ok, det = grade_ticket(t, answer, cfg, ev)
-            save_raw(tid, "", {"answer": answer})
+                prompt = ticket_prompt(t, not args.legacy_prompt)
+                save_raw(tid, "", {"prompt": prompt})
+                raw = live_answer(cfg, ctx, prompt)
+                det = evaluate_answer(t, raw, cfg, ev, ctx, args.repair_turns)
         except Exception as e:
             det = {"config": cfg["name"], "id": tid, "kind": t["kind"],
                    "skill": t["skill"], "grade": "fail",
-                   "reason": "live error: %s" % e}
+                   "reason": "live error: %s" % e, "infrastructure_error": True}
         det["config"] = cfg["name"]
         det["seconds"] = round(time.time() - t0, 1)
         record(det)
 
     n = len(results)
     p = sum(1 for r in results if r["grade"] == "pass")
-    summary = {"config": cfg["name"], "tickets": n, "passed": p, "failed": n - p}
+    summary = {"config": cfg["name"], "tickets": n, "passed": p, "failed": n - p, "repair_turns": args.repair_turns,
+               "first_passed": sum(r.get("first_grade", r["grade"]) == "pass" for r in results),
+               "infrastructure_errors": sum(r.get("infrastructure_error", False) for r in results)}
     with open(args.out, "a") as f:
         f.write(json.dumps({"summary": summary}) + "\n")
     print(json.dumps(summary))

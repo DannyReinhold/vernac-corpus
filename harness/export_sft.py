@@ -282,8 +282,10 @@ def scoped_evidence_issues(record, files):
         compiler_failure = start.get("valid") is False and any(
             diagnostic.get("severity") == "ERROR" for diagnostic in start.get("diagnostics", [])
         )
-        scenario_failure = scope == "repair_overlay" and start.get("valid") is True and any(
-            status == "FAILED" for status in ((evidence.get("start_test") or {}).get("outcomes") or {}).values()
+        test = evidence.get("start_test") or {}
+        scenario_failure = scope == "repair_overlay" and start.get("valid") is True and (
+            any(status == "FAILED" for status in (test.get("outcomes") or {}).values())
+            or test.get("phase") == "java_compile" and bool(test.get("diagnostics"))
         )
         if not (compiler_failure or scenario_failure):
             return ["repair needs a captured failing check or scenario"]
@@ -354,7 +356,7 @@ def exercise_exportable(r):
                 files = answer.get("files")
                 if not isinstance(files, dict) or not files:
                     reasons.append("eval-protocol answer has no files object")
-                elif r.get("id", "").startswith(("exercise-lc-", "exercise-repair-", "exercise-gen4-")):
+                elif r.get("id", "").startswith(("exercise-lc-", "exercise-repair-", "exercise-gen4-", "exercise-gen5-")):
                     reasons.extend(scoped_evidence_issues(r, files))
             elif tk == "one-shot-verdict-protocol":
                 if r.get("id", "").startswith("exercise-gen4-"):
