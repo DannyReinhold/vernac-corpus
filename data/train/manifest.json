@@ -1,5 +1,5 @@
 {
-  "version": "2.34.0-composition-gen4",
+  "version": "2.35.0-scenario-c4",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -153,6 +153,11 @@
     {
       "date": "2026-12-08",
       "note": "Gen 4 after the complete FT3 raw review: composition, minimal repairs, paired verification and recorded warm repair sessions."
+    },
+    {
+      "date": "2026-12-08",
+      "commit": "2eeec2854dc40492812ce201991a03398145287f",
+      "note": "scenario-c4 evidence: FOURTH SFT generation (Gen 4 final_adapter 18:45 UTC, trained on corpus ad841618 manifest 2.34.0-composition-gen4: gen4 composition 56 + repairs 43 + verdicts 56 + compiler_repair_bare 16, 567 train/14 dev samples, 284 steps, train_loss 0.2967, dev eval_loss 0.4774) evaluated on the FULL 50 frozen eval tickets in 2 blocks, committed under data/evidence/scenario-c4-2026-12-08/. ft4-short (BARE): 10/50 (20%) - up from ft3-short 8/50; implementation passes 001/002/004/005/006/007/008/012 (enum-lifecycle full sweep of block 1, vo-bounds recovered 002, aggregate-invariant 012) plus verification 049/050. Pair vs ft3: won 002/006/008/012, lost 003 (scenario-id naming near-miss: all 4 scenarios PASSED but one required id paraphrased) and 009 (construct-boundary syntax regression). Hard skills unchanged 0/28 (repository-queries/recorded-events/entity-collections/service-computation/port-adapter/rest-errors/permissions-roles); repair 0/5; verdicts 046-048 still invalid-on-valid despite balanced gen4 verdict drills (calibration did not transfer to BARE context). Dominant new failure classes: repository find-for grammar, port/adapter configuration/uses grammar, permissions-roles grammar, native usecase/service syntax, unmarked Java bodies. Corpus audit: repository syntax exists only as abstract one-line patterns that themselves do not use the daemon find-for grammar - coverage problem, not capacity. Gen 5 priority: daemon-verified drill packs for the 7 uncovered domains, scenario-id exactness drills, BARE-context verdict recalibration. No infra incident (0x 502, no runaways). Full raw captures (100 files) + runs + configs + scripts + deep analysis included. Gen-4 session cost ~$4.3 GPU (pod stopped 19:05 UTC, adapters persist on volume). Eval tickets and FROZEN digests untouched."
     }
   ],
   "composition": {
