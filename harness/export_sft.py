@@ -26,6 +26,8 @@ Exercises (data/train/exercises-*.jsonl) are exported as well:
 Anything unverified or inconsistent fails the gate.
 """
 import argparse
+from functools import lru_cache
+import hashlib
 import json
 import pathlib
 import re
@@ -39,6 +41,38 @@ ONE_SHOT_KINDS = {"one-shot-eval-protocol", "one-shot-verdict-protocol"}
 CHANGE_VERBS = re.compile(
     r"\b(model|write|add|implement|repair|fix|refactor|extend|migrate|"
     r"introduce|extract|rename|change|remove|update)\b", re.I)
+
+
+NAMESPACE = re.compile(r"(?:^namespace |^Namespace: )([A-Za-z0-9_.]+)", re.M)
+
+
+def declared_namespaces(value):
+    if isinstance(value, str):
+        if value.startswith("{"):
+            try:
+                return declared_namespaces(json.loads(value))
+            except json.JSONDecodeError:
+                pass
+        return {match.rstrip(".") for match in NAMESPACE.findall(value)}
+    if isinstance(value, dict):
+        value = value.values()
+    elif not isinstance(value, list):
+        return set()
+    return {namespace for child in value for namespace in declared_namespaces(child)}
+
+
+@lru_cache(maxsize=1)
+def acceptance_namespaces():
+    return {
+        namespace
+        for path in (ROOT / "eval" / "tickets").glob("ev-acc-*.json")
+        for namespace in declared_namespaces(json.loads(path.read_text())["ticket"])
+    }
+
+
+def holdout_issues(record):
+    shared = declared_namespaces(record) & acceptance_namespaces()
+    return [f"namespace shared with frozen acceptance tickets: {', '.join(sorted(shared))}"] if shared else []
 
 
 def load_records():
@@ -96,7 +130,7 @@ def has_real_error_diagnostic(r):
 
 
 def exportable(r):
-    reasons = []
+    reasons = holdout_issues(r)
     if r.get("sft_export") is False:
         reasons.append("sft_export=false")
     if r.get("execution") not in VERIFIED_EXECUTIONS:
@@ -196,8 +230,35 @@ def workflow_evidence_issues(record):
     return []
 
 
+def scoped_evidence_issues(record, files):
+    evidence = record.get("real_verification") or {}
+    scope = evidence.get("scope")
+    if scope not in {"model_only", "model_and_scenarios"}:
+        return ["invalid or missing scoped verification"]
+    if (evidence.get("check") or {}).get("valid") is not True:
+        return ["scoped verification needs a passing model check"]
+    if record.get("id", "").startswith("exercise-repair-"):
+        start = evidence.get("start_check") or {}
+        if start.get("valid") is not False or not any(
+            diagnostic.get("severity") == "ERROR" for diagnostic in start.get("diagnostics", [])
+        ):
+            return ["repair needs a captured failing start check"]
+    digests = {path: hashlib.sha256(source.encode()).hexdigest() for path, source in files.items()}
+    if evidence.get("file_sha256") != digests:
+        return ["answer files differ from independently verified files"]
+    scenario_ids = (record.get("expected") or {}).get("scenario_ids") or []
+    outcomes = (evidence.get("test") or {}).get("outcomes") or {}
+    if scope == "model_only":
+        if outcomes or scenario_ids or any(path.startswith("src/test/vernac/") for path in files):
+            return ["model-only verification carries scenario claims"]
+    elif (not scenario_ids or {key.rsplit(".", 1)[-1] for key in outcomes} != set(scenario_ids)
+          or any(status != "PASSED" for status in outcomes.values())):
+        return ["missing or failing scoped scenario evidence"]
+    return []
+
+
 def exercise_exportable(r):
-    reasons = []
+    reasons = holdout_issues(r)
     if r.get("sft_export") is False:
         reasons.append("sft_export=false")
     if r.get("execution") == "not_applicable":
@@ -236,6 +297,8 @@ def exercise_exportable(r):
                 files = answer.get("files")
                 if not isinstance(files, dict) or not files:
                     reasons.append("eval-protocol answer has no files object")
+                elif r.get("id", "").startswith(("exercise-lc-", "exercise-repair-")):
+                    reasons.extend(scoped_evidence_issues(r, files))
             elif tk == "one-shot-verdict-protocol":
                 verdict = answer.get("verdict")
                 if verdict not in ("valid", "invalid"):

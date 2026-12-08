@@ -1,0 +1,20 @@
+namespace tram.depot;
+
+suite ServiceKmRules {
+    scenario rejectsBelowServiceKm {
+        expect ServiceKm(0) is invalid;
+    }
+
+    scenario rejectsAboveServiceKm {
+        expect ServiceKm(901) is invalid;
+    }
+
+    scenario rejectsBlankLineBadge {
+        expect LineBadge(" ") is invalid;
+    }
+
+    scenario acceptsServiceKm {
+        given q = ServiceKm(450);
+        expect q.serviceKm equals 450;
+    }
+}

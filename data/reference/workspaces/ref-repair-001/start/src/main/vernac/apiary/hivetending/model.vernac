@@ -1,0 +1,14 @@
+namespace apiary.hivetending;
+
+id HiveId;
+
+value ColonyPhase = BUILDUP | HONEYFLOW | WINTERING;
+
+aggregate Hive(HiveId id, mut ColonyPhase) behavior {
+    modify void advance() {
+        self colonyPhase = ColonyPhase HONEYFLOW.
+    }
+    modify void close() {
+        self colonyPhase = ColonyPhase WINTERING.
+    }
+};

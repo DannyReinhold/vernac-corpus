@@ -1,0 +1,20 @@
+namespace sauna.stoking;
+
+value StoveBadge(String) validates {
+    require !(self string isBlank) else BlankStoveBadge.
+};
+
+port StoveBadgeSender {
+    operation send(StoveBadge stoveBadge) -> void;
+}
+
+adapter HttpStoveBadgeSender implements StoveBadgeSender {
+    configuration {
+        String endpoint from "sauna.stoking.sender.endpoint";
+    }
+    behavior {
+        public void send(StoveBadge stoveBadge) {
+            require !(stoveBadge string isBlank) else BlankStoveBadge.
+        }
+    }
+};

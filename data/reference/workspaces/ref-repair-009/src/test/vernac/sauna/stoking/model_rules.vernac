@@ -1,0 +1,7 @@
+namespace sauna.stoking;
+
+suite StoveBadgeCfgRules {
+    scenario rejectsBlankStoveBadge {
+        expect StoveBadge(" ") is invalid;
+    }
+}

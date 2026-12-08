@@ -1,0 +1,28 @@
+namespace vineyard.presshouse;
+
+id PressRunId;
+
+value LotStamp(String) validates {
+    require !(self string isBlank) else BlankLotStamp.
+};
+
+aggregate PressRun[PressRunId](LotStamp lotStamp) list PressRuns;
+
+repository PressRunRepository for PressRun {
+    find PressRun? withLotStamp(LotStamp lotStamp)
+        where lotStamp = :lotStamp;
+};
+
+usecase CreatePressRun(LotStamp lotStamp) returns PressRunId uses PressRunRepository pressRuns {
+    execute {
+        let item = PressRun lotStamp: lotStamp.
+        pressRuns save: item.
+        return item id.
+    }
+};
+
+usecase IdOfLotStamp(LotStamp lotStamp) returns PressRunId? uses PressRunRepository pressRuns behavior {
+    execute java {
+        return self.pressRuns().withLotStamp(lotStamp).map(PressRun::id);
+    }
+};

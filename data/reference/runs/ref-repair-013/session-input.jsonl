@@ -1,0 +1,12 @@
+{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "corpus-recorder", "version": "1"}}}
+{"jsonrpc": "2.0", "method": "notifications/initialized"}
+{"jsonrpc": "2.0", "id": 3, "method": "tools/list", "params": {}}
+{"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "check_shared_saved", "arguments": {}}}
+{"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "open_overlay", "arguments": {"revision": 0}}}
+{"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "apply_edits", "arguments": {"client": "1", "revision": 0, "edits": [{"kind": "put", "path": "src/main/vernac/tram/depot/model.vernac", "text": "namespace tram.depot;\n\nvalue ServiceKm(int serviceKm) validates {\n    require (self serviceKm >= 1) else ServiceTooShort.\n    require (self serviceKm <= 900) else ServiceTooLong.\n};\n\nvalue LineBadge(String tag) validates {\n    require !(self tag isBlank) else BlankLineBadge.\n};\n"}]}}}
+{"jsonrpc": "2.0", "id": 7, "method": "tools/call", "params": {"name": "check_overlay", "arguments": {"client": "1", "revision": 1}}}
+{"jsonrpc": "2.0", "id": 8, "method": "tools/call", "params": {"name": "test_affected_overlay", "arguments": {"client": "1", "revision": 1}}}
+{"jsonrpc": "2.0", "id": 9, "method": "tools/call", "params": {"name": "apply_checked", "arguments": {"client": "1", "revision": 1, "edits": [{"kind": "put", "path": "src/main/vernac/tram/depot/model.vernac", "text": "namespace tram.depot;\n\nvalue ServiceKm(int serviceKm) validates {\n    require (self serviceKm >= 1) else ServiceTooShort.\n    require (self serviceKm <= 900) else ServiceTooLong.\n};\n\nvalue LineBadge(String tag) validates {\n    require !(self tag isBlank) else BlankLineBadge.\n};\n"}]}}}
+{"jsonrpc": "2.0", "id": 10, "method": "tools/call", "params": {"name": "check_shared_saved", "arguments": {}}}
+{"jsonrpc": "2.0", "id": 11, "method": "tools/call", "params": {"name": "test_shared_scenario", "arguments": {"scenario": "tram.depot.ServiceKmRules.acceptsServiceKm"}}}
+{"jsonrpc": "2.0", "id": 12, "method": "tools/call", "params": {"name": "close_overlay", "arguments": {"client": "1"}}}

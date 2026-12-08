@@ -1,0 +1,13 @@
+namespace apiary.hivetending;
+
+suite HiveRules {
+    scenario walksLifecycle {
+        given j = Hive(ColonyPhase.BUILDUP);
+        given originalId = j.id;
+        when j.advance();
+        expect (j colonyPhase == ColonyPhase HONEYFLOW);
+        when j.close();
+        expect (j colonyPhase == ColonyPhase WINTERING);
+        expect j.id equals originalId;
+    }
+}

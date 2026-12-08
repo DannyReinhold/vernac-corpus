@@ -1,0 +1,22 @@
+namespace hatchery.incubation;
+
+id IncubatorId;
+
+value ClutchCode(String) validates {
+    require !(self string isBlank) else BlankClutchCode.
+};
+
+value EggCount(int) validates {
+    require (self intValue >= 1) else NoEggs.
+    require (self intValue <= 1200) else TooManyEggs.
+};
+
+aggregate Incubator[IncubatorId](ClutchCode clutchCode, EggCount eggCount) list Incubators;
+
+repository IncubatorRepository for Incubator {
+    find Incubator? uniquelyClutchCode(ClutchCode clutchCode)
+        where clutchCode = :clutchCode;
+
+    find Incubators aboveEggCount(EggCount? minimum)
+        where eggCount > :minimum when present order by createdAt asc;
+};

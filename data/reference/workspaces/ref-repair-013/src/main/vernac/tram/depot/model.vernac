@@ -1,0 +1,10 @@
+namespace tram.depot;
+
+value ServiceKm(int serviceKm) validates {
+    require (self serviceKm >= 1) else ServiceTooShort.
+    require (self serviceKm <= 900) else ServiceTooLong.
+};
+
+value LineBadge(String tag) validates {
+    require !(self tag isBlank) else BlankLineBadge.
+};

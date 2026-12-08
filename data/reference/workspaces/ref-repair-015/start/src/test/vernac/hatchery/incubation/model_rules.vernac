@@ -1,0 +1,7 @@
+namespace hatchery.incubation;
+
+suite IncubatorSingleRules {
+    scenario rejectsBlankClutchCode {
+        expect ClutchCode(" ") is invalid;
+    }
+}

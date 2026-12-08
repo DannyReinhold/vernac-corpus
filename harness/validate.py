@@ -6,7 +6,7 @@ import json
 import pathlib
 import sys
 
-from export_sft import workflow_evidence_issues
+from export_sft import scoped_evidence_issues, workflow_evidence_issues
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TASKS = ROOT / "tasks"
@@ -66,7 +66,12 @@ def check_exercise(r, failures):
                 if not isinstance(files, dict) or not files:
                     failures.append(f"{eid}: eval-protocol answer has no files object")
                 else:
-                    if expected.get("solution") not in files.values() or expected.get("scenarios") not in files.values():
+                    evidence = r.get("real_verification") or {}
+                    if eid.startswith(("exercise-lc-", "exercise-repair-")):
+                        failures.extend(f"{eid}: {issue}" for issue in scoped_evidence_issues(r, files))
+                    needs_suite = evidence.get("scope") != "model_only"
+                    if (expected.get("solution") not in files.values()
+                            or needs_suite and expected.get("scenarios") not in files.values()):
                         failures.append(f"{eid}: eval-protocol answer does not contain the expected solution/scenarios verbatim")
                     for p in files:
                         if not (p.startswith("src/main/vernac/") or p.startswith("src/test/vernac/")):

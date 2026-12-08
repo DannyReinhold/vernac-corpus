@@ -1,0 +1,45 @@
+# Round 3 training input
+
+Run the export and converter from this checkout. Use the same Qwen tokenizer and
+chat template snapshot for both training and serving. Start from the base
+checkpoint for this run.
+
+```sh
+python3 harness/validate.py
+python3 harness/test_export_gate.py
+python3 harness/export_sft.py --out /path/to/round3/export
+python3 harness/sft_converter.py --export-dir /path/to/round3/export \
+    --out /path/to/round3/chat --tokenizer "$MODEL_TOKENIZER" --seq-limit 8192
+python3 harness/test_bare_parity.py --sft-chat /path/to/round3/chat \
+    --short-context eval/contexts/short.md --tokenizer "$MODEL_TOKENIZER"
+```
+
+Use these four converter outputs as the starting mix.
+
+| File | Samples | Rendered tokens |
+| --- | ---: | ---: |
+| `one-shot-eval-protocol-bare.jsonl` | 265 | 187,945 |
+| `one-shot-verdict-protocol-bare.jsonl` | 12 | 7,867 |
+| `worker-multiturn.jsonl` | 61 | 193,742 |
+| `workflow-implementation.jsonl` | 3 | 2,417 |
+| Total | 341 | 391,971 |
+
+Render with `enable_thinking=False` and preserve the assistant-only per-message
+`loss_mask`. Tool arguments are objects in converter output for the Qwen
+template. Normalize at the API boundary if the API expects argument strings.
+The total includes tool outputs and context and is therefore larger than the
+supervised token count. The longest sample is 5,446 tokens, with 1,393 for BARE.
+
+The 184 active language drills represent variants of 23 families. Some suites
+exercise validation without exercising the port, service or event named by the
+ticket. The 14 inbound HTTP and DTO examples have model-check evidence only.
+The six new warm traces cover an observed failed check, isolated overlay edit,
+affected scenarios, publishing and saved-state verification. Their transcripts
+come from Vernac MCP. The client writes the checked patch to disk before the
+saved-state check. Production Axiomant completion still uses the converter's
+separate opt-in path and requires the native `submit-verdict` schema.
+
+Acceptance tickets stay frozen and outside training and checkpoint selection.
+For final acceptance, keep the same Axiomant serving configuration and compare
+paired ticket results, compile rate for implementation and repair, and
+end-to-end pass rate. Dev loss measures checkpoint fit.

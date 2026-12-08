@@ -106,8 +106,14 @@ def convert_run(r, failures):
             call_id = f"call_{next_call:04d}"
             next_call += 1
             args = step.get("args") or {}
-            if not isinstance(args, str):
-                args = json.dumps(args)
+            if isinstance(args, str):
+                try:
+                    args = json.loads(args)
+                except json.JSONDecodeError:
+                    args = None
+            if not isinstance(args, dict):
+                failures.append((r.get("run_id"), f"tool arguments for {name} must be a JSON object"))
+                return None
             messages[-1]["tool_calls"].append({
                 "id": call_id, "type": "function",
                 "function": {"name": name, "arguments": args}})
@@ -161,7 +167,7 @@ def with_terminal_verdict(sample, record, tool):
     messages.append({
         "role": "assistant", "content": "",
         "tool_calls": [{"id": "call_submit_verdict", "type": "function",
-                        "function": {"name": name, "arguments": json.dumps(args)}}],
+                        "function": {"name": name, "arguments": args}}],
     })
     return {
         **sample, "id": sample["id"] + "-with-verdict",
@@ -215,6 +221,8 @@ def main():
     ap.add_argument("--corpus", default=str(ROOT))
     ap.add_argument("--export-dir", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--tokenizer", help="Local tokenizer or model ID for strict Qwen chat rendering")
+    ap.add_argument("--seq-limit", type=int, default=8192)
     ap.add_argument("--submit-verdict-tool", type=pathlib.Path,
                     help="Native submit-verdict tool definition exported from the Axiomant role")
     args = ap.parse_args()
@@ -248,10 +256,11 @@ def main():
     tok = None
     try:
         from transformers import AutoTokenizer
-        tok = AutoTokenizer.from_pretrained("Qwen/Qwen4-35B-A3B")
+        tok = AutoTokenizer.from_pretrained(args.tokenizer or "Qwen/Qwen4-35B-A3B")
         approx = False
     except Exception:
-        pass
+        if args.tokenizer:
+            raise
 
     report = {"tokenizer": "qwen4-35b-a3b" if tok else "chars/4 heuristic",
               "approx_tokens": approx, "groups": {}, "failures": failures}
@@ -259,9 +268,17 @@ def main():
     token_totals = {}
     for g, samples in sorted(groups.items()):
         g_tokens = 0
+        max_tokens = 0
         for s in samples:
             if tok:
-                n = len(tok.apply_chat_template(s["messages"], tools=s["tools"] or None, tokenize=True))
+                rendered = tok.apply_chat_template(
+                    s["messages"], tools=s["tools"] or None, tokenize=False,
+                    enable_thinking=False, add_generation_prompt=False,
+                )
+                n = len(tok(rendered, add_special_tokens=False)["input_ids"])
+                if args.tokenizer and n >= args.seq_limit:
+                    ap.error(f'{s["id"]} renders to {n} tokens (limit {args.seq_limit})')
+                max_tokens = max(max_tokens, n)
                 g_tokens += n
             else:
                 blob = json.dumps(s)
@@ -275,7 +292,8 @@ def main():
         report["groups"][g] = {"samples": len(samples),
                                "messages": sum(len(s["messages"]) for s in samples),
                                "train_messages": sum(sum(s["loss_mask"]) for s in samples),
-                               "tokens": g_tokens}
+                               "tokens": g_tokens,
+                               "max_tokens": max_tokens if tok else None}
     for g, info in report["groups"].items():
         info["token_share"] = round(info["tokens"] / total, 4) if total else 0.0
     report["total_tokens"] = total

@@ -1,7 +1,7 @@
 # Language-coverage drill corpus (langcover, 2026-12-08)
 
-187 BARE (short-context) exercise drills covering the full Vernac 1.0.0
-language surface, generated programmatically and daemon-verified in bulk.
+187 BARE (short-context) exercise drills covering 23 Vernac 1.0.0
+language families, generated programmatically and daemon-verified in bulk.
 
 ## Motivation
 
@@ -14,12 +14,12 @@ events/listeners, services, collections, multi-file models).
 
 ## Construction
 
-- 23 families, 5-10 drills each, across 27 new domains disjoint from all
-  previous training and eval namespaces (harbor, vineyard, apiary, tram,
+- 23 families, 5-10 drills each, across 27 example domains (harbor, vineyard, apiary, tram,
   planetarium, greenhouse, observatory, archery, quarry, meadery,
   bellfoundry, terrarium, windfarm, hatchery, curling, marina, printshop,
   toymaker, sauna, glacier, rodeo, pigeon, allotment, bookmobile, forge,
-  carnival, fernery).
+  carnival, fernery). Three drills under the held-out namespace
+  `harbor.mooring` are retained with `sft_export=false`.
 - Every construct template was probed against the live Vernac 1.0.0
   ScenarioCli before mass generation; the probe workspaces are reproduced
   by the scripts in scripts/ (lcprobe* staged manually, lcprobe2/3 included).
@@ -33,7 +33,7 @@ Per family, all drills were placed in one workspace (disjoint namespaces)
 and verified with the Vernac 1.0.0 ScenarioCli daemon (docker
 eclipse-temurin:25-jdk, domain profile):
 - model check: valid for all 23 families (see evidence-langcover/*.check.json)
-- scenario test: 348 scenarios across the 21 testable families, all PASSED
+- scenario test: 374 scenario outcomes across 173 drills in 21 testable families, all PASSED
   (see evidence-langcover/*.test.json)
 - dto-patch-mapping and http-inbound-adapter are check-only families: their
   adapters declare Spring MVC wiring that the domain-profile test compile
@@ -43,9 +43,9 @@ eclipse-temurin:25-jdk, domain profile):
 
 - evidence-langcover/&lt;family&gt;.check.json / .test.json - daemon outputs
 - manifest.json - drill inventory (families, files, scenario ids)
-- sft-report.json - SFT converter gate report (187 samples, 0 failures)
+- sft-report.json - historical generation report
 - scripts/ - the exact generator used (lc_domains.py, gen_langcover*.py,
-  lc_stamp.py); rerunning gen_langcover.py reproduces all record files
+  lc_stamp.py); these predate the post-generation evidence and quarantine edits
 
 ## Notes
 

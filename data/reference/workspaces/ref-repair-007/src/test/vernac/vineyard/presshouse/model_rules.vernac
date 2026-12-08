@@ -1,0 +1,7 @@
+namespace vineyard.presshouse;
+
+suite PressRunUcRules {
+    scenario rejectsBlankLotStamp {
+        expect LotStamp(" ") is invalid;
+    }
+}

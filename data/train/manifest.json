@@ -1,5 +1,5 @@
 {
-  "version": "2.29.0-langcover",
+  "version": "2.30.0-verified-round3",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -132,6 +132,10 @@
       "date": "2026-12-08",
       "commit": "07a31fa0",
       "note": "langcover corpus: 187 drills in 23 language-surface families (27 new disjoint domains, BARE composition system=short.md + user=ticket, answer={\"files\":{...}}) covering aggregate contained entities with list clause, aggregate invariants on modify, optional fields, state machines, declarative repository searches, optional singleton repositories, offset/cursor pagination, native execute usecases, compound results, service operations, recorded events with listeners, port/adapter configuration, dto patch mapping (check-only), REST outbound adapters, HTTP inbound adapter (check-only, Spring profile), unique id references, value list/set collections, multi-file namespaces, value ranges/shapes/decimals/behavior keyword methods. All 23 families check VALID against the real daemon; 21 testable families 348 scenarios ALL PASSED (dto-patch-mapping and http-inbound-adapter check-only because inbound HTTP requires Spring and breaks domain-profile test compilation). Evidence: data/evidence/langcover-2026-12-08/evidence-langcover/ (44 daemon captures), generator scripts in data/evidence/langcover-2026-12-08/scripts/. Per-family drill counts: {\"aggregate-contained-entity\":10,\"aggregate-invariant-modify\":10,\"aggregate-optional-field\":10,\"aggregate-state-machine\":10,\"repository-declarative-search\":10,\"repository-optional-singleton\":8,\"repository-offset-cursor-pagination\":8,\"usecase-native-execute\":10,\"usecase-compound-result\":6,\"service-operation\":6,\"event-port-listener\":6,\"port-adapter-configuration\":6,\"dto-patch-mapping\":6,\"rest-outbound-adapter\":6,\"http-inbound-adapter\":8,\"unique-id-references-global\":6,\"value-list-set-collections\":6,\"multi-file-same-namespace\":5,\"value-blank-string-range\":10,\"value-named-int-range\":10,\"value-string-shape\":10,\"value-decimal-behavior\":10,\"value-behavior-keyword-method\":10}"
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Round 3 preflight: repaired short prompt composition; scoped verifier evidence; excluded explicit acceptance namespace collisions, including existing records; added compiler repair drills and real warm-daemon traces; fixed Qwen tool argument rendering."
     }
   ],
   "composition": {
@@ -140,7 +144,7 @@
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 469,
+      "total": 485,
       "eval_protocol": 49,
       "verification_calibration": 13,
       "eval_protocol_bare": 49,
@@ -148,7 +152,8 @@
       "errorclass_bare": 17,
       "workflow_implementation": 3,
       "workflow_plan": 9,
-      "langcover": 187
+      "langcover": 187,
+      "compiler_repair_bare": 16
     },
     "worker_runs": {
       "verification": 16,
@@ -161,7 +166,7 @@
       "warm_daemon": "ref-warm-001",
       "correction_loop": "ref-fix-001",
       "flyway_upgrade": "ref-mig-001",
-      "total": 29,
+      "total": 35,
       "incremental_bound_change": "ref-inc-001",
       "batch3_change_traces": "ref-nat-001 (freight container margin), ref-nat-002 (library loan renewal counter), ref-nat-003 (invoice single-line limit), ref-nat-004 (parcel ubiquitous-language rename), ref-nat-005 (permit lifecycle state), ref-nat-006 (greenhouse cold-range extension), ref-nat-007 (rental reserved serial bound), ref-nat-008 (farm staple price cap), ref-mvc-001 (coop task board view component extraction), ref-mvc-002 (vineyard cellar additive fallback view), ref-mvc-003 (observatory visit board restyle), ref-mvc-004 (harbor mooring component restructure with pagination move), ref-mvc-005 (railway departure board platform number, combined domain+view+suite), ref-ev-001 (fleet refuel event payload with suite realignment), ref-ev-002 (press dispatch deferred archive listener with status extension), ref-ev-003 (bakery order compile-failure diagnose repair with deferred listener), ref-fixture-001 (ferry passage suite fixtures with maven-verified execution), ref-fixture-002 (harbor toll fixture bean repair with maven-caught failure)",
       "model_discovery": [
@@ -190,7 +195,8 @@
     "eval_protocol_drills": "49/49 one-shot eval-protocol records carry the real_verification of their daemon-verified source exercises verbatim; no new vernac content was authored. 13/13 verdict records were live-verified on 2026-12-07 (6 valid: check valid + all scenarios PASSED; 7 invalid: check fails with the captured diagnostic, embedded per record).",
     "model_discovery": "Three real single-session ScenarioCli MCP traces: list_symbols, incoming find_relationships, overlay regression red and green, saved verification. All six affected scenarios passed.",
     "workflow_implementation": "Three independently replayed fixtures: generated schema with full PostgreSQL/Flyway upgrade and schema-check, generated inbound HTTP controller with three MockMvc requests, module descriptor publication and provider-binding generation.",
-    "raw_eval_followup": "Four new BARE implementation drills, nine passing ScenarioCli scenarios. Coverage: aggregate identity, mutable enum state and native behavior, optional-parameter guards and absent-field searches. Frozen acceptance tickets were not used as source files."
+    "raw_eval_followup": "Four new BARE implementation drills, nine passing ScenarioCli scenarios. Coverage: aggregate identity, mutable enum state and native behavior, optional-parameter guards and absent-field searches. Frozen acceptance tickets were not used as source files.",
+    "round3": "187 language coverage checks passed; 374 per-record scenario outcomes passed across 173 language coverage drills. 14 drills are model-check only. 16 compiler repairs have real red/green checks and 36 passing scenarios; six also have warm MCP replays."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -205,27 +211,30 @@
       "wr-tr-0030"
     ],
     "exclusion_reason": "persistence-upgrade runs: the ticketed model change was never applied in the run; the embedded outputs verify only the unmodified seed solution (corpus review 2026-12-06, finding 1). They stay in the corpus marked sft_export=false / execution=unverified_change for transparency.",
-    "approved_reference_runs": 29,
+    "approved_reference_runs": 34,
     "gate": "harness/export_sft.py v2 (task-kind aware): blocks change tickets without a recorded in-session edit and without before/after acceptance; verification/diagnosis/escalation runs must contain no edit steps; full-Flyway tickets require flyway_verified evidence. Regression test harness/test_export_gate.py proves the pre-review wr-tr-0001 (change ticket, pre-staged) is rejected.",
     "exported_by_task_kind": {
-      "verification": 16,
       "diagnosis": 9,
+      "verification": 16,
       "escalation": 2,
-      "change": 29
+      "change": 34
     },
     "exercises": {
-      "exported": 220,
-      "blocked": 62,
+      "exported": 417,
+      "blocked": 68,
       "by_kind": {
-        "classic-exercise": 58,
+        "one-shot-eval-protocol-bare": 265,
         "not_applicable-decision-drill": 71,
-        "one-shot-eval-protocol-bare": 66,
-        "one-shot-verdict-protocol-bare": 13,
+        "classic-exercise": 57,
+        "one-shot-verdict-protocol-bare": 12,
         "workflow-implementation": 3,
         "workflow-plan": 9
       },
       "gate": "harness/export_sft.py v3: exercises need verified execution + verification_note + real_verification (or an explicit not_applicable decision-drill note); one-shot answers must parse and match the embedded capture"
-    }
+    },
+    "excluded_reference_runs": [
+      "ref-mvc-004"
+    ]
   },
   "honesty_gate": "passed (re-audited 2026-12-06): no synthetic tool outputs; every tool_result is a captured CLI output or an explicitly marked human-side escalation response; no run claims edits it did not record; change tickets without recorded edits and insufficiently verified runs are excluded from the SFT export",
   "multi_read_turns": "every worker run batches its read operations (describe_symbol x2) in a single turn, mirroring the Axiomant multi-read guidance",

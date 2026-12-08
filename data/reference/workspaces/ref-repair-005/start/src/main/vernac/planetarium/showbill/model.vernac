@@ -1,0 +1,35 @@
+namespace planetarium.showbill;
+
+id ShowReelId;
+
+id SkySegmentId;
+
+value ShowCode(String) validates {
+    require !(self string isBlank) else BlankShowCode.
+};
+
+value RuntimeMinutes(int) validates {
+    require (self intValue >= 5) else ShowTooShort.
+    require (self intValue <= 240) else ShowTooLong.
+};
+
+entity SkySegment(SkySegmentId id, mut RuntimeMinutes starCount) behavior {
+    modify void changeRuntimeMinutes(RuntimeMinutes newValue) vernac {
+        self starCount = newValue.
+    }
+} list SkySegments;
+
+aggregate ShowReel[ShowReelId](ShowCode label, mut SkySegments skySegments)
+    validates {
+        require (self skySegments sumBy: [item | item starCount intValue]) <= 240 else StarBudgetExceeded.
+    }
+    behavior {
+        modify void addSkySegment(SkySegment item) vernac {
+            self skySegments = self skySegments plus: item.
+        }
+        modify void changeSkySegmentRuntimeMinutes(SkySegmentId itemId, RuntimeMinutes newValue) {
+            let found = self skySegments by: itemId.
+            let item = found orReject: SegmentMissing.
+            item changeRuntimeMinutes: newValue.
+        }
+    } list ShowReels;

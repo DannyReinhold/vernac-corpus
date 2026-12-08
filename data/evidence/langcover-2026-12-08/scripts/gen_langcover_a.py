@@ -14,7 +14,7 @@ Outputs:
 import json, pathlib
 from lc_domains import DOMAINS
 
-SHORT = pathlib.Path('/w/vc-eval/staging/contexts/short.md').read_text(encoding='utf-8')
+SHORT = pathlib.Path('/w/vc-eval/staging/contexts/short.md').read_text(encoding='utf-8').strip()
 OUT = pathlib.Path('/w/vc-check/lcgen')
 
 def pick(offset, n):

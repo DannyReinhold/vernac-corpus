@@ -77,6 +77,20 @@ def main() -> int:
     ok &= check("explicit change kind without edit also blocked", not good,
                 "; ".join(reasons))
 
+    exercises = {record["id"]: record for record in gate.load_exercises()}
+    overlap = dict(exercises["exercise-lc-agg-001"], sft_export=True)
+    good, reasons = gate.exercise_exportable(overlap)
+    ok &= check("acceptance namespace blocked even when explicitly enabled",
+                not good and any("harbor.mooring" in reason for reason in reasons),
+                "; ".join(reasons))
+    repair = exercises["exercise-repair-001"]
+    good, reasons = gate.exercise_exportable(repair)
+    ok &= check("verified repair exported", good, "; ".join(reasons))
+    repair["real_verification"] = dict(repair["real_verification"], start_check={})
+    good, reasons = gate.exercise_exportable(repair)
+    ok &= check("repair without failing start blocked", not good, "; ".join(reasons))
+    expect("real warm compiler repair exported", "ref-repair-001", True)
+
     print("ALL PASS" if ok else "FAILURES PRESENT")
     return 0 if ok else 1
 

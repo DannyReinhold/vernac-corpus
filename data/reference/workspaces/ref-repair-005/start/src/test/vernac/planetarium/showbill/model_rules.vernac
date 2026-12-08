@@ -1,0 +1,24 @@
+namespace planetarium.showbill;
+
+suite ShowReelRules {
+    scenario rejectsUnknownSkySegment {
+        given a = ShowReel(ShowCode("A"), SkySegments());
+        given item = SkySegment(RuntimeMinutes(6));
+        given other = SkySegment(RuntimeMinutes(8));
+        when a.addSkySegment(item);
+        when a.changeSkySegmentRuntimeMinutes(other.id, RuntimeMinutes(8)) rejects SegmentMissing;
+        expect item.starCount equals RuntimeMinutes(6);
+    }
+
+    scenario changesKnownSkySegment {
+        given a = ShowReel(ShowCode("A"), SkySegments());
+        given item = SkySegment(RuntimeMinutes(6));
+        when a.addSkySegment(item);
+        when a.changeSkySegmentRuntimeMinutes(item.id, RuntimeMinutes(8));
+        expect item.starCount equals RuntimeMinutes(8);
+    }
+
+    scenario rejectsBlankShowCode {
+        expect ShowCode(" ") is invalid;
+    }
+}
