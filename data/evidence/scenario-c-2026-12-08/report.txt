@@ -1,0 +1,24 @@
+ARM ft-short tickets: 50 pass: 1
+ARM ft-full tickets: 50 pass: 5
+ARM base-full tickets: 50 pass: 11
+ARM base-short tickets: 50 pass: 2
+ARM ft-short-raw tickets: 37 pass: 0
+ARM ft-full-raw tickets: 0 pass: 0
+ARM base-short-raw tickets: 50 pass: 2
+ARM base-full-raw tickets: 23 pass: 7
+
+COMPILE ft-short 0/45
+COMPILE ft-full 2/45
+COMPILE base-full 11/45
+COMPILE base-short 0/45
+COMPILE ft-short-raw 0/37
+COMPILE base-short-raw 0/45
+COMPILE base-full-raw 7/23
+
+PAIR ft-full vs base-full | won: 5 ['ev-acc-005', 'ev-acc-045', 'ev-acc-046', 'ev-acc-047', 'ev-acc-048'] | lost: 11 ['ev-acc-001', 'ev-acc-002', 'ev-acc-003', 'ev-acc-004', 'ev-acc-006', 'ev-acc-007', 'ev-acc-008', 'ev-acc-042', 'ev-acc-043', 'ev-acc-049', 'ev-acc-050']
+PAIR ft-short vs base-short | won: 0 [] | lost: 1 ['ev-acc-050']
+
+RAW-ERROR-CLASSES ft-short-raw
+RAW-ERROR-CLASSES base-short-raw
+RAW-ERROR-CLASSES base-full-raw
+REPORT_DONE

@@ -1,0 +1,46 @@
+ft-short tickets: 50 summary: {'config': 'qwen4-ft-short', 'tickets': 50, 'passed': 1, 'failed': 49}
+base-full tickets: 50 summary: {'config': 'qwen4-base-full', 'tickets': 50, 'passed': 11, 'failed': 39}
+base-short tickets: 50 summary: {'config': 'qwen4-base-short', 'tickets': 50, 'passed': 2, 'failed': 48}
+ft-full tickets: 50 summary: {'config': 'qwen4-ft-full', 'tickets': 50, 'passed': 5, 'failed': 45}
+
+ARM ft-short pass 1 / 50 compile-rate(impl+repair): 0/45
+ARM base-full pass 11 / 50 compile-rate(impl+repair): 11/45
+ARM base-short pass 2 / 50 compile-rate(impl+repair): 0/45
+ARM ft-full pass 5 / 50 compile-rate(impl+repair): 2/45
+
+PAIR ft-full vs base-full
+ won: ['ev-acc-005', 'ev-acc-045', 'ev-acc-046', 'ev-acc-047', 'ev-acc-048']
+ lost: ['ev-acc-001', 'ev-acc-002', 'ev-acc-003', 'ev-acc-004', 'ev-acc-006', 'ev-acc-007', 'ev-acc-008', 'ev-acc-042', 'ev-acc-043', 'ev-acc-049', 'ev-acc-050']
+ same: 34
+
+PAIR ft-short vs base-short
+ won: []
+ lost: ['ev-acc-050']
+ same: 49
+
+DIAG-GROUPS ft-short
+   29  mismatched-input                         e.g. ev-acc-002
+   15  extraneous-input                         e.g. ev-acc-001
+    4  no-diagnostic                            e.g. ev-acc-046
+    1  missing                                  e.g. ev-acc-009
+DIAG-GROUPS base-full
+   13  other                                    e.g. ev-acc-011
+    7  no-diagnostic                            e.g. ev-acc-010
+    6  extraneous-input                         e.g. ev-acc-005
+    6  mismatched-input                         e.g. ev-acc-012
+    4  missing                                  e.g. ev-acc-031
+    2  unknown-symbol                           e.g. ev-acc-018
+    1  no-viable-alt                            e.g. ev-acc-019
+DIAG-GROUPS base-short
+   23  mismatched-input                         e.g. ev-acc-001
+    9  extraneous-input                         e.g. ev-acc-009
+    8  missing                                  e.g. ev-acc-004
+    5  no-diagnostic                            e.g. ev-acc-032
+    3  no-viable-alt                            e.g. ev-acc-031
+DIAG-GROUPS ft-full
+   12  other                                    e.g. ev-acc-011
+    9  mismatched-input                         e.g. ev-acc-020
+    8  unknown-symbol                           e.g. ev-acc-001
+    7  extraneous-input                         e.g. ev-acc-008
+    5  no-diagnostic                            e.g. ev-acc-006
+    4  missing                                  e.g. ev-acc-029

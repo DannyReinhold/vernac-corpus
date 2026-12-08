@@ -1,0 +1,56 @@
+ev-acc-001 pass 
+ev-acc-002 pass 
+ev-acc-003 pass 
+ev-acc-004 pass 
+ev-acc-005 fail daemon check failed
+ev-acc-006 pass 
+ev-acc-007 pass 
+ev-acc-008 pass 
+ev-acc-009 fail daemon check failed
+live_answer: error on attempt 1/5: endpoint returned empty content (choices[0].message.content is null); sleeping 5s
+ev-acc-010 fail daemon check failed
+ev-acc-011 fail daemon check failed
+ev-acc-012 fail daemon check failed
+ev-acc-013 fail daemon check failed
+ev-acc-014 fail daemon check failed
+ev-acc-015 fail daemon check failed
+ev-acc-016 fail daemon check failed
+ev-acc-017 fail daemon check failed
+ev-acc-018 fail daemon check failed
+ev-acc-019 fail daemon check failed
+ev-acc-020 fail daemon check failed
+ev-acc-021 fail daemon check failed
+ev-acc-022 fail daemon check failed
+ev-acc-023 fail daemon check failed
+live_answer: error on attempt 1/5: endpoint returned empty content (choices[0].message.content is null); sleeping 5s
+ev-acc-024 fail daemon check failed
+ev-acc-025 fail daemon check failed
+ev-acc-026 fail daemon check failed
+live_answer: error on attempt 1/5: endpoint returned empty content (choices[0].message.content is null); sleeping 5s
+ev-acc-027 fail daemon check failed
+live_answer: error on attempt 1/5: endpoint returned empty content (choices[0].message.content is null); sleeping 5s
+ev-acc-028 fail daemon check failed
+ev-acc-029 fail daemon test failed
+ev-acc-030 fail daemon check failed
+ev-acc-031 fail daemon check failed
+ev-acc-032 fail daemon test failed
+ev-acc-033 fail daemon check failed
+ev-acc-034 fail daemon check failed
+ev-acc-035 fail daemon check failed
+ev-acc-036 fail daemon check failed
+ev-acc-037 fail daemon check failed
+ev-acc-038 fail daemon check failed
+ev-acc-039 fail daemon check failed
+ev-acc-040 fail daemon check failed
+ev-acc-041 fail daemon check failed
+ev-acc-042 pass 
+ev-acc-043 pass 
+ev-acc-044 fail daemon check failed
+ev-acc-045 fail daemon check failed
+ev-acc-046 fail 
+ev-acc-047 fail 
+ev-acc-048 fail 
+ev-acc-049 pass 
+ev-acc-050 pass 
+{"config": "qwen4-base-full", "tickets": 50, "passed": 11, "failed": 39}
+DONE_FULL

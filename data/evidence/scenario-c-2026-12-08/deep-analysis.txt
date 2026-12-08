@@ -1,0 +1,48 @@
+====================================================================================================
+ARM qwen4-ft-short-raw | graded tickets: 37 | raw files: 37
+  grades(raw run): {'fail': 37}
+  protocol: {'ok': 37}
+  raw answer len: avg 1274, max 1964
+  constructs: {'ns_main_yes': 37, 'ns_rules_yes': 37, 'value_brace': 18, 'wraps': 2, 'enum_kw': 10, 'enum_ok': 1}
+  first-error lines (daemon line -> model source):
+    ev-acc-001 L3: value PatronName {
+    ev-acc-002 L3: value SeatLabel wraps string {
+    ev-acc-003 L3: value LockerCode {
+    ev-acc-004 L3: value TicketCode {
+    ev-acc-005 L3: aggregate Rehearsal {
+    ev-acc-006 L5: enum AnthemStatus {
+    ev-acc-007 L3: aggregate CiderBatch(BatchId id) {
+    ev-acc-008 L3: aggregate PlanetariumShow {
+
+ARM qwen4-ft-full-raw raw dir missing
+ARM qwen4-base-short-raw | graded tickets: 50 | raw files: 50
+  grades(raw run): {'fail': 48, 'pass': 2}
+  protocol: {'ok': 50}
+  raw answer len: avg 2553, max 5882
+  constructs: {'ns_main_no': 45, 'ns_rules_no': 45, 'wraps': 4, 'enum_kw': 8, 'value_brace': 5}
+  first-error lines (daemon line -> model source):
+    ev-acc-001 L5: bounded context Patrons {
+    ev-acc-002 L6: bounded context SeatingPlan {
+    ev-acc-003 L9: bounded context DepotLockerWall {
+    ev-acc-004 L6: bounded context TicketOffice {
+    ev-acc-005 L4: context studio.rehearsal {
+    ev-acc-006 L3: context Rehearsal {
+    ev-acc-007 L9: bounded context orchard.cider {
+    ev-acc-008 L6: context PlanetariumShows {
+
+ARM qwen4-base-full-raw | graded tickets: 23 | raw files: 23
+  grades(raw run): {'pass': 7, 'fail': 16}
+  protocol: {'ok': 23}
+  raw answer len: avg 1450, max 2750
+  constructs: {'ns_main_yes': 23, 'ns_rules_yes': 23, 'value_ok': 36, 'enum_ok': 10}
+  first-error lines (daemon line -> model source):
+    ev-acc-005 L5: value PieceTitle(String) validates {
+    ev-acc-007 L5: value CiderLabel(String) validates {
+    ev-acc-009 L11: modify void declareLoad(Tons load) {
+    ev-acc-011 L7: require (self minutes <= 600) else ExceedsLimit.
+    ev-acc-012 L7: require (self count <= 50) else CrewTooLarge.
+    ev-acc-013 L37: find Tours longerThan(DaysKm? minimum) where distance > :minimum when minimum is present order by distance desc;
+    ev-acc-014 L21: require (self stops > StopsCount(0)) else NonPositiveStopsCount.
+    ev-acc-015 L28: find Stages moreRowsThan(CapacityRows? minRows) where minRows is absent or capacityRows > :minRows order by name;
+
+DEEP_RAW_DONE
