@@ -1,0 +1,2361 @@
+{
+ "value-blank-string-range": {
+  "count": 10,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-vb-001",
+    "files": [
+     "src/main/vernac/harbor/mooring/model.vernac",
+     "src/test/vernac/harbor/mooring/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBerthCode",
+     "rejectsLowTonnage",
+     "rejectsHighTonnage",
+     "acceptsTonnage"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vb-002",
+    "files": [
+     "src/main/vernac/vineyard/presshouse/model.vernac",
+     "src/test/vernac/vineyard/presshouse/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankLotStamp",
+     "rejectsLowMustLiters",
+     "rejectsHighMustLiters",
+     "acceptsMustLiters"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vb-003",
+    "files": [
+     "src/main/vernac/apiary/hivetending/model.vernac",
+     "src/test/vernac/apiary/hivetending/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankHiveTag",
+     "rejectsLowFrameCount",
+     "rejectsHighFrameCount",
+     "acceptsFrameCount"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vb-004",
+    "files": [
+     "src/main/vernac/tram/depot/model.vernac",
+     "src/test/vernac/tram/depot/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankLineBadge",
+     "rejectsLowSeatCount",
+     "rejectsHighSeatCount",
+     "acceptsSeatCount"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vb-005",
+    "files": [
+     "src/main/vernac/planetarium/showbill/model.vernac",
+     "src/test/vernac/planetarium/showbill/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankShowCode",
+     "rejectsLowRuntimeMinutes",
+     "rejectsHighRuntimeMinutes",
+     "acceptsRuntimeMinutes"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vb-006",
+    "files": [
+     "src/main/vernac/greenhouse/germination/model.vernac",
+     "src/test/vernac/greenhouse/germination/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankTrayLabel",
+     "rejectsLowSeedCount",
+     "rejectsHighSeedCount",
+     "acceptsSeedCount"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vb-007",
+    "files": [
+     "src/main/vernac/observatory/nightlog/model.vernac",
+     "src/test/vernac/observatory/nightlog/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankSessionMark",
+     "rejectsLowExposureSecs",
+     "rejectsHighExposureSecs",
+     "acceptsExposureSecs"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vb-008",
+    "files": [
+     "src/main/vernac/archery/rangebook/model.vernac",
+     "src/test/vernac/archery/rangebook/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankLaneTag",
+     "rejectsLowArrowCount",
+     "rejectsHighArrowCount",
+     "acceptsArrowCount"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vb-009",
+    "files": [
+     "src/main/vernac/quarry/blasting/model.vernac",
+     "src/test/vernac/quarry/blasting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBlastPermit",
+     "rejectsLowChargeKg",
+     "rejectsHighChargeKg",
+     "acceptsChargeKg"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vb-010",
+    "files": [
+     "src/main/vernac/meadery/cellar/model.vernac",
+     "src/test/vernac/meadery/cellar/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBatchInsignia",
+     "rejectsLowHoneyKg",
+     "rejectsHighHoneyKg",
+     "acceptsHoneyKg"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "value-named-int-range": {
+  "count": 10,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-vr-001",
+    "files": [
+     "src/main/vernac/tram/depot/model.vernac",
+     "src/test/vernac/tram/depot/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBelowServiceKm",
+     "rejectsAboveServiceKm",
+     "rejectsBlankLineBadge",
+     "acceptsServiceKm"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vr-002",
+    "files": [
+     "src/main/vernac/planetarium/showbill/model.vernac",
+     "src/test/vernac/planetarium/showbill/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBelowDomeTilt",
+     "rejectsAboveDomeTilt",
+     "rejectsBlankShowCode",
+     "acceptsDomeTilt"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vr-003",
+    "files": [
+     "src/main/vernac/greenhouse/germination/model.vernac",
+     "src/test/vernac/greenhouse/germination/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBelowBedTemp",
+     "rejectsAboveBedTemp",
+     "rejectsBlankTrayLabel",
+     "acceptsBedTemp"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vr-004",
+    "files": [
+     "src/main/vernac/observatory/nightlog/model.vernac",
+     "src/test/vernac/observatory/nightlog/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBelowMirrorTemp",
+     "rejectsAboveMirrorTemp",
+     "rejectsBlankSessionMark",
+     "acceptsMirrorTemp"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vr-005",
+    "files": [
+     "src/main/vernac/archery/rangebook/model.vernac",
+     "src/test/vernac/archery/rangebook/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBelowTargetDist",
+     "rejectsAboveTargetDist",
+     "rejectsBlankLaneTag",
+     "acceptsTargetDist"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vr-006",
+    "files": [
+     "src/main/vernac/quarry/blasting/model.vernac",
+     "src/test/vernac/quarry/blasting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBelowBenchHeight",
+     "rejectsAboveBenchHeight",
+     "rejectsBlankBlastPermit",
+     "acceptsBenchHeight"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vr-007",
+    "files": [
+     "src/main/vernac/meadery/cellar/model.vernac",
+     "src/test/vernac/meadery/cellar/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBelowMustGravity",
+     "rejectsAboveMustGravity",
+     "rejectsBlankBatchInsignia",
+     "acceptsMustGravity"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vr-008",
+    "files": [
+     "src/main/vernac/bellfoundry/tuning/model.vernac",
+     "src/test/vernac/bellfoundry/tuning/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBelowHumFreq",
+     "rejectsAboveHumFreq",
+     "rejectsBlankBellSerial",
+     "acceptsHumFreq"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vr-009",
+    "files": [
+     "src/main/vernac/terrarium/misting/model.vernac",
+     "src/test/vernac/terrarium/misting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBelowHumidityPct",
+     "rejectsAboveHumidityPct",
+     "rejectsBlankVivLabel",
+     "acceptsHumidityPct"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vr-010",
+    "files": [
+     "src/main/vernac/windfarm/balancing/model.vernac",
+     "src/test/vernac/windfarm/balancing/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBelowYawAngle",
+     "rejectsAboveYawAngle",
+     "rejectsBlankTurbineMark",
+     "acceptsYawAngle"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "value-string-shape": {
+  "count": 10,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-vs-001",
+    "files": [
+     "src/main/vernac/archery/rangebook/model.vernac",
+     "src/test/vernac/archery/rangebook/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsShort",
+     "rejectsBadPrefix",
+     "rejectsBadPattern",
+     "acceptsKey"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vs-002",
+    "files": [
+     "src/main/vernac/quarry/blasting/model.vernac",
+     "src/test/vernac/quarry/blasting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsShort",
+     "rejectsBadPrefix",
+     "rejectsBadPattern",
+     "acceptsKey"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vs-003",
+    "files": [
+     "src/main/vernac/meadery/cellar/model.vernac",
+     "src/test/vernac/meadery/cellar/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsShort",
+     "rejectsBadPrefix",
+     "rejectsBadPattern",
+     "acceptsKey"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vs-004",
+    "files": [
+     "src/main/vernac/bellfoundry/tuning/model.vernac",
+     "src/test/vernac/bellfoundry/tuning/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsShort",
+     "rejectsBadPrefix",
+     "rejectsBadPattern",
+     "acceptsKey"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vs-005",
+    "files": [
+     "src/main/vernac/terrarium/misting/model.vernac",
+     "src/test/vernac/terrarium/misting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsShort",
+     "rejectsBadPrefix",
+     "rejectsBadPattern",
+     "acceptsKey"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vs-006",
+    "files": [
+     "src/main/vernac/windfarm/balancing/model.vernac",
+     "src/test/vernac/windfarm/balancing/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsShort",
+     "rejectsBadPrefix",
+     "rejectsBadPattern",
+     "acceptsKey"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vs-007",
+    "files": [
+     "src/main/vernac/hatchery/incubation/model.vernac",
+     "src/test/vernac/hatchery/incubation/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsShort",
+     "rejectsBadPrefix",
+     "rejectsBadPattern",
+     "acceptsKey"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vs-008",
+    "files": [
+     "src/main/vernac/curling/sheetplan/model.vernac",
+     "src/test/vernac/curling/sheetplan/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsShort",
+     "rejectsBadPrefix",
+     "rejectsBadPattern",
+     "acceptsKey"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vs-009",
+    "files": [
+     "src/main/vernac/marina/drysail/model.vernac",
+     "src/test/vernac/marina/drysail/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsShort",
+     "rejectsBadPrefix",
+     "rejectsBadPattern",
+     "acceptsKey"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vs-010",
+    "files": [
+     "src/main/vernac/printshop/platen/model.vernac",
+     "src/test/vernac/printshop/platen/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsShort",
+     "rejectsBadPrefix",
+     "rejectsBadPattern",
+     "acceptsKey"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "value-decimal-behavior": {
+  "count": 10,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-vd-001",
+    "files": [
+     "src/main/vernac/terrarium/misting/model.vernac",
+     "src/test/vernac/terrarium/misting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsNonPositive",
+     "readsUnit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vd-002",
+    "files": [
+     "src/main/vernac/windfarm/balancing/model.vernac",
+     "src/test/vernac/windfarm/balancing/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsNonPositive",
+     "readsUnit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vd-003",
+    "files": [
+     "src/main/vernac/hatchery/incubation/model.vernac",
+     "src/test/vernac/hatchery/incubation/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsNonPositive",
+     "readsUnit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vd-004",
+    "files": [
+     "src/main/vernac/curling/sheetplan/model.vernac",
+     "src/test/vernac/curling/sheetplan/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsNonPositive",
+     "readsUnit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vd-005",
+    "files": [
+     "src/main/vernac/marina/drysail/model.vernac",
+     "src/test/vernac/marina/drysail/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsNonPositive",
+     "readsUnit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vd-006",
+    "files": [
+     "src/main/vernac/printshop/platen/model.vernac",
+     "src/test/vernac/printshop/platen/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsNonPositive",
+     "readsUnit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vd-007",
+    "files": [
+     "src/main/vernac/toymaker/workbench/model.vernac",
+     "src/test/vernac/toymaker/workbench/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsNonPositive",
+     "readsUnit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vd-008",
+    "files": [
+     "src/main/vernac/sauna/stoking/model.vernac",
+     "src/test/vernac/sauna/stoking/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsNonPositive",
+     "readsUnit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vd-009",
+    "files": [
+     "src/main/vernac/glacier/survey/model.vernac",
+     "src/test/vernac/glacier/survey/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsNonPositive",
+     "readsUnit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vd-010",
+    "files": [
+     "src/main/vernac/rodeo/entries/model.vernac",
+     "src/test/vernac/rodeo/entries/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsNonPositive",
+     "readsUnit"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "value-behavior-keyword-method": {
+  "count": 10,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-vbeh-001",
+    "files": [
+     "src/main/vernac/marina/drysail/model.vernac",
+     "src/test/vernac/marina/drysail/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsLow",
+     "readsFirst",
+     "readsSecond"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vbeh-002",
+    "files": [
+     "src/main/vernac/printshop/platen/model.vernac",
+     "src/test/vernac/printshop/platen/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsLow",
+     "readsFirst",
+     "readsSecond"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vbeh-003",
+    "files": [
+     "src/main/vernac/toymaker/workbench/model.vernac",
+     "src/test/vernac/toymaker/workbench/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsLow",
+     "readsFirst",
+     "readsSecond"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vbeh-004",
+    "files": [
+     "src/main/vernac/sauna/stoking/model.vernac",
+     "src/test/vernac/sauna/stoking/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsLow",
+     "readsFirst",
+     "readsSecond"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vbeh-005",
+    "files": [
+     "src/main/vernac/glacier/survey/model.vernac",
+     "src/test/vernac/glacier/survey/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsLow",
+     "readsFirst",
+     "readsSecond"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vbeh-006",
+    "files": [
+     "src/main/vernac/rodeo/entries/model.vernac",
+     "src/test/vernac/rodeo/entries/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsLow",
+     "readsFirst",
+     "readsSecond"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vbeh-007",
+    "files": [
+     "src/main/vernac/pigeon/loftbook/model.vernac",
+     "src/test/vernac/pigeon/loftbook/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsLow",
+     "readsFirst",
+     "readsSecond"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vbeh-008",
+    "files": [
+     "src/main/vernac/allotment/plots/model.vernac",
+     "src/test/vernac/allotment/plots/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsLow",
+     "readsFirst",
+     "readsSecond"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vbeh-009",
+    "files": [
+     "src/main/vernac/bookmobile/routing/model.vernac",
+     "src/test/vernac/bookmobile/routing/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsLow",
+     "readsFirst",
+     "readsSecond"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-vbeh-010",
+    "files": [
+     "src/main/vernac/forge/anvil/model.vernac",
+     "src/test/vernac/forge/anvil/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsLow",
+     "readsFirst",
+     "readsSecond"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "aggregate-state-machine": {
+  "count": 10,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-astate-001",
+    "files": [
+     "src/main/vernac/apiary/hivetending/model.vernac",
+     "src/test/vernac/apiary/hivetending/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "walksLifecycle"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-astate-002",
+    "files": [
+     "src/main/vernac/tram/depot/model.vernac",
+     "src/test/vernac/tram/depot/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "walksLifecycle"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-astate-003",
+    "files": [
+     "src/main/vernac/planetarium/showbill/model.vernac",
+     "src/test/vernac/planetarium/showbill/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "walksLifecycle"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-astate-004",
+    "files": [
+     "src/main/vernac/greenhouse/germination/model.vernac",
+     "src/test/vernac/greenhouse/germination/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "walksLifecycle"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-astate-005",
+    "files": [
+     "src/main/vernac/observatory/nightlog/model.vernac",
+     "src/test/vernac/observatory/nightlog/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "walksLifecycle"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-astate-006",
+    "files": [
+     "src/main/vernac/archery/rangebook/model.vernac",
+     "src/test/vernac/archery/rangebook/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "walksLifecycle"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-astate-007",
+    "files": [
+     "src/main/vernac/quarry/blasting/model.vernac",
+     "src/test/vernac/quarry/blasting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "walksLifecycle"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-astate-008",
+    "files": [
+     "src/main/vernac/meadery/cellar/model.vernac",
+     "src/test/vernac/meadery/cellar/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "walksLifecycle"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-astate-009",
+    "files": [
+     "src/main/vernac/bellfoundry/tuning/model.vernac",
+     "src/test/vernac/bellfoundry/tuning/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "walksLifecycle"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-astate-010",
+    "files": [
+     "src/main/vernac/terrarium/misting/model.vernac",
+     "src/test/vernac/terrarium/misting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "walksLifecycle"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "aggregate-optional-field": {
+  "count": 10,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-aopt-001",
+    "files": [
+     "src/main/vernac/greenhouse/germination/model.vernac",
+     "src/test/vernac/greenhouse/germination/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "clearsSeededNote",
+     "setsAndClearsNote",
+     "rejectsBlankTrayLabel"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-aopt-002",
+    "files": [
+     "src/main/vernac/observatory/nightlog/model.vernac",
+     "src/test/vernac/observatory/nightlog/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "clearsSeededNote",
+     "setsAndClearsNote",
+     "rejectsBlankSessionMark"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-aopt-003",
+    "files": [
+     "src/main/vernac/archery/rangebook/model.vernac",
+     "src/test/vernac/archery/rangebook/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "clearsSeededNote",
+     "setsAndClearsNote",
+     "rejectsBlankLaneTag"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-aopt-004",
+    "files": [
+     "src/main/vernac/quarry/blasting/model.vernac",
+     "src/test/vernac/quarry/blasting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "clearsSeededNote",
+     "setsAndClearsNote",
+     "rejectsBlankBlastPermit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-aopt-005",
+    "files": [
+     "src/main/vernac/meadery/cellar/model.vernac",
+     "src/test/vernac/meadery/cellar/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "clearsSeededNote",
+     "setsAndClearsNote",
+     "rejectsBlankBatchInsignia"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-aopt-006",
+    "files": [
+     "src/main/vernac/bellfoundry/tuning/model.vernac",
+     "src/test/vernac/bellfoundry/tuning/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "clearsSeededNote",
+     "setsAndClearsNote",
+     "rejectsBlankBellSerial"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-aopt-007",
+    "files": [
+     "src/main/vernac/terrarium/misting/model.vernac",
+     "src/test/vernac/terrarium/misting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "clearsSeededNote",
+     "setsAndClearsNote",
+     "rejectsBlankVivLabel"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-aopt-008",
+    "files": [
+     "src/main/vernac/windfarm/balancing/model.vernac",
+     "src/test/vernac/windfarm/balancing/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "clearsSeededNote",
+     "setsAndClearsNote",
+     "rejectsBlankTurbineMark"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-aopt-009",
+    "files": [
+     "src/main/vernac/hatchery/incubation/model.vernac",
+     "src/test/vernac/hatchery/incubation/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "clearsSeededNote",
+     "setsAndClearsNote",
+     "rejectsBlankClutchCode"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-aopt-010",
+    "files": [
+     "src/main/vernac/curling/sheetplan/model.vernac",
+     "src/test/vernac/curling/sheetplan/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "clearsSeededNote",
+     "setsAndClearsNote",
+     "rejectsBlankSheetName"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "aggregate-invariant-modify": {
+  "count": 10,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-agg-001",
+    "files": [
+     "src/main/vernac/harbor/mooring/model.vernac",
+     "src/test/vernac/harbor/mooring/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsOverload",
+     "acceptsWithinCapacity",
+     "rejectsInvalidTonnage"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-agg-002",
+    "files": [
+     "src/main/vernac/vineyard/presshouse/model.vernac",
+     "src/test/vernac/vineyard/presshouse/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsOverload",
+     "acceptsWithinCapacity",
+     "rejectsInvalidMustLiters"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-agg-003",
+    "files": [
+     "src/main/vernac/apiary/hivetending/model.vernac",
+     "src/test/vernac/apiary/hivetending/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsOverload",
+     "acceptsWithinCapacity",
+     "rejectsInvalidFrameCount"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-agg-004",
+    "files": [
+     "src/main/vernac/tram/depot/model.vernac",
+     "src/test/vernac/tram/depot/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsOverload",
+     "acceptsWithinCapacity",
+     "rejectsInvalidSeatCount"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-agg-005",
+    "files": [
+     "src/main/vernac/planetarium/showbill/model.vernac",
+     "src/test/vernac/planetarium/showbill/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsOverload",
+     "acceptsWithinCapacity",
+     "rejectsInvalidRuntimeMinutes"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-agg-006",
+    "files": [
+     "src/main/vernac/greenhouse/germination/model.vernac",
+     "src/test/vernac/greenhouse/germination/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsOverload",
+     "acceptsWithinCapacity",
+     "rejectsInvalidSeedCount"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-agg-007",
+    "files": [
+     "src/main/vernac/observatory/nightlog/model.vernac",
+     "src/test/vernac/observatory/nightlog/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsOverload",
+     "acceptsWithinCapacity",
+     "rejectsInvalidExposureSecs"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-agg-008",
+    "files": [
+     "src/main/vernac/archery/rangebook/model.vernac",
+     "src/test/vernac/archery/rangebook/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsOverload",
+     "acceptsWithinCapacity",
+     "rejectsInvalidArrowCount"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-agg-009",
+    "files": [
+     "src/main/vernac/quarry/blasting/model.vernac",
+     "src/test/vernac/quarry/blasting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsOverload",
+     "acceptsWithinCapacity",
+     "rejectsInvalidChargeKg"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-agg-010",
+    "files": [
+     "src/main/vernac/meadery/cellar/model.vernac",
+     "src/test/vernac/meadery/cellar/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsOverload",
+     "acceptsWithinCapacity",
+     "rejectsInvalidHoneyKg"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "aggregate-contained-entity": {
+  "count": 10,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-acont-001",
+    "files": [
+     "src/main/vernac/planetarium/showbill/model.vernac",
+     "src/test/vernac/planetarium/showbill/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsUnknownSkySegment",
+     "changesKnownSkySegment",
+     "rejectsBlankShowCode"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-acont-002",
+    "files": [
+     "src/main/vernac/greenhouse/germination/model.vernac",
+     "src/test/vernac/greenhouse/germination/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsUnknownSeedCell",
+     "changesKnownSeedCell",
+     "rejectsBlankTrayLabel"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-acont-003",
+    "files": [
+     "src/main/vernac/observatory/nightlog/model.vernac",
+     "src/test/vernac/observatory/nightlog/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsUnknownFrameStack",
+     "changesKnownFrameStack",
+     "rejectsBlankSessionMark"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-acont-004",
+    "files": [
+     "src/main/vernac/archery/rangebook/model.vernac",
+     "src/test/vernac/archery/rangebook/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsUnknownEndBlock",
+     "changesKnownEndBlock",
+     "rejectsBlankLaneTag"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-acont-005",
+    "files": [
+     "src/main/vernac/quarry/blasting/model.vernac",
+     "src/test/vernac/quarry/blasting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsUnknownDrillHole",
+     "changesKnownDrillHole",
+     "rejectsBlankBlastPermit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-acont-006",
+    "files": [
+     "src/main/vernac/meadery/cellar/model.vernac",
+     "src/test/vernac/meadery/cellar/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsUnknownCaskEntry",
+     "changesKnownCaskEntry",
+     "rejectsBlankBatchInsignia"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-acont-007",
+    "files": [
+     "src/main/vernac/bellfoundry/tuning/model.vernac",
+     "src/test/vernac/bellfoundry/tuning/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsUnknownTonePartial",
+     "changesKnownTonePartial",
+     "rejectsBlankBellSerial"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-acont-008",
+    "files": [
+     "src/main/vernac/terrarium/misting/model.vernac",
+     "src/test/vernac/terrarium/misting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsUnknownMistZone",
+     "changesKnownMistZone",
+     "rejectsBlankVivLabel"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-acont-009",
+    "files": [
+     "src/main/vernac/windfarm/balancing/model.vernac",
+     "src/test/vernac/windfarm/balancing/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsUnknownBladeUnit",
+     "changesKnownBladeUnit",
+     "rejectsBlankTurbineMark"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-acont-010",
+    "files": [
+     "src/main/vernac/hatchery/incubation/model.vernac",
+     "src/test/vernac/hatchery/incubation/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsUnknownEggTray",
+     "changesKnownEggTray",
+     "rejectsBlankClutchCode"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "repository-declarative-search": {
+  "count": 10,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-rw-001",
+    "files": [
+     "src/main/vernac/quarry/blasting/model.vernac",
+     "src/test/vernac/quarry/blasting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBlastPermit",
+     "rejectsExtremeChargeKg"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rw-002",
+    "files": [
+     "src/main/vernac/meadery/cellar/model.vernac",
+     "src/test/vernac/meadery/cellar/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBatchInsignia",
+     "rejectsExtremeHoneyKg"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rw-003",
+    "files": [
+     "src/main/vernac/bellfoundry/tuning/model.vernac",
+     "src/test/vernac/bellfoundry/tuning/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBellSerial",
+     "rejectsExtremeBellMass"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rw-004",
+    "files": [
+     "src/main/vernac/terrarium/misting/model.vernac",
+     "src/test/vernac/terrarium/misting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankVivLabel",
+     "rejectsExtremeMistMilli"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rw-005",
+    "files": [
+     "src/main/vernac/windfarm/balancing/model.vernac",
+     "src/test/vernac/windfarm/balancing/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankTurbineMark",
+     "rejectsExtremeRotorRpm"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rw-006",
+    "files": [
+     "src/main/vernac/hatchery/incubation/model.vernac",
+     "src/test/vernac/hatchery/incubation/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankClutchCode",
+     "rejectsExtremeEggCount"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rw-007",
+    "files": [
+     "src/main/vernac/curling/sheetplan/model.vernac",
+     "src/test/vernac/curling/sheetplan/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankSheetName",
+     "rejectsExtremeStoneCount"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rw-008",
+    "files": [
+     "src/main/vernac/marina/drysail/model.vernac",
+     "src/test/vernac/marina/drysail/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankRackSlot",
+     "rejectsExtremeHullFeet"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rw-009",
+    "files": [
+     "src/main/vernac/printshop/platen/model.vernac",
+     "src/test/vernac/printshop/platen/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankJobTicket",
+     "rejectsExtremeSheetStack"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rw-010",
+    "files": [
+     "src/main/vernac/toymaker/workbench/model.vernac",
+     "src/test/vernac/toymaker/workbench/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBatchSeal",
+     "rejectsExtremePartCount"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "repository-optional-singleton": {
+  "count": 8,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-rs-001",
+    "files": [
+     "src/main/vernac/hatchery/incubation/model.vernac",
+     "src/test/vernac/hatchery/incubation/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankClutchCode"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rs-002",
+    "files": [
+     "src/main/vernac/curling/sheetplan/model.vernac",
+     "src/test/vernac/curling/sheetplan/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankSheetName"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rs-003",
+    "files": [
+     "src/main/vernac/marina/drysail/model.vernac",
+     "src/test/vernac/marina/drysail/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankRackSlot"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rs-004",
+    "files": [
+     "src/main/vernac/printshop/platen/model.vernac",
+     "src/test/vernac/printshop/platen/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankJobTicket"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rs-005",
+    "files": [
+     "src/main/vernac/toymaker/workbench/model.vernac",
+     "src/test/vernac/toymaker/workbench/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBatchSeal"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rs-006",
+    "files": [
+     "src/main/vernac/sauna/stoking/model.vernac",
+     "src/test/vernac/sauna/stoking/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankStoveBadge"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rs-007",
+    "files": [
+     "src/main/vernac/glacier/survey/model.vernac",
+     "src/test/vernac/glacier/survey/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankStakeMark"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rs-008",
+    "files": [
+     "src/main/vernac/rodeo/entries/model.vernac",
+     "src/test/vernac/rodeo/entries/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankRiderBib"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "repository-offset-cursor-pagination": {
+  "count": 8,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-rp-001",
+    "files": [
+     "src/main/vernac/toymaker/workbench/model.vernac",
+     "src/test/vernac/toymaker/workbench/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBatchSeal"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rp-002",
+    "files": [
+     "src/main/vernac/sauna/stoking/model.vernac",
+     "src/test/vernac/sauna/stoking/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankStoveBadge"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rp-003",
+    "files": [
+     "src/main/vernac/glacier/survey/model.vernac",
+     "src/test/vernac/glacier/survey/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankStakeMark"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rp-004",
+    "files": [
+     "src/main/vernac/rodeo/entries/model.vernac",
+     "src/test/vernac/rodeo/entries/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankRiderBib"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rp-005",
+    "files": [
+     "src/main/vernac/pigeon/loftbook/model.vernac",
+     "src/test/vernac/pigeon/loftbook/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBandRing"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rp-006",
+    "files": [
+     "src/main/vernac/allotment/plots/model.vernac",
+     "src/test/vernac/allotment/plots/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankPlotPin"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rp-007",
+    "files": [
+     "src/main/vernac/bookmobile/routing/model.vernac",
+     "src/test/vernac/bookmobile/routing/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankStopCard"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rp-008",
+    "files": [
+     "src/main/vernac/forge/anvil/model.vernac",
+     "src/test/vernac/forge/anvil/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankHeatLot"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "usecase-native-execute": {
+  "count": 10,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-uc-001",
+    "files": [
+     "src/main/vernac/vineyard/presshouse/model.vernac",
+     "src/test/vernac/vineyard/presshouse/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankLotStamp"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-uc-002",
+    "files": [
+     "src/main/vernac/apiary/hivetending/model.vernac",
+     "src/test/vernac/apiary/hivetending/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankHiveTag"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-uc-003",
+    "files": [
+     "src/main/vernac/tram/depot/model.vernac",
+     "src/test/vernac/tram/depot/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankLineBadge"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-uc-004",
+    "files": [
+     "src/main/vernac/planetarium/showbill/model.vernac",
+     "src/test/vernac/planetarium/showbill/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankShowCode"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-uc-005",
+    "files": [
+     "src/main/vernac/greenhouse/germination/model.vernac",
+     "src/test/vernac/greenhouse/germination/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankTrayLabel"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-uc-006",
+    "files": [
+     "src/main/vernac/observatory/nightlog/model.vernac",
+     "src/test/vernac/observatory/nightlog/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankSessionMark"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-uc-007",
+    "files": [
+     "src/main/vernac/archery/rangebook/model.vernac",
+     "src/test/vernac/archery/rangebook/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankLaneTag"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-uc-008",
+    "files": [
+     "src/main/vernac/quarry/blasting/model.vernac",
+     "src/test/vernac/quarry/blasting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBlastPermit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-uc-009",
+    "files": [
+     "src/main/vernac/meadery/cellar/model.vernac",
+     "src/test/vernac/meadery/cellar/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBatchInsignia"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-uc-010",
+    "files": [
+     "src/main/vernac/bellfoundry/tuning/model.vernac",
+     "src/test/vernac/bellfoundry/tuning/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBellSerial"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "usecase-compound-result": {
+  "count": 6,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-ucr-001",
+    "files": [
+     "src/main/vernac/observatory/nightlog/model.vernac",
+     "src/test/vernac/observatory/nightlog/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankSessionMark"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ucr-002",
+    "files": [
+     "src/main/vernac/archery/rangebook/model.vernac",
+     "src/test/vernac/archery/rangebook/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankLaneTag"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ucr-003",
+    "files": [
+     "src/main/vernac/quarry/blasting/model.vernac",
+     "src/test/vernac/quarry/blasting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBlastPermit"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ucr-004",
+    "files": [
+     "src/main/vernac/meadery/cellar/model.vernac",
+     "src/test/vernac/meadery/cellar/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBatchInsignia"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ucr-005",
+    "files": [
+     "src/main/vernac/bellfoundry/tuning/model.vernac",
+     "src/test/vernac/bellfoundry/tuning/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBellSerial"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ucr-006",
+    "files": [
+     "src/main/vernac/terrarium/misting/model.vernac",
+     "src/test/vernac/terrarium/misting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankVivLabel"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "service-operation": {
+  "count": 6,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-svc-001",
+    "files": [
+     "src/main/vernac/bellfoundry/tuning/model.vernac",
+     "src/test/vernac/bellfoundry/tuning/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBellSerial"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-svc-002",
+    "files": [
+     "src/main/vernac/terrarium/misting/model.vernac",
+     "src/test/vernac/terrarium/misting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankVivLabel"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-svc-003",
+    "files": [
+     "src/main/vernac/windfarm/balancing/model.vernac",
+     "src/test/vernac/windfarm/balancing/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankTurbineMark"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-svc-004",
+    "files": [
+     "src/main/vernac/hatchery/incubation/model.vernac",
+     "src/test/vernac/hatchery/incubation/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankClutchCode"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-svc-005",
+    "files": [
+     "src/main/vernac/curling/sheetplan/model.vernac",
+     "src/test/vernac/curling/sheetplan/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankSheetName"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-svc-006",
+    "files": [
+     "src/main/vernac/marina/drysail/model.vernac",
+     "src/test/vernac/marina/drysail/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankRackSlot"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "event-port-listener": {
+  "count": 6,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-ev-001",
+    "files": [
+     "src/main/vernac/curling/sheetplan/model.vernac",
+     "src/test/vernac/curling/sheetplan/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankSheetName"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ev-002",
+    "files": [
+     "src/main/vernac/marina/drysail/model.vernac",
+     "src/test/vernac/marina/drysail/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankRackSlot"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ev-003",
+    "files": [
+     "src/main/vernac/printshop/platen/model.vernac",
+     "src/test/vernac/printshop/platen/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankJobTicket"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ev-004",
+    "files": [
+     "src/main/vernac/toymaker/workbench/model.vernac",
+     "src/test/vernac/toymaker/workbench/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBatchSeal"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ev-005",
+    "files": [
+     "src/main/vernac/sauna/stoking/model.vernac",
+     "src/test/vernac/sauna/stoking/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankStoveBadge"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ev-006",
+    "files": [
+     "src/main/vernac/glacier/survey/model.vernac",
+     "src/test/vernac/glacier/survey/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankStakeMark"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "port-adapter-configuration": {
+  "count": 6,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-pc-001",
+    "files": [
+     "src/main/vernac/sauna/stoking/model.vernac",
+     "src/test/vernac/sauna/stoking/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankStoveBadge"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-pc-002",
+    "files": [
+     "src/main/vernac/glacier/survey/model.vernac",
+     "src/test/vernac/glacier/survey/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankStakeMark"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-pc-003",
+    "files": [
+     "src/main/vernac/rodeo/entries/model.vernac",
+     "src/test/vernac/rodeo/entries/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankRiderBib"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-pc-004",
+    "files": [
+     "src/main/vernac/pigeon/loftbook/model.vernac",
+     "src/test/vernac/pigeon/loftbook/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBandRing"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-pc-005",
+    "files": [
+     "src/main/vernac/allotment/plots/model.vernac",
+     "src/test/vernac/allotment/plots/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankPlotPin"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-pc-006",
+    "files": [
+     "src/main/vernac/bookmobile/routing/model.vernac",
+     "src/test/vernac/bookmobile/routing/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankStopCard"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "dto-patch-mapping": {
+  "count": 6,
+  "has_test": false,
+  "drills": [
+   {
+    "id": "exercise-lc-dto-001",
+    "files": [
+     "src/main/vernac/pigeon/loftbook/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   },
+   {
+    "id": "exercise-lc-dto-002",
+    "files": [
+     "src/main/vernac/allotment/plots/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   },
+   {
+    "id": "exercise-lc-dto-003",
+    "files": [
+     "src/main/vernac/bookmobile/routing/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   },
+   {
+    "id": "exercise-lc-dto-004",
+    "files": [
+     "src/main/vernac/forge/anvil/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   },
+   {
+    "id": "exercise-lc-dto-005",
+    "files": [
+     "src/main/vernac/carnival/midway/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   },
+   {
+    "id": "exercise-lc-dto-006",
+    "files": [
+     "src/main/vernac/fernery/shadehouse/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   }
+  ]
+ },
+ "rest-outbound-adapter": {
+  "count": 6,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-rest-001",
+    "files": [
+     "src/main/vernac/harbor/mooring/model.vernac",
+     "src/test/vernac/harbor/mooring/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBerthCodeSku"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rest-002",
+    "files": [
+     "src/main/vernac/vineyard/presshouse/model.vernac",
+     "src/test/vernac/vineyard/presshouse/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankLotStampSku"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rest-003",
+    "files": [
+     "src/main/vernac/apiary/hivetending/model.vernac",
+     "src/test/vernac/apiary/hivetending/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankHiveTagSku"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rest-004",
+    "files": [
+     "src/main/vernac/tram/depot/model.vernac",
+     "src/test/vernac/tram/depot/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankLineBadgeSku"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rest-005",
+    "files": [
+     "src/main/vernac/planetarium/showbill/model.vernac",
+     "src/test/vernac/planetarium/showbill/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankShowCodeSku"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-rest-006",
+    "files": [
+     "src/main/vernac/greenhouse/germination/model.vernac",
+     "src/test/vernac/greenhouse/germination/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankTrayLabelSku"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "http-inbound-adapter": {
+  "count": 8,
+  "has_test": false,
+  "drills": [
+   {
+    "id": "exercise-lc-http-001",
+    "files": [
+     "src/main/vernac/planetarium/showbill/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   },
+   {
+    "id": "exercise-lc-http-002",
+    "files": [
+     "src/main/vernac/greenhouse/germination/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   },
+   {
+    "id": "exercise-lc-http-003",
+    "files": [
+     "src/main/vernac/observatory/nightlog/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   },
+   {
+    "id": "exercise-lc-http-004",
+    "files": [
+     "src/main/vernac/archery/rangebook/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   },
+   {
+    "id": "exercise-lc-http-005",
+    "files": [
+     "src/main/vernac/quarry/blasting/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   },
+   {
+    "id": "exercise-lc-http-006",
+    "files": [
+     "src/main/vernac/meadery/cellar/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   },
+   {
+    "id": "exercise-lc-http-007",
+    "files": [
+     "src/main/vernac/bellfoundry/tuning/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   },
+   {
+    "id": "exercise-lc-http-008",
+    "files": [
+     "src/main/vernac/terrarium/misting/model.vernac"
+    ],
+    "scenario_ids": [],
+    "has_test": false
+   }
+  ]
+ },
+ "unique-id-references-global": {
+  "count": 6,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-ur-001",
+    "files": [
+     "src/main/vernac/meadery/cellar/model.vernac",
+     "src/test/vernac/meadery/cellar/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBatchInsignia"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ur-002",
+    "files": [
+     "src/main/vernac/bellfoundry/tuning/model.vernac",
+     "src/test/vernac/bellfoundry/tuning/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBellSerial"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ur-003",
+    "files": [
+     "src/main/vernac/terrarium/misting/model.vernac",
+     "src/test/vernac/terrarium/misting/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankVivLabel"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ur-004",
+    "files": [
+     "src/main/vernac/windfarm/balancing/model.vernac",
+     "src/test/vernac/windfarm/balancing/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankTurbineMark"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ur-005",
+    "files": [
+     "src/main/vernac/hatchery/incubation/model.vernac",
+     "src/test/vernac/hatchery/incubation/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankClutchCode"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-ur-006",
+    "files": [
+     "src/main/vernac/curling/sheetplan/model.vernac",
+     "src/test/vernac/curling/sheetplan/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankSheetName"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "value-list-set-collections": {
+  "count": 6,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-coll-001",
+    "files": [
+     "src/main/vernac/windfarm/balancing/model.vernac",
+     "src/test/vernac/windfarm/balancing/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "buildsCollection",
+     "rejectsLowRotorRpmMeter"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-coll-002",
+    "files": [
+     "src/main/vernac/hatchery/incubation/model.vernac",
+     "src/test/vernac/hatchery/incubation/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "buildsCollection",
+     "rejectsLowEggCountMeter"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-coll-003",
+    "files": [
+     "src/main/vernac/curling/sheetplan/model.vernac",
+     "src/test/vernac/curling/sheetplan/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "buildsCollection",
+     "rejectsLowStoneCountMeter"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-coll-004",
+    "files": [
+     "src/main/vernac/marina/drysail/model.vernac",
+     "src/test/vernac/marina/drysail/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "buildsCollection",
+     "rejectsLowHullFeetMeter"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-coll-005",
+    "files": [
+     "src/main/vernac/printshop/platen/model.vernac",
+     "src/test/vernac/printshop/platen/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "buildsCollection",
+     "rejectsLowSheetStackMeter"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-coll-006",
+    "files": [
+     "src/main/vernac/toymaker/workbench/model.vernac",
+     "src/test/vernac/toymaker/workbench/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "buildsCollection",
+     "rejectsLowPartCountMeter"
+    ],
+    "has_test": true
+   }
+  ]
+ },
+ "multi-file-same-namespace": {
+  "count": 5,
+  "has_test": true,
+  "drills": [
+   {
+    "id": "exercise-lc-mf-001",
+    "files": [
+     "src/main/vernac/printshop/platen/model.vernac",
+     "src/main/vernac/printshop/platen/records.vernac",
+     "src/test/vernac/printshop/platen/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankJobTicket",
+     "acceptsSetSheetStack"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-mf-002",
+    "files": [
+     "src/main/vernac/toymaker/workbench/model.vernac",
+     "src/main/vernac/toymaker/workbench/records.vernac",
+     "src/test/vernac/toymaker/workbench/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankBatchSeal",
+     "acceptsSetPartCount"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-mf-003",
+    "files": [
+     "src/main/vernac/sauna/stoking/model.vernac",
+     "src/main/vernac/sauna/stoking/records.vernac",
+     "src/test/vernac/sauna/stoking/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankStoveBadge",
+     "acceptsSetLadleCount"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-mf-004",
+    "files": [
+     "src/main/vernac/glacier/survey/model.vernac",
+     "src/main/vernac/glacier/survey/records.vernac",
+     "src/test/vernac/glacier/survey/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankStakeMark",
+     "acceptsSetIceDepthM"
+    ],
+    "has_test": true
+   },
+   {
+    "id": "exercise-lc-mf-005",
+    "files": [
+     "src/main/vernac/rodeo/entries/model.vernac",
+     "src/main/vernac/rodeo/entries/records.vernac",
+     "src/test/vernac/rodeo/entries/model_rules.vernac"
+    ],
+    "scenario_ids": [
+     "rejectsBlankRiderBib",
+     "acceptsSetPenSeconds"
+    ],
+    "has_test": true
+   }
+  ]
+ }
+}

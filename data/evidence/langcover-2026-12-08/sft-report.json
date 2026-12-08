@@ -1,0 +1,15 @@
+{
+  "tokenizer": "chars/4 heuristic",
+  "approx_tokens": true,
+  "groups": {
+    "one-shot-eval-protocol-bare": {
+      "samples": 187,
+      "messages": 561,
+      "train_messages": 187,
+      "tokens": 143495,
+      "token_share": 1.0
+    }
+  },
+  "failures": [],
+  "total_tokens": 143495
+}
