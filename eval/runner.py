@@ -109,7 +109,7 @@ def live_answer(cfg, context, ticket_text, followup=()):
         req = urllib.request.Request(
             cfg["base_url"].rstrip("/") + "/chat/completions",
             data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json",
+            headers={"Content-Type": "application/json", "User-Agent": "vc-eval-runner/1.0",
                      "User-Agent": "vc-eval/1.0",
                      "Authorization": "Bearer " + key})
         try:
