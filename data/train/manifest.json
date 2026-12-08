@@ -1,5 +1,5 @@
 {
-  "version": "2.28.5-raw-eval-followup",
+  "version": "2.28.6-manifest-provenance-followup",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -117,6 +117,11 @@
       "date": "2026-12-08",
       "commit": "1991f8df447ad73f43470993c9fa01c7db5ad492",
       "note": "scenario-c evidence: all acceptance runs of 2026-12-08 committed under data/evidence/scenario-c-2026-12-08/ (originals: ft-full 5/50, ft-short 1/50, base-full 11/50, base-short 2/50; raw-capture repetitions with per-ticket raw answers and full daemon outputs: base-short-raw 50/50 done 2 passes, ft-short-raw 37/50 done 0 passes, base-full-raw 23/50 done 7 passes, ft-full-raw not started - raw arms aborted for GPU cost). Deep analysis: the SFT adapter learned protocol compliance and namespace placement (37/37 raw tickets ok, vs. base-short missing namespaces in 45/50) but under the BARE short-context harness prompt falls back into an invented brace-style construct grammar (value/enum/aggregate with braces, first error typically line 3); correct construct syntax is coupled to the FULL drill prompt format. Eval tickets and FROZEN digests untouched."
+    },
+    {
+      "date": "2026-12-08",
+      "commit": "73c52dc2c94c9eabce776a48cf0d088ceef64a6e",
+      "note": "training data followup (raw-eval response, commits 73c52dc2 + 3875604d, manifest version bumped 2.28.2 -> 2.28.5 without provenance at the time - this entry documents it): +14 error-class BARE drills (exercises-errorclass-bare-p2 10 records, p3 4 records; one-shot-eval-protocol-bare, real daemon verification, new disjoint domains acoustics.dosimetry, beekeeping.harvest, coastal.dredging, theatre.lighting, observatory.mounts, ferry.dispatch, loom.calibration, quarry.screening, museum.conservation, brewery.cellaring, textile.spindles, alpine.beacons, glassworks.batches, seagrass.transects) targeting the recurring raw-eval failure classes (value X(int) validates with self intValue, enum/aggregate/repository forms); +3 model-discovery worker runs ref-discovery-001..003 (bound change with red-green scenario suite, overlay workflow, daemon_verified, authored_training_target label, workspaces + session transcripts committed); +workflow-plan/implementation exercises and worker-runs-correction-p1..p3 (daemon-verified diagnosis runs); +language-surface evidence for inbound-http, module-port and schema-candidate (Flyway + Postgres verified, new namespaces basin.booking, icefield.monitor, quayside.inspection). Converter serialization of the workflow-plan records not yet verified at the time of this entry - checked separately."
     }
   ],
   "composition": {
