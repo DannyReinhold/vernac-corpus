@@ -1,0 +1,6 @@
+ev-acc-042 fail daemon check failed
+ev-acc-046 fail 
+ev-acc-047 fail 
+ev-acc-048 fail 
+{"config": "qwen4-ft3-short", "tickets": 4, "passed": 0, "failed": 4}
+DONE_FT3_REPAIR

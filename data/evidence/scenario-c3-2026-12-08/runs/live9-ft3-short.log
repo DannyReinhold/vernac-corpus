@@ -1,0 +1,90 @@
+ev-acc-001 pass 
+ev-acc-002 fail daemon check failed
+ev-acc-003 pass 
+ev-acc-004 pass 
+ev-acc-005 pass 
+ev-acc-006 fail daemon check failed
+ev-acc-007 pass 
+ev-acc-008 fail daemon check failed
+ev-acc-009 pass 
+ev-acc-010 fail daemon check failed
+ev-acc-041 fail daemon check failed
+live_answer: error on attempt 1/5: HTTP 524: error code: 524; sleeping 5s
+live_answer: error on attempt 2/5: HTTP 524: error code: 524; sleeping 10s
+live_answer: error on attempt 3/5: HTTP 524: error code: 524; sleeping 15s
+live_answer: error on attempt 4/5: HTTP 502: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waiting for service to respond — RunPod</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0; sleeping 20s
+ev-acc-042 fail live error: HTTP 502: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waiting for service to respond — RunPod</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0
+live_answer: error on attempt 1/5: HTTP 502: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waiting for service to respond — RunPod</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0; sleeping 5s
+live_answer: error on attempt 2/5: HTTP 502: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waiting for service to respond — RunPod</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0; sleeping 10s
+live_answer: error on attempt 3/5: HTTP 502: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waiting for service to respond — RunPod</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0; sleeping 15s
+live_answer: error on attempt 4/5: HTTP 502: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waiting for service to respond — RunPod</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0; sleeping 20s
+ev-acc-046 fail live error: HTTP 502: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waiting for service to respond — RunPod</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0
+live_answer: error on attempt 1/5: HTTP 502: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waiting for service to respond — RunPod</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0; sleeping 5s
+ev-acc-047 fail 
+ev-acc-048 fail 
+{"config": "qwen4-ft3-short", "tickets": 15, "passed": 6, "failed": 9}
+DONE_FT3_SHORT
