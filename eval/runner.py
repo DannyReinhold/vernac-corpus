@@ -8,20 +8,15 @@ check/test inside docker). Two answer sources:
   live     answer from an OpenAI-compatible /chat/completions endpoint
            configured in the model config JSON
 
-Host paths in the config are expressed through the VC_HOME environment
-variable (expanded with os.path.expandvars; daemon commands run through
-the shell, which expands it too). Live requests are retried with backoff
-on transport errors, HTTP errors and empty contents; a request that
-ultimately fails is recorded as a per-ticket failure instead of aborting
-the whole run.
-
 Usage:
   python runner.py --eval-dir /path/to/eval \
       --config /path/to/eval/model-configs/qwen4-base-full.json \
-      --out /tmp/results.jsonl [--mock] [--limit 6] [--only ev-acc-001]
+      --out /tmp/results.jsonl [--mock] [--limit 6] [--only ev-acc-001 ev-acc-046]
 
 The runner needs python3 plus a working docker CLI (daemon commands are
-executed through it). See eval/README.md for the container invocation
+executed through it). Host paths in the config are expressed through the
+VC_HOME environment variable ($VC_HOME); nothing server-specific is
+stored in the repo. See eval/README.md for the container invocation
 used on the build host.
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
@@ -30,6 +25,12 @@ import urllib.error, urllib.request
 def load_json(p):
     with open(p) as f:
         return json.load(f)
+
+def expand_cfg_paths(cfg):
+    for k in ("api_key_file", "workspace_root"):
+        if cfg.get(k):
+            cfg[k] = os.path.expandvars(cfg[k])
+    return cfg
 
 def run_cmd(cmd, timeout=240):
     p = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)
@@ -79,36 +80,36 @@ def live_answer(cfg, context, ticket_text):
     }
     key = load_api_key(cfg)
     if not key:
-        raise RuntimeError("no API key configured (api_key_env / api_key_file)")
+        raise RuntimeError("no API key found (set the api_key_env variable or an api_key_file outside the repo)")
     attempts = int(cfg.get("retries", 5)) + 1
-    backoff = int(cfg.get("retry_backoff_s", 20))
-    last_err = RuntimeError("no attempt made")
+    last_err = None
     for attempt in range(attempts):
         req = urllib.request.Request(
             cfg["base_url"].rstrip("/") + "/chat/completions",
             data=json.dumps(body).encode(),
             headers={"Content-Type": "application/json",
+                     "User-Agent": "vc-eval/1.0",
                      "Authorization": "Bearer " + key})
         try:
             with urllib.request.urlopen(req, timeout=cfg.get("request_timeout_s", 600)) as r:
                 data = json.loads(r.read())
-            content = data["choices"][0]["message"].get("content")
-            if content:
+            content = (data.get("choices") or [{}])[0].get("message", {}).get("content")
+            if content is None:
+                last_err = RuntimeError("endpoint returned empty content (choices[0].message.content is null)")
+            else:
                 return content
-            last_err = RuntimeError("empty message content in completion")
         except urllib.error.HTTPError as e:
-            detail = ""
             try:
-                detail = e.read()[:300].decode("utf-8", "replace")
+                detail = (e.read() or b"")[:300].decode("utf-8", "replace")
             except Exception:
-                pass
-            last_err = RuntimeError("HTTP %s: %s" % (e.code, detail))
+                detail = ""
+            last_err = RuntimeError("HTTP %s: %s" % (e.code, detail.strip()))
         except Exception as e:
             last_err = e
         if attempt < attempts - 1:
-            wait = backoff * (attempt + 1)
-            print("live_answer retry %d/%d after error: %s (sleeping %ss)"
-                  % (attempt + 1, attempts - 1, last_err, wait), flush=True)
+            wait = int(cfg.get("retry_backoff_s", 20)) * (attempt + 1)
+            print("live_answer: error on attempt %d/%d: %s; sleeping %ss" %
+                  (attempt + 1, attempts, last_err, wait), flush=True)
             time.sleep(wait)
     raise last_err
 
@@ -144,13 +145,15 @@ def grade_ticket(t, answer, cfg, eval_dir):
                 det.update({"grade": "fail", "reason": "answer has no files map"})
                 return False, det
             materialize(ws, answer["files"])
-            rc_check, out_check = run_cmd(cfg["daemon"]["check"].format(ws=ws))
+            rc_check, out_check = run_cmd(cfg["daemon"]["check"].replace("{ws}", ws))
+            save_raw(t["id"], "", {"check_output": out_check})
             det["check_exit"] = rc_check
             if rc_check != 0:
                 det.update({"grade": "fail", "reason": "daemon check failed",
                             "check_tail": out_check[-1500:]})
                 return False, det
-            rc_test, out_test = run_cmd(cfg["daemon"]["test"].format(ws=ws))
+            rc_test, out_test = run_cmd(cfg["daemon"]["test"].replace("{ws}", ws))
+            save_raw(t["id"], "", {"test_output": out_test})
             det["test_exit"] = rc_test
             seen = sorted(set(m[0] for m in re.findall(r"(\w+)\"?\s*[:=]?\s*\"?(PASSED|FAILED)", out_test)))
             det["scenarios_seen"] = seen
@@ -175,6 +178,37 @@ def grade_ticket(t, answer, cfg, eval_dir):
     finally:
         shutil.rmtree(ws, ignore_errors=True)
 
+RAW_DIR = None
+
+def save_raw(tid, raw, extra=None):
+    """Persist raw model answers and full daemon outputs per ticket.
+
+    Writes <out-dir>/raw/<config>/<ticket>.json (merged) and .raw.txt."""
+    if not RAW_DIR:
+        return
+    try:
+        os.makedirs(RAW_DIR, exist_ok=True)
+        p = os.path.join(RAW_DIR, tid + ".json")
+        d = {"id": tid}
+        if os.path.isfile(p):
+            try:
+                with open(p) as f:
+                    d = json.load(f)
+            except Exception:
+                d = {"id": tid}
+        if raw:
+            d["raw_answer"] = raw
+        if extra:
+            d.update(extra)
+        with open(p, "w") as f:
+            json.dump(d, f)
+        if raw:
+            with open(os.path.join(RAW_DIR, tid + ".raw.txt"), "w") as f:
+                f.write(raw)
+    except Exception as e:
+        print("save_raw failed:", tid, e, flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--eval-dir", required=True)
@@ -185,10 +219,7 @@ def main():
     ap.add_argument("--only", nargs="*", default=None)
     args = ap.parse_args()
 
-    cfg = load_json(args.config)
-    for k in ("api_key_file", "workspace_root"):
-        if cfg.get(k):
-            cfg[k] = os.path.expandvars(cfg[k])
+    cfg = expand_cfg_paths(load_json(args.config))
     ev = args.eval_dir
     ctx = open(os.path.join(ev, cfg["context"])).read()
     tickets_dir = os.path.join(ev, "tickets")
@@ -200,36 +231,40 @@ def main():
     if args.limit:
         ids = ids[:args.limit]
 
+    global RAW_DIR
+    RAW_DIR = os.path.join(os.path.dirname(os.path.abspath(args.out)) or ".", "raw", cfg["name"])
     results = []
     def record(det):
-        det["config"] = cfg["name"]
         results.append(det)
         with open(args.out, "a") as f:
             f.write(json.dumps(det) + "\n")
-        print(det.get("id"), det.get("grade"), det.get("reason", ""), flush=True)
+        print(det["id"], det.get("grade"), det.get("reason", ""), flush=True)
 
     for tid in ids:
         t = load_json(os.path.join(tickets_dir, tid + ".json"))
         t0 = time.time()
-        if args.mock:
-            if t["kind"] == "verification":
-                answer = {"verdict": t["expected"]["verdict"]}
+        try:
+            if args.mock:
+                if t["kind"] == "verification":
+                    answer = {"verdict": t["expected"]["verdict"]}
+                else:
+                    answer = {"files": reference_files(os.path.join(ref_root, tid))}
             else:
-                answer = {"files": reference_files(os.path.join(ref_root, tid))}
-        else:
-            try:
                 raw = live_answer(cfg, ctx, t["ticket"])
-            except Exception as e:
-                record({"id": tid, "kind": t["kind"], "skill": t["skill"],
-                        "grade": "fail", "reason": "live error: %s" % e})
-                continue
-            answer, err = parse_answer(raw)
-            if answer is None:
-                record({"id": tid, "kind": t["kind"], "skill": t["skill"],
-                        "grade": "fail",
-                        "reason": "parse error: " + (err or "")})
-                continue
-        ok, det = grade_ticket(t, answer, cfg, ev)
+                answer, err = parse_answer(raw)
+                save_raw(tid, raw)
+                if answer is None:
+                    record({"config": cfg["name"], "id": tid, "kind": t["kind"],
+                            "skill": t["skill"], "grade": "fail",
+                            "reason": "parse error: " + (err or "")})
+                    continue
+            ok, det = grade_ticket(t, answer, cfg, ev)
+            save_raw(tid, "", {"answer": answer})
+        except Exception as e:
+            det = {"config": cfg["name"], "id": tid, "kind": t["kind"],
+                   "skill": t["skill"], "grade": "fail",
+                   "reason": "live error: %s" % e}
+        det["config"] = cfg["name"]
         det["seconds"] = round(time.time() - t0, 1)
         record(det)
 
@@ -238,7 +273,7 @@ def main():
     summary = {"config": cfg["name"], "tickets": n, "passed": p, "failed": n - p}
     with open(args.out, "a") as f:
         f.write(json.dumps({"summary": summary}) + "\n")
-    print(json.dumps(summary), flush=True)
+    print(json.dumps(summary))
 
 if __name__ == "__main__":
     main()
