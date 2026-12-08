@@ -1,0 +1,69 @@
+namespace workshop.dispatch;
+
+id DispatchId;
+
+value DispatchCode(String) validates {
+    require !(self string isBlank) else BlankDispatchCode.
+};
+value Priority(int level) validates {
+    require (self level >= 1) else InvalidPriority.
+};
+value DispatchPhase = READY | SENT;
+
+term DispatchRelease {
+    description "Releasing one queued dispatch to the carrier.";
+}
+
+permission DispatchPermissions {
+    VIEW;
+    RELEASE;
+}
+
+role workshop.dispatch.DispatchOperator {
+    permission DispatchPermissions.VIEW;
+    permission DispatchPermissions.RELEASE;
+}
+
+recorded event DispatchReleased(DispatchId dispatchId, DispatchCode code);
+
+aggregate Dispatch[DispatchId](DispatchCode code, Priority priority, DispatchCode? tracking, mut DispatchPhase phase)
+    behavior {
+        modify void release() vernac {
+            require (self phase == DispatchPhase READY) else AlreadySent.
+            self phase = DispatchPhase SENT.
+        }
+    } list Dispatches;
+
+repository DispatchRepository for Dispatch {
+    find Dispatches untrackedAtLeast(Priority minimum)
+        where tracking is absent and priority >= :minimum order by priority desc, code asc;
+
+    find Dispatch? byCode(DispatchCode code)
+        where code = :code;
+}
+
+port ReleaseJournal {
+    void note(DispatchCode code);
+}
+
+synchronous listener JournalRelease on DispatchReleased uses ReleaseJournal journal behavior {
+    execute {
+        journal note: (event code).
+    }
+}
+
+usecase ReleaseDispatch(DispatchId dispatchId) returns DispatchId
+requires all {
+    permission DispatchPermissions.VIEW on dispatchId;
+    permission DispatchPermissions.RELEASE on dispatchId;
+}
+uses DispatchRepository dispatches
+behavior {
+    execute java {
+        var dispatch = self.dispatches().byId(dispatchId);
+        dispatch.release();
+        self.dispatches().save(dispatch);
+        self.emit(DispatchReleased.create(dispatchId, dispatch.code()));
+        return dispatchId;
+    }
+}

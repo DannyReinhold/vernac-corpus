@@ -1,0 +1,14 @@
+namespace fabric.reservations;
+
+suite ReservationRules {
+    scenario cancelsOneBooking {
+        given booking = Reservation(ReservationLabel("Loom"), BookingMinutes(4), ReservationState.BOOKED);
+        when booking.cancel();
+        expect booking.state equals ReservationState.RELEASED;
+    }
+    scenario rejectsDuplicateCancellation {
+        given booking = Reservation(ReservationLabel("Loom"), BookingMinutes(4), ReservationState.RELEASED);
+        when booking.cancel() rejects AlreadyReleased;
+        expect booking.state equals ReservationState.RELEASED;
+    }
+}

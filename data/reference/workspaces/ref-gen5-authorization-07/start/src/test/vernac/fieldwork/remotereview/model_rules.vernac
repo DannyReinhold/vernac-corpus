@@ -1,0 +1,20 @@
+namespace fieldwork.remotereview;
+
+suite WorkspaceRules {
+    scenario rejectsBlankPermitCode {
+        expect ReviewCode(" ") is invalid;
+    }
+
+    scenario constructsPermit {
+        given permit = ReviewItem(ReviewCode("R-8"), ReviewPhase.DRAFT);
+        expect (permit code string == "R-8");
+    }
+
+    scenario releasesOnce {
+        given permit = ReviewItem(ReviewCode("R-8"), ReviewPhase.DRAFT);
+        when permit.release();
+        expect permit.phase equals ReviewPhase.RELEASED;
+        when permit.release() rejects AlreadyReleased;
+    }
+
+}

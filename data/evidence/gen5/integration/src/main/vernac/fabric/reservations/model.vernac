@@ -1,0 +1,36 @@
+namespace fabric.reservations;
+
+id ReservationId;
+
+value ReservationLabel(String) validates {
+    require !(self string isBlank) else BlankReservationLabel.
+};
+value BookingMinutes(int minutes) validates {
+    require (self minutes > 0) else NonpositiveDuration.
+};
+value ReservationState = BOOKED | RELEASED;
+
+aggregate Reservation[ReservationId](ReservationLabel label, BookingMinutes duration, mut ReservationState state)
+    behavior {
+        modify void cancel() vernac {
+            require (self state == ReservationState BOOKED) else AlreadyReleased.
+            self state = ReservationState RELEASED.
+        }
+    } list Reservations;
+
+repository ReservationRepository for Reservation {
+    find Reservations within(ReservationState selectedState, BookingMinutes minimum, BookingMinutes? maximum)
+        where state = :selectedState and duration >= :minimum and duration < :maximum when present
+        order by duration asc, label asc;
+}
+
+usecase CancelReservation(ReservationId id) returns ReservationId
+uses ReservationRepository reservations
+behavior {
+    execute java {
+        var reservation = self.reservations().byId(id);
+        reservation.cancel();
+        self.reservations().save(reservation);
+        return id;
+    }
+}

@@ -1,0 +1,13 @@
+namespace fieldwork.greenhousegauges;
+
+suite WorkspaceRules {
+    scenario rejectsBelowSensorRange {
+        expect Reading(-1500) is invalid;
+    }
+
+    scenario acceptsReading {
+        given c = Reading(200);
+        expect c.tenths equals 200;
+    }
+
+}

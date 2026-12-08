@@ -1,0 +1,48 @@
+namespace fieldwork.manuscriptreview;
+
+id ReviewId;
+
+value ReviewCode(String) validates {
+    require !(self string isBlank) else BlankPermitCode.
+};
+
+term ReviewRelease {
+    description "Exporting a permit document for an external compliance review.";
+    example "Quarterly compliance export for the audit archive.";
+}
+
+permission ReviewPermissions {
+    VIEW;
+    EXPORT;
+}
+
+role fieldwork.manuscriptreview.ComplianceOfficer {
+    permission ReviewPermissions.VIEW;
+    permission ReviewPermissions.EXPORT;
+}
+
+value ReviewPhase = DRAFT | RELEASED;
+
+aggregate ReviewItem[ReviewId](ReviewCode code, mut ReviewPhase phase) behavior {
+    modify void release() vernac {
+        require (self phase == ReviewPhase DRAFT) else AlreadyReleased.
+        self phase = ReviewPhase RELEASED.
+    }
+} list ReviewItems;
+
+repository ReviewRepository for ReviewItem {}
+
+usecase ReleaseReview(ReviewId permitId) returns ReviewId
+requires any {
+    permission ReviewPermissions.VIEW on permitId;
+    permission ReviewPermissions.EXPORT on permitId;
+}
+uses ReviewRepository permits
+behavior {
+    execute java {
+        var item = self.permits().byId(permitId);
+        item.release();
+        self.permits().save(item);
+        return permitId;
+    }
+}

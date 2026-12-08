@@ -22,6 +22,8 @@ used on the build host.
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
 import urllib.error, urllib.request
 from pathlib import Path
+from contextlib import ExitStack
+from warm_daemon import WarmDaemon
 from feedback import diagnostic_entries, recovery_feedback
 import shlex
 
@@ -45,9 +47,11 @@ def materialize(ws, files):
         if path.is_absolute() or ".." in path.parts or not isinstance(content, str):
             raise ValueError(f"invalid workspace file: {rel!r}")
         dest = os.path.join(ws, rel)
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        with open(dest, "w") as f:
-            f.write(content)
+        target = Path(dest)
+        if target.is_file() and target.read_bytes() == content.encode("utf-8"):
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
 
 def reference_files(refdir):
     files = {}
@@ -148,7 +152,7 @@ def parse_answer(text):
                 return None, "json parse: %s" % e
         return None, "no JSON object in answer"
 
-def grade_ticket(t, answer, cfg, eval_dir, evidence=None):
+def grade_ticket(t, answer, cfg, eval_dir, evidence=None, warm=None, workspace=None):
     if evidence is None:
         evidence = {}
     det = {"id": t["id"], "kind": t["kind"], "skill": t["skill"]}
@@ -157,9 +161,10 @@ def grade_ticket(t, answer, cfg, eval_dir, evidence=None):
         return False, det
     root = cfg.get("workspace_root") or tempfile.gettempdir()
     os.makedirs(root, exist_ok=True)
-    ws = tempfile.mkdtemp(prefix="ev-ws-", dir=root)
+    ws = workspace or tempfile.mkdtemp(prefix="ev-ws-", dir=root)
     try:
-        materialize(ws, t["start"]["files"])
+        if workspace is None:
+            materialize(ws, t["start"]["files"])
         if t["kind"] in ("implementation", "repair"):
             if not isinstance(answer.get("files"), dict) or not answer["files"]:
                 det.update({"grade": "fail", "reason": "answer has no files map"})
@@ -175,14 +180,14 @@ def grade_ticket(t, answer, cfg, eval_dir, evidence=None):
                 det.update(grade="fail", reason="answer contains a path outside the ticket contract")
                 return False, det
             materialize(ws, answer["files"])
-            rc_check, out_check = run_cmd(cfg["daemon"]["check"].replace("{ws}", shlex.quote(ws)))
+            rc_check, out_check = warm.check() if warm else run_cmd(cfg["daemon"]["check"].replace("{ws}", shlex.quote(ws)))
             evidence["check_output"] = out_check
             det["check_exit"] = rc_check
             if rc_check != 0:
                 det.update({"grade": "fail", "reason": "daemon check failed",
                             "check_tail": out_check[-1500:]})
                 return False, det
-            rc_test, out_test = run_cmd(cfg["daemon"]["test"].replace("{ws}", shlex.quote(ws)))
+            rc_test, out_test = warm.test() if warm else run_cmd(cfg["daemon"]["test"].replace("{ws}", shlex.quote(ws)))
             evidence["test_output"] = out_test
             det["test_exit"] = rc_test
             outcomes = diagnostic_entries(out_test).get("outcomes", {})
@@ -216,14 +221,29 @@ def grade_ticket(t, answer, cfg, eval_dir, evidence=None):
             det["grade"] = "pass" if ok else "fail"
             return ok, det
     finally:
-        shutil.rmtree(ws, ignore_errors=True)
+        if workspace is None:
+            shutil.rmtree(ws, ignore_errors=True)
 
 
 def evaluate_answer(ticket, raw, cfg, eval_dir, context, repair_turns):
+    with ExitStack() as stack:
+        workspace, warm = None, None
+        if cfg.get("warm") and ticket["kind"] in {"implementation", "repair"}:
+            root = cfg.get("workspace_root")
+            if root:
+                os.makedirs(root, exist_ok=True)
+            workspace = stack.enter_context(tempfile.TemporaryDirectory(prefix="ev-ws-", dir=root))
+            materialize(workspace, ticket["start"]["files"])
+            warm = stack.enter_context(WarmDaemon(cfg["daemon"]["mcp_argv"], workspace))
+        return evaluate_attempts(ticket, raw, cfg, eval_dir, context, repair_turns, warm, workspace)
+
+
+def evaluate_attempts(ticket, raw, cfg, eval_dir, context, repair_turns, warm, workspace):
     history, candidate, attempts = [], {}, []
     for turn in range(repair_turns + 1):
         answer, error = parse_answer(raw)
         output = {}
+        previous_candidate = candidate
         if error:
             report = {"id": ticket["id"], "kind": ticket["kind"], "skill": ticket["skill"],
                       "grade": "fail", "reason": "parse error: " + error}
@@ -233,7 +253,7 @@ def evaluate_answer(ticket, raw, cfg, eval_dir, context, repair_turns):
                 if isinstance(patch, dict) and patch:
                     candidate = {**candidate, **patch}
                     answer = {"files": candidate}
-            _, report = grade_ticket(ticket, answer, cfg, eval_dir, output)
+            _, report = grade_ticket(ticket, answer, cfg, eval_dir, output, warm, workspace)
         attempts.append({"raw_answer": raw, "answer": answer, **output, "report": report.copy()})
         save_raw(ticket["id"], raw if turn == 0 else "", {
             "answer": answer, "attempts": attempts,
@@ -243,7 +263,7 @@ def evaluate_answer(ticket, raw, cfg, eval_dir, context, repair_turns):
             break
         if report["reason"] in {"answer contains an invalid Vernac workspace path",
                                 "answer contains a path outside the ticket contract"}:
-            candidate = {}
+            candidate = previous_candidate
         history.extend([
             {"role": "assistant", "content": raw},
             {"role": "user", "content": recovery_feedback(
@@ -299,6 +319,7 @@ def main():
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--only", nargs="*", default=None)
     ap.add_argument("--repair-turns", type=int, choices=range(3), default=0)
+    ap.add_argument("--warm", action="store_true", help="Use one ScenarioCli MCP session per implementation/repair ticket")
     ap.add_argument("--legacy-prompt", action="store_true", help="Send exactly the staged ticket text")
     ap.add_argument("--verification-evidence", action="store_true", help="Record independent daemon outputs for verification")
     args = ap.parse_args()
@@ -306,6 +327,11 @@ def main():
         ap.error("--repair-turns requires a live endpoint")
 
     cfg = expand_cfg_paths(load_json(args.config))
+    if args.warm and (args.mock or not cfg.get("daemon", {}).get("mcp_argv")):
+        ap.error("--warm requires live scoring and daemon.mcp_argv in the config")
+    cfg["warm"] = args.warm
+    if args.warm:
+        cfg["name"] += "-warm"
     cfg["legacy_prompt"] = args.legacy_prompt
     cfg["capture_verification_evidence"] = args.verification_evidence
     if args.repair_turns:

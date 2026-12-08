@@ -1,0 +1,19 @@
+namespace fieldwork.sailroutes;
+
+suite WorkspaceRules {
+    scenario rejectsBlankTrailName {
+        expect EntryName(" ") is invalid;
+    }
+
+    scenario rejectsNonPositiveLength {
+        expect ListingWeight(0) is invalid;
+    }
+
+    scenario publishesDraft {
+        given entry = DirectoryEntry(EntryName("Primary"), EntryName("Alias"), ListingWeight(4), ListingPhase.DRAFT);
+        when entry.publish();
+        expect entry.status equals ListingPhase.OPEN;
+        when entry.publish() rejects NotDraft;
+    }
+
+}

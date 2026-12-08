@@ -1,0 +1,54 @@
+namespace fieldwork.specimendesk;
+
+id SpecimenId;
+
+value StationTag(String) validates {
+    require !(self string isBlank) else BlankStation.
+};
+
+value ScanCount(int total) validates {
+    require (self total >= 0) else NegativeScanCount.
+};
+
+recorded event SpecimenTagged(SpecimenId parcelId, StationTag station);
+
+aggregate Specimen[SpecimenId](mut StationTag location, mut ScanCount scanCount) behavior {
+    modify void scan(StationTag station) java {
+        self.location(station);
+        self.scanCount(ScanCount.of(self.scanCount().total() + 1));
+    }
+
+    modify void relocate(StationTag station) java {
+        self.location(station);
+    }
+} list Specimens;
+
+repository SpecimenRepository for Specimen {}
+
+usecase TagSpecimen(SpecimenId parcelId, StationTag station) returns SpecimenId
+uses SpecimenRepository parcels
+behavior {
+    execute java {
+        var parcel = self.parcels().byId(parcelId);
+        parcel.scan(station);
+        self.parcels().save(parcel);
+        self.emit(SpecimenTagged.create(parcelId, station));
+        return parcelId;
+    }
+}
+
+synchronous listener ConfirmTag on SpecimenTagged uses SpecimenRepository parcels behavior {
+    execute java {
+        var parcel = self.parcels().byId(event.parcelId());
+        parcel.relocate(event.station());
+        self.parcels().save(parcel);
+    }
+}
+
+deferred listener ArchiveTag on SpecimenTagged uses SpecimenRepository parcels behavior {
+    execute java {
+        var parcel = self.parcels().byId(event.parcelId());
+        parcel.relocate(event.station());
+        self.parcels().save(parcel);
+    }
+}

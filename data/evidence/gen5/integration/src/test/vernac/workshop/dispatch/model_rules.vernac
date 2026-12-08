@@ -1,0 +1,15 @@
+namespace workshop.dispatch;
+
+suite DispatchRules {
+    scenario releasesReadyDispatch {
+        given dispatch = Dispatch(DispatchCode("A"), Priority(2), DispatchCode("Tracked"), DispatchPhase.READY);
+        when dispatch.release();
+        expect dispatch.phase equals DispatchPhase.SENT;
+    }
+
+    scenario rejectsDuplicateRelease {
+        given dispatch = Dispatch(DispatchCode("A"), Priority(2), DispatchCode("Tracked"), DispatchPhase.SENT);
+        when dispatch.release() rejects AlreadySent;
+        expect dispatch.phase equals DispatchPhase.SENT;
+    }
+}

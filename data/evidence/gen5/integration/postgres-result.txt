@@ -1,0 +1,8 @@
+PASS: reservations.exclusive-upper-inclusive-lower
+PASS: reservations.absent-upper-and-state-filter
+PASS: reservations.cancellation-changes-query-result
+PASS: dispatch.query-order-boundary-and-absence
+PASS: dispatch.optional-single-result
+PASS: dispatch.authorization-denies-before-mutation
+PASS: dispatch.authorized-mutation-commits
+PASS: dispatch.event-stored-and-delivered

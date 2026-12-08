@@ -1,0 +1,52 @@
+namespace fieldwork.courierzones;
+
+id EntryId;
+
+value EntryName(String) validates {
+    require !(self string isBlank) else BlankTrailName.
+};
+
+value ListingWeight(int weight) validates {
+    require (self weight >= 1) else NonPositiveLength.
+};
+
+value ListingPhase = DRAFT | OPEN | CLOSED;
+
+aggregate DirectoryEntry[EntryId](EntryName name, EntryName? alias, ListingWeight weight, mut ListingPhase status) behavior {
+    modify void publish() vernac {
+        require (self status == ListingPhase DRAFT) else NotDraft.
+        self status = ListingPhase OPEN.
+    }
+} list DirectoryEntries;
+
+repository DirectoryRepository for DirectoryEntry {
+    find DirectoryEntries byStatus(ListingPhase status)
+        where status = :status order by name;
+
+    find DirectoryEntries inLengthRange(ListingWeight minimum, ListingWeight maximum)
+        where weight >= :minimum and weight < :maximum order by weight desc;
+
+    find DirectoryEntries withoutAlternateName()
+        where alias is absent order by name;
+
+    find DirectoryEntries longerThan(ListingWeight? minimum)
+        where weight > :minimum when present order by weight desc;
+
+    find DirectoryEntry? uniquelyNamed(EntryName name)
+        where name = :name;
+}
+
+value Publication = LISTED | HIDDEN;
+
+service DirectoryPolicy behavior {
+    public boolean isListed(DirectoryEntry trail) java { return trail.status() == ListingPhase.OPEN; }
+};
+
+usecase PublishEntry(EntryId id) returns Publication uses DirectoryRepository entries, DirectoryPolicy policy behavior {
+    execute java {
+        var entry = self.entries().byId(id);
+        entry.publish();
+        self.entries().save(entry);
+        return self.policy().isListed(entry) ? Publication.LISTED : Publication.HIDDEN;
+    }
+};

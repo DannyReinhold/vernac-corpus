@@ -1,0 +1,20 @@
+namespace fieldwork.manuscriptreview;
+
+suite WorkspaceRules {
+    scenario rejectsBlankPermitCode {
+        expect ReviewCode(" ") is invalid;
+    }
+
+    scenario constructsPermit {
+        given permit = ReviewItem(ReviewCode("R-3"), ReviewPhase.DRAFT);
+        expect (permit code string == "R-3");
+    }
+
+    scenario releasesOnce {
+        given permit = ReviewItem(ReviewCode("R-3"), ReviewPhase.DRAFT);
+        when permit.release();
+        expect permit.phase equals ReviewPhase.RELEASED;
+        when permit.release() rejects AlreadyReleased;
+    }
+
+}

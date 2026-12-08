@@ -1,0 +1,22 @@
+namespace fieldwork.instrumentdesk;
+
+suite WorkspaceRules {
+    scenario scanUpdatesLocation {
+        given parcel = Specimen(StationTag("Depot"), ScanCount(0));
+        when parcel.scan(StationTag("Hub A"));
+        expect (parcel location string == "Hub A");
+    }
+
+    scenario countsScans {
+        given parcel = Specimen(StationTag("Depot"), ScanCount(3));
+        when parcel.scan(StationTag("Hub A"));
+        when parcel.scan(StationTag("Hub B"));
+        expect (parcel scanCount total == 5);
+        expect (parcel location string == "Hub B");
+    }
+
+    scenario rejectsBlankStation {
+        expect StationTag(" ") is invalid;
+    }
+
+}
