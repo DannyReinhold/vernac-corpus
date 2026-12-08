@@ -1,0 +1,5 @@
+module icefield.contract {
+    export icefield.contract.ProbeLabel;
+    export icefield.contract.ReadingId;
+    export icefield.contract.ReadingSource;
+}

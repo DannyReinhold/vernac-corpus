@@ -1,0 +1,5 @@
+namespace signal.relay;
+
+value RelayDelay(int) validates {
+    require (self intValue <= 120) else OutsideBound.
+};

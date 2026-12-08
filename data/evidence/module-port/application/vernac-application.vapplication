@@ -1,0 +1,3 @@
+application icefield.monitor {
+    bind icefield.contract.ReadingSource from configuration "icefield.reading-source";
+}

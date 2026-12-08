@@ -1,0 +1,11 @@
+namespace water.sampling;
+
+suite BoundsRules {
+    scenario acceptsBoundary {
+        given valueAtLimit = SampleVolume(25);
+        expect valueAtLimit.intValue equals 25;
+    }
+    scenario rejectsOutside {
+        expect SampleVolume(26) is invalid;
+    }
+}

@@ -1,0 +1,5 @@
+namespace materials.curing;
+
+value CuringHours(int) validates {
+    require (self intValue >= 6) else OutsideBound.
+};

@@ -32,7 +32,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERIFIED_EXECUTIONS = {"daemon_verified", "daemon_verified+postgres_verified",
+VERIFIED_EXECUTIONS = {"compiler_verified+http_verified", "compiler_verified+module_verified", "compiler_verified+postgres_verified+flyway_verified", "daemon_verified", "daemon_verified+postgres_verified",
                        "daemon_verified+postgres_verified+flyway_verified"}
 EDIT_TOOLS = {"apply_edits", "apply_checked"}
 ONE_SHOT_KINDS = {"one-shot-eval-protocol", "one-shot-verdict-protocol"}
@@ -168,6 +168,34 @@ def replay_evidence_issues(rp):
     return issues
 
 
+def workflow_evidence_issues(record):
+    expected = record.get("expected") or {}
+    evidence = record.get("real_verification") or {}
+    transcript = evidence.get("transcript")
+    if not isinstance(transcript, str) or not transcript.startswith("data/evidence/"):
+        return ["workflow implementation missing a corpus verification transcript"]
+    transcript_path = ROOT / transcript
+    if not transcript_path.is_file() or "PASS:" not in transcript_path.read_text():
+        return ["workflow implementation transcript missing or without a passing result"]
+    try:
+        answer = json.loads(record["response"]["content"])
+    except (KeyError, TypeError, json.JSONDecodeError):
+        return ["workflow implementation answer is not valid JSON"]
+    files = expected.get("files")
+    if not isinstance(files, dict) or not files or answer != {"files": files}:
+        return ["workflow implementation answer differs from expected files"]
+    fixtures = expected.get("fixture_files")
+    if not isinstance(fixtures, dict) or fixtures.keys() != files.keys():
+        return ["workflow implementation missing fixture paths"]
+    for path, fixture in fixtures.items():
+        if isinstance(fixture, str) and fixture.startswith("data/evidence/"):
+            source = ROOT / fixture
+            if source.is_file() and source.read_text() == files[path]:
+                continue
+        return [f"workflow implementation file differs from replay fixture: {path}"]
+    return []
+
+
 def exercise_exportable(r):
     reasons = []
     if r.get("sft_export") is False:
@@ -183,6 +211,8 @@ def exercise_exportable(r):
     if r.get("verified") is not True:
         reasons.append("verified is not true")
     tk = r.get("task_kind") or ""
+    if tk == "workflow-implementation":
+        reasons.extend(workflow_evidence_issues(r))
     if tk.endswith("-bare"):
         short_context = (ROOT / "eval" / "contexts" / "short.md").read_text().strip()
         context = r.get("context") or {}

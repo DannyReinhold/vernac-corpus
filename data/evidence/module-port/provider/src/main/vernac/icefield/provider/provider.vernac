@@ -1,0 +1,12 @@
+namespace icefield.provider;
+import icefield.contract.ProbeLabel;
+import icefield.contract.ReadingId;
+import icefield.contract.ReadingSource;
+
+adapter FixtureSource implements ReadingSource {
+    behavior {
+        public ReadingId sample(ProbeLabel label) java {
+            return ReadingId.create();
+        }
+    }
+}

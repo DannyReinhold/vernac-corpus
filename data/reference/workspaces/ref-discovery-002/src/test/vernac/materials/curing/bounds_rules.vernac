@@ -1,0 +1,11 @@
+namespace materials.curing;
+
+suite BoundsRules {
+    scenario acceptsBoundary {
+        given valueAtLimit = CuringHours(8);
+        expect valueAtLimit.intValue equals 8;
+    }
+    scenario rejectsOutside {
+        expect CuringHours(7) is invalid;
+    }
+}

@@ -1,0 +1,9 @@
+Dec 08, 2026 1:23:29 PM org.springframework.mock.web.MockServletContext log
+INFO: Initializing Spring TestDispatcherServlet ''
+Dec 08, 2026 1:23:29 PM org.springframework.test.web.servlet.TestDispatcherServlet initServletBean
+INFO: Initializing Servlet ''
+Dec 08, 2026 1:23:29 PM org.springframework.test.web.servlet.TestDispatcherServlet initServletBean
+INFO: Completed initialization in 2 ms
+PASS: HTTP 204
+PASS: HTTP 400 INVALID_REQUEST
+PASS: HTTP 422 INVALID_LABEL

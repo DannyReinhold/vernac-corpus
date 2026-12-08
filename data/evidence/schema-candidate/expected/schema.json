@@ -1,0 +1,67 @@
+{
+  "formatVersion" : 1,
+  "mappingVersion" : 1,
+  "tables" : [ {
+    "namespace" : "quayside.inspection",
+    "name" : "Inspection",
+    "origin" : "quayside.inspection.Inspection",
+    "columns" : [ {
+      "name" : "@createdAt",
+      "sqlType" : "TIMESTAMPTZ(6)",
+      "nullable" : false,
+      "codec" : "Instant:",
+      "origin" : "quayside.inspection.Inspection"
+    }, {
+      "name" : "@nanoRemainder:@createdAt",
+      "sqlType" : "SMALLINT",
+      "nullable" : false,
+      "codec" : "Instant:nanoRemainder",
+      "origin" : "quayside.inspection.Inspection"
+    }, {
+      "name" : "@nanoRemainder:@updatedAt",
+      "sqlType" : "SMALLINT",
+      "nullable" : false,
+      "codec" : "Instant:nanoRemainder",
+      "origin" : "quayside.inspection.Inspection"
+    }, {
+      "name" : "@updatedAt",
+      "sqlType" : "TIMESTAMPTZ(6)",
+      "nullable" : false,
+      "codec" : "Instant:",
+      "origin" : "quayside.inspection.Inspection"
+    }, {
+      "name" : "@version",
+      "sqlType" : "BIGINT",
+      "nullable" : false,
+      "codec" : "persistence-version",
+      "origin" : "quayside.inspection.Inspection"
+    }, {
+      "name" : "id",
+      "sqlType" : "UUID",
+      "nullable" : false,
+      "codec" : "UUID",
+      "origin" : "quayside.inspection.Inspection.id"
+    }, {
+      "name" : "location",
+      "sqlType" : "TEXT",
+      "nullable" : false,
+      "codec" : "String:",
+      "origin" : "quayside.inspection.Inspection.location"
+    }, {
+      "name" : "note",
+      "sqlType" : "TEXT",
+      "nullable" : true,
+      "codec" : "String:",
+      "origin" : "quayside.inspection.Inspection.note"
+    } ],
+    "primaryKey" : [ "id" ],
+    "constraints" : [ {
+      "name" : "@check:range:@nanoRemainder:@createdAt",
+      "clause" : "CHECK (\"@nanoRemainder:@createdAt\" BETWEEN 0 AND 999)"
+    }, {
+      "name" : "@check:range:@nanoRemainder:@updatedAt",
+      "clause" : "CHECK (\"@nanoRemainder:@updatedAt\" BETWEEN 0 AND 999)"
+    } ]
+  } ],
+  "enumCodes" : { }
+}

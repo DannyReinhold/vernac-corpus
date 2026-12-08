@@ -1,0 +1,7 @@
+namespace icefield.monitor;
+import icefield.contract.ProbeLabel;
+import icefield.contract.ReadingSource;
+
+id SiteId;
+aggregate Site[SiteId](ProbeLabel label);
+repository SiteRepository for Site { }

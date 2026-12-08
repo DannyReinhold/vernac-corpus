@@ -290,3 +290,36 @@ source. The ten newest solutions passed 30 named scenarios under the
 Vernac 1.0.0 ScenarioCli domain profile. The two repair starts also
 produced real compiler diagnostics before applying their golden files.
 The acceptance tickets and reference solutions are outside this batch.
+
+## Model discovery in warm workspaces
+
+The three `ref-discovery-*` change traces start in invented workspaces with
+an existing validation rule and boundary tests. They capture a symbol search,
+incoming relationship lookup, targeted red test with the old model, model
+edit, green affected scenarios, and saved-state verification in one warm
+Vernac 1.0.0 MCP session. The assistant portions are authored demonstrations.
+The request and result payloads are captured from real ScenarioCli sessions.
+
+Each workspace contains its original files under `start/` and its final
+files under `src/`. For a replay, run the session against a disposable copy
+of `start/`. After the response to `apply_checked`, write the supplied final
+files to the disposable workspace before resuming the saved-state checks,
+as the recording driver did. These are Vernac tool traces with a synthetic
+worker context. They carry no Axiomant harness completion call.
+
+## Advanced workflow exercises
+
+The `workflow-implementation` SFT group contains three file-producing
+tickets with executable evidence. The schema fixture generates initial and
+incremental candidates and snapshots, runs schema-check against disposable
+PostgreSQL, and replays a Flyway upgrade with a seeded old row. The inbound
+HTTP fixture compiles generated Java and checks 204, 400, and 422 outcomes
+through MockMvc. The module fixture verifies separate compiler descriptors,
+external type reuse, and generated provider binding. It does not boot the
+provider in a runtime application.
+
+The separately selectable `workflow-plan` SFT group contains nine
+reference answers covering schema history, backfill, HTTP/MVC tests, module
+activation and migration ownership, and the Axiomant completion boundary.
+These are planning exercises. The existing daemon probe shows why the
+Axiomant completion tool cannot be executed through Vernac MCP.
