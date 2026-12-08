@@ -1,5 +1,5 @@
 {
-  "version": "2.31.0-behavior-contracts",
+  "version": "2.32.0-axiomant-verdict",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -140,6 +140,10 @@
     {
       "date": "2026-12-08",
       "note": "Added five BARE contracts with executed behavior across services, ports, events, tri-state PATCH and HTTP. Replayed all 14 existing model-only DTO and HTTP answers against generated Java."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Added the user-supplied native submit-verdict contract. Converter replaces the terminal prose in nine replay-backed workflows and includes seven authored verdict drills."
     }
   ],
   "composition": {
@@ -184,6 +188,10 @@
       "batch1": 8,
       "language_coverage": 4,
       "total": 12
+    },
+    "axiomant_verdict_decisions": {
+      "authored_drills": 7,
+      "verified_workflows_with_authored_terminal_targets": 9
     }
   },
   "verification": {

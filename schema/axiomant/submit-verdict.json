@@ -1,0 +1,17 @@
+{
+  "type": "function",
+  "function": {
+    "name": "submit-verdict",
+    "description": "Finish your role work: verdict=PASS if your step contract is fulfilled, otherwise verdict=FAIL; summary: a short report of your role work and the reason for the verdict. Reviewing roles (REVIEWER/TEST_REVIEWER) add rework when they FAIL: HEALABLE if the producer can fix the named defects (they go back for rework) or FUNDAMENTAL if the task itself is broken, e.g. contradictory acceptance criteria (the ticket goes back to the planner). The run ends with this call.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "verdict": {"type": "string", "enum": ["PASS", "FAIL"]},
+        "summary": {"type": "string"},
+        "rework": {"type": "string", "enum": ["HEALABLE", "FUNDAMENTAL"]}
+      },
+      "required": ["verdict", "summary"],
+      "additionalProperties": false
+    }
+  }
+}

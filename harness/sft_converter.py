@@ -153,28 +153,63 @@ def convert_run(r, failures):
             "tools": tools, "loss_mask": loss}
 
 
-def with_terminal_verdict(sample, record, tool):
-    """Build an opt-in completion target from a verified discovery workflow."""
+REVIEW_ROLES = {"REVIEWER", "TEST_REVIEWER"}
+VERDICT_INSTRUCTION = (
+    "Finish the role step by calling submit-verdict exactly once. "
+    "Send it alone, with no prose or other tools in that round. The call ends the run."
+)
+
+
+def with_terminal_verdict(sample, arguments, role, tool):
+    """Render the authored decision as one terminal tool-only turn."""
     import jsonschema
 
     function = tool["function"]
-    args = record["harness_completion"]["arguments"]
-    jsonschema.validate(args, function["parameters"])
+    jsonschema.validate(arguments, function["parameters"])
+    summary = arguments["summary"]
+    if not summary.strip() or len(summary) > 8000:
+        raise ValueError(f'{sample["id"]}: verdict summary must contain 1–8000 characters')
+    needs_rework = role.upper() in REVIEW_ROLES and arguments["verdict"] == "FAIL"
+    if needs_rework != ("rework" in arguments):
+        raise ValueError(f'{sample["id"]}: rework is required only for a failed reviewing role')
+
     name = function["name"]
     tools = [entry for entry in sample["tools"] if entry["function"]["name"] != name]
     messages = [dict(message) for message in sample["messages"]]
-    messages[0]["content"] += "\nComplete this worker step by calling submit-verdict."
+    if any(call["function"]["name"] == name for message in messages
+           for call in message.get("tool_calls", [])):
+        raise ValueError(f'{sample["id"]}: workflow already contains submit-verdict')
+    loss_mask = list(sample["loss_mask"])
+    messages[0]["content"] += "\n" + VERDICT_INSTRUCTION
+    if messages[-1]["role"] == "assistant":
+        if messages[-1].get("tool_calls"):
+            raise ValueError(f'{sample["id"]}: pending tool calls before terminal verdict')
+        messages.pop()
+        loss_mask.pop()
     messages.append({
         "role": "assistant", "content": "",
         "tool_calls": [{"id": "call_submit_verdict", "type": "function",
-                        "function": {"name": name, "arguments": args}}],
+                        "function": {"name": name, "arguments": arguments}}],
     })
     return {
-        **sample, "id": sample["id"] + "-with-verdict",
-        "group": "worker-harness-completion",
+        **sample, "group": "worker-harness-completion",
         "messages": messages, "tools": [*tools, tool],
-        "loss_mask": [*sample["loss_mask"], True],
+        "loss_mask": [*loss_mask, True],
     }
+
+
+def convert_verdict_decision(record, tool):
+    role = record["role"]
+    sample = {
+        "id": record["id"],
+        "messages": [
+            {"role": "system", "content": f"You are acting as {role} in Axiomant."},
+            {"role": "user", "content": record["situation"]},
+        ],
+        "tools": [], "loss_mask": [False, False],
+    }
+    return with_terminal_verdict(sample, record["arguments"], role, tool)
+
 
 def convert_exercise(r, failures):
     ctx = r.get("context") or {}
@@ -224,19 +259,18 @@ def main():
     ap.add_argument("--tokenizer", help="Local tokenizer or model ID for strict Qwen chat rendering")
     ap.add_argument("--seq-limit", type=int, default=8192)
     ap.add_argument("--submit-verdict-tool", type=pathlib.Path,
-                    help="Native submit-verdict tool definition exported from the Axiomant role")
+                    default=ROOT / "schema" / "axiomant" / "submit-verdict.json",
+                    help="Native submit-verdict tool definition (defaults to the bundled Axiomant schema)")
     args = ap.parse_args()
 
     outdir = pathlib.Path(args.out)
     outdir.mkdir(parents=True, exist_ok=True)
     failures = []
     groups = {}
-    completion_tool = None
-    if args.submit_verdict_tool:
-        completion_tool = json.loads(args.submit_verdict_tool.read_text())
-        if (completion_tool.get("type") != "function"
-                or completion_tool.get("function", {}).get("name") != "submit-verdict"):
-            ap.error("--submit-verdict-tool expects the native submit-verdict function definition")
+    completion_tool = json.loads(args.submit_verdict_tool.read_text())
+    if (completion_tool.get("type") != "function"
+            or completion_tool.get("function", {}).get("name") != "submit-verdict"):
+        ap.error("--submit-verdict-tool expects the native submit-verdict function definition")
 
     for name, conv in (("worker-runs-sft.jsonl", convert_run),
                        ("exercises-sft.jsonl", convert_exercise)):
@@ -247,10 +281,15 @@ def main():
         for r in load_jsonl(p):
             sample = conv(r, failures)
             if sample:
+                if completion := r.get("harness_completion"):
+                    sample = with_terminal_verdict(
+                        sample, completion["arguments"], r["worker_role"], completion_tool,
+                    )
                 groups.setdefault(sample["group"], []).append(sample)
-                if completion_tool and r.get("harness_completion"):
-                    completed = with_terminal_verdict(sample, r, completion_tool)
-                    groups.setdefault(completed["group"], []).append(completed)
+
+    for record in load_jsonl(ROOT / "data" / "train" / "axiomant-verdict-decisions.jsonl"):
+        sample = convert_verdict_decision(record, completion_tool)
+        groups.setdefault(sample["group"], []).append(sample)
 
     approx = True
     tok = None
