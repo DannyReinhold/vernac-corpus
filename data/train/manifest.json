@@ -1,5 +1,5 @@
 {
-  "version": "2.28.2-scenario-c-evidence",
+  "version": "2.28.5-raw-eval-followup",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -125,12 +125,14 @@
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 256,
+      "total": 282,
       "eval_protocol": 49,
       "verification_calibration": 13,
       "eval_protocol_bare": 49,
       "verification_calibration_bare": 13,
-      "errorclass_bare": 3
+      "errorclass_bare": 17,
+      "workflow_implementation": 3,
+      "workflow_plan": 9
     },
     "worker_runs": {
       "verification": 16,
@@ -143,9 +145,14 @@
       "warm_daemon": "ref-warm-001",
       "correction_loop": "ref-fix-001",
       "flyway_upgrade": "ref-mig-001",
-      "total": 23,
+      "total": 29,
       "incremental_bound_change": "ref-inc-001",
-      "batch3_change_traces": "ref-nat-001 (freight container margin), ref-nat-002 (library loan renewal counter), ref-nat-003 (invoice single-line limit), ref-nat-004 (parcel ubiquitous-language rename), ref-nat-005 (permit lifecycle state), ref-nat-006 (greenhouse cold-range extension), ref-nat-007 (rental reserved serial bound), ref-nat-008 (farm staple price cap), ref-mvc-001 (coop task board view component extraction), ref-mvc-002 (vineyard cellar additive fallback view), ref-mvc-003 (observatory visit board restyle), ref-mvc-004 (harbor mooring component restructure with pagination move), ref-mvc-005 (railway departure board platform number, combined domain+view+suite), ref-ev-001 (fleet refuel event payload with suite realignment), ref-ev-002 (press dispatch deferred archive listener with status extension), ref-ev-003 (bakery order compile-failure diagnose repair with deferred listener), ref-fixture-001 (ferry passage suite fixtures with maven-verified execution), ref-fixture-002 (harbor toll fixture bean repair with maven-caught failure)"
+      "batch3_change_traces": "ref-nat-001 (freight container margin), ref-nat-002 (library loan renewal counter), ref-nat-003 (invoice single-line limit), ref-nat-004 (parcel ubiquitous-language rename), ref-nat-005 (permit lifecycle state), ref-nat-006 (greenhouse cold-range extension), ref-nat-007 (rental reserved serial bound), ref-nat-008 (farm staple price cap), ref-mvc-001 (coop task board view component extraction), ref-mvc-002 (vineyard cellar additive fallback view), ref-mvc-003 (observatory visit board restyle), ref-mvc-004 (harbor mooring component restructure with pagination move), ref-mvc-005 (railway departure board platform number, combined domain+view+suite), ref-ev-001 (fleet refuel event payload with suite realignment), ref-ev-002 (press dispatch deferred archive listener with status extension), ref-ev-003 (bakery order compile-failure diagnose repair with deferred listener), ref-fixture-001 (ferry passage suite fixtures with maven-verified execution), ref-fixture-002 (harbor toll fixture bean repair with maven-caught failure)",
+      "model_discovery": [
+        "ref-discovery-001",
+        "ref-discovery-002",
+        "ref-discovery-003"
+      ]
     },
     "seed_tasks": {
       "batch1": 8,
@@ -164,7 +171,10 @@
     "not_executed": "jdbc/tools/ddd drills are decision drills without an executable model target (marked not_applicable)",
     "reclassification_2026_12_06": "All 27 exported worker runs were reframed as work on an existing model after the corpus review found change tickets implemented by pre-staged solutions with patch hand-over claims (example wr-tr-0001). The final train-target responses no longer claim patches; the honest activities (verification/diagnosis/escalation) now match ticket, responses and real outputs.",
     "flyway_acceptance": "ref-mig-001 re-verified with real Flyway OSS 10.22.0 on a disposable PostgreSQL 16: V1 migrate+validate, seed rows inserted separately, 1000 rejected pre-upgrade, V2 migrate+validate, flyway_schema_history shows both migrations success, old rows preserved, 1000 accepted, 1001 rejected (data/reference/runs/ref-mig-001/db/flyway-transcript.txt, replay: db/replay-flyway.sh)",
-    "eval_protocol_drills": "49/49 one-shot eval-protocol records carry the real_verification of their daemon-verified source exercises verbatim; no new vernac content was authored. 13/13 verdict records were live-verified on 2026-12-07 (6 valid: check valid + all scenarios PASSED; 7 invalid: check fails with the captured diagnostic, embedded per record)."
+    "eval_protocol_drills": "49/49 one-shot eval-protocol records carry the real_verification of their daemon-verified source exercises verbatim; no new vernac content was authored. 13/13 verdict records were live-verified on 2026-12-07 (6 valid: check valid + all scenarios PASSED; 7 invalid: check fails with the captured diagnostic, embedded per record).",
+    "model_discovery": "Three real single-session ScenarioCli MCP traces: list_symbols, incoming find_relationships, overlay regression red and green, saved verification. All six affected scenarios passed.",
+    "workflow_implementation": "Three independently replayed fixtures: generated schema with full PostgreSQL/Flyway upgrade and schema-check, generated inbound HTTP controller with three MockMvc requests, module descriptor publication and provider-binding generation.",
+    "raw_eval_followup": "Four new BARE implementation drills, nine passing ScenarioCli scenarios. Coverage: aggregate identity, mutable enum state and native behavior, optional-parameter guards and absent-field searches. Frozen acceptance tickets were not used as source files."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -179,22 +189,24 @@
       "wr-tr-0030"
     ],
     "exclusion_reason": "persistence-upgrade runs: the ticketed model change was never applied in the run; the embedded outputs verify only the unmodified seed solution (corpus review 2026-12-06, finding 1). They stay in the corpus marked sft_export=false / execution=unverified_change for transparency.",
-    "approved_reference_runs": 26,
+    "approved_reference_runs": 29,
     "gate": "harness/export_sft.py v2 (task-kind aware): blocks change tickets without a recorded in-session edit and without before/after acceptance; verification/diagnosis/escalation runs must contain no edit steps; full-Flyway tickets require flyway_verified evidence. Regression test harness/test_export_gate.py proves the pre-review wr-tr-0001 (change ticket, pre-staged) is rejected.",
     "exported_by_task_kind": {
       "verification": 16,
       "diagnosis": 9,
       "escalation": 2,
-      "change": 26
+      "change": 29
     },
     "exercises": {
-      "exported": 191,
-      "blocked": 0,
+      "exported": 220,
+      "blocked": 62,
       "by_kind": {
         "classic-exercise": 58,
         "not_applicable-decision-drill": 71,
-        "one-shot-eval-protocol": 49,
-        "one-shot-verdict-protocol": 13
+        "one-shot-eval-protocol-bare": 66,
+        "one-shot-verdict-protocol-bare": 13,
+        "workflow-implementation": 3,
+        "workflow-plan": 9
       },
       "gate": "harness/export_sft.py v3: exercises need verified execution + verification_note + real_verification (or an explicit not_applicable decision-drill note); one-shot answers must parse and match the embedded capture"
     }

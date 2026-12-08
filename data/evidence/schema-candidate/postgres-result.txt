@@ -1,0 +1,29 @@
+warning: unknown enum constant ResolutionScope.COMPILE
+  reason: class file for org.apache.maven.plugins.annotations.ResolutionScope not found
+warning: unknown enum constant ResolutionScope.COMPILE
+2 warnings
+[main] INFO org.flywaydb.core.FlywayExecutor - Database: <local-test-database> (PostgreSQL 16.9)
+[main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+[main] INFO org.flywaydb.core.internal.command.DbValidate - Successfully validated 2 migrations (execution time 00:00.018s)
+[main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+[main] INFO org.flywaydb.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+[main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "public" to version "20261208090000000 - initial inspection"
+[main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "public" to version "20261208090100000 - add inspector note"
+[main] INFO org.flywaydb.core.internal.command.DbMigrate - Successfully applied 2 migrations to schema "public", now at version v20261208090100000 (execution time 00:00.012s)
+[info] Migration replay matches the expected owned schema. Foreign application tables were ignored.
+[warn] This test used empty disposable databases. It is no guarantee for production data, locking, performance or deployment compatibility; review and approval remain your responsibility.
+[main] INFO org.flywaydb.core.FlywayExecutor - Database: <local-test-database> (PostgreSQL 16.9)
+[main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+[main] INFO org.flywaydb.core.internal.command.DbValidate - Successfully validated 2 migrations (execution time 00:00.003s)
+[main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+[main] INFO org.flywaydb.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+[main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "public" to version "20261208090000000 - initial inspection"
+[main] INFO org.flywaydb.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v20261208090000000 (execution time 00:00.011s)
+[main] INFO org.flywaydb.core.FlywayExecutor - Database: <local-test-database> (PostgreSQL 16.9)
+[main] INFO org.flywaydb.core.internal.command.DbValidate - Successfully validated 2 migrations (execution time 00:00.005s)
+[main] INFO org.flywaydb.core.internal.command.DbMigrate - Current version of schema "public": 20261208090000000
+[main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "public" to version "20261208090100000 - add inspector note"
+[main] INFO org.flywaydb.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v20261208090100000 (execution time 00:00.001s)
+[main] INFO org.flywaydb.core.FlywayExecutor - Database: <local-test-database> (PostgreSQL 16.9)
+[main] INFO org.flywaydb.core.internal.command.DbValidate - Successfully validated 2 migrations (execution time 00:00.005s)
+PASS: baseline migrated, existing row seeded, upgrade migrated and validated; row preserved with null note.

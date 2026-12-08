@@ -33,13 +33,12 @@ def main():
     ap.add_argument("--short-context", required=True)
     ap.add_argument("--tokenizer", required=True)
     ap.add_argument("--seq-limit", type=int, default=8192)
-    ap.add_argument("--groups", nargs="*", default=["one-shot-eval-protocol", "one-shot-verdict-protocol"])
+    ap.add_argument("--groups", nargs="*", default=["one-shot-eval-protocol-bare", "one-shot-verdict-protocol-bare"])
     args = ap.parse_args()
 
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(args.tokenizer)
-    short = open(args.short_context, encoding="utf-8").read()
-    MARK = "\n\n# Task\n\n"
+    short = open(args.short_context, encoding="utf-8").read().strip()
 
     fails = []
     checked = 0
@@ -48,25 +47,21 @@ def main():
         import os
         p = os.path.join(args.sft_chat, g + ".jsonl")
         if not os.path.isfile(p):
-            continue  # group not built yet
+            fails.append((g, "missing exported BARE group"))
+            continue
         for line in open(p, encoding="utf-8"):
             if not line.strip():
                 continue
-            s = json.loads(line)
-            # rebuild the BARE variant deterministically from the FULL source
-            msgs = s["messages"]
-            if len(msgs) != 2 or MARK not in (msgs[0].get("content") or ""):
-                continue
-            sample = {"messages": [
-                {"role": "system", "content": short},
-                {"role": "user", "content": msgs[0]["content"].split(MARK, 1)[1]},
-                {"role": "assistant", "content": msgs[1]["content"]}],
-                "loss_mask": [False, False, True]}
+            sample = json.loads(line)
             checked += 1
-            rid = s["id"]
-            roles = [m["role"] for m in sample["messages"]]
-            if roles != ["system", "user", "assistant"]:
-                fails.append((rid, "structure")); continue
+            rid = sample["id"]
+            roles = [message["role"] for message in sample["messages"]]
+            if roles != ["system", "user", "assistant"] or sample.get("loss_mask") != [False, False, True]:
+                fails.append((rid, "structure or loss mask"))
+                continue
+            if sample["messages"][0]["content"] != short:
+                fails.append((rid, "system context differs from short.md"))
+                continue
             prompt_text = tok.apply_chat_template(sample["messages"][:2], tokenize=False,
                                                    add_generation_prompt=True, enable_thinking=False)
             runner_ids = tok(prompt_text)["input_ids"]
@@ -90,7 +85,7 @@ def main():
     print("checked:", checked, "fails:", len(fails), "max_total_tokens:", max_len)
     for f in fails[:20]:
         print("  FAIL", f)
-    if fails:
+    if fails or not checked:
         sys.exit(1)
     print("BARE_PARITY ALL_PASS")
 

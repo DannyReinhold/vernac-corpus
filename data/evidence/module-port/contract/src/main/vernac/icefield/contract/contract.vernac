@@ -1,0 +1,7 @@
+namespace icefield.contract;
+
+value ProbeLabel(String);
+id ReadingId;
+port ReadingSource {
+    ReadingId sample(ProbeLabel label);
+}

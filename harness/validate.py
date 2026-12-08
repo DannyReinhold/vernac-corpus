@@ -6,12 +6,14 @@ import json
 import pathlib
 import sys
 
+from export_sft import workflow_evidence_issues
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TASKS = ROOT / "tasks"
 TRAIN = ROOT / "data" / "train"
 REFERENCE = ROOT / "data" / "reference"
 
-VERIFIED_EXECUTIONS = {"daemon_verified", "daemon_verified+postgres_verified", "daemon_verified+postgres_verified+flyway_verified"}
+VERIFIED_EXECUTIONS = {"compiler_verified+http_verified", "compiler_verified+module_verified", "compiler_verified+postgres_verified+flyway_verified", "daemon_verified", "daemon_verified+postgres_verified", "daemon_verified+postgres_verified+flyway_verified"}
 ONE_SHOT_KINDS = {"one-shot-eval-protocol", "one-shot-verdict-protocol"}
 
 
@@ -37,10 +39,18 @@ def check_exercise(r, failures):
             failures.append(f"{eid}: SFT-exportable exercise without real_verification block")
 
     tk = r.get("task_kind") or ""
+    if tk.endswith("-bare"):
+        short_context = (ROOT / "eval" / "contexts" / "short.md").read_text().strip()
+        context = r.get("context") or {}
+        if context.get("system") != short_context or "\n\n# Task\n\n" in context.get("user", ""):
+            failures.append(f"{eid}: BARE record must use separate short system and ticket messages")
+        tk = tk.removesuffix("-bare")
     expected = r.get("expected") or {}
     answer_text = (r.get("response") or {}).get("content") or expected.get("answer_json")
 
-    if tk in ONE_SHOT_KINDS:
+    if tk == "workflow-implementation":
+        failures.extend(f"{eid}: {issue}" for issue in workflow_evidence_issues(r))
+    elif tk in ONE_SHOT_KINDS:
         if not (r.get("context") or {}).get("user"):
             failures.append(f"{eid}: one-shot record without context.user (the composed prompt)")
         if not (r.get("response") or {}).get("content"):

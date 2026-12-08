@@ -1,0 +1,11 @@
+namespace signal.relay;
+
+suite BoundsRules {
+    scenario acceptsBoundary {
+        given valueAtLimit = RelayDelay(90);
+        expect valueAtLimit.intValue equals 90;
+    }
+    scenario rejectsOutside {
+        expect RelayDelay(91) is invalid;
+    }
+}

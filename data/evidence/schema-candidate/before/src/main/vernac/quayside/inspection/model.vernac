@@ -1,0 +1,6 @@
+namespace quayside.inspection;
+
+id InspectionId;
+value Location(String);
+aggregate Inspection[InspectionId](Location location);
+repository InspectionRepository for Inspection { }

@@ -1,0 +1,5 @@
+namespace water.sampling;
+
+value SampleVolume(int) validates {
+    require (self intValue <= 20) else OutsideBound.
+};

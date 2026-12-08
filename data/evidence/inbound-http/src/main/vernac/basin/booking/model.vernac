@@ -1,0 +1,32 @@
+namespace basin.booking;
+
+value BerthLabel(String) validates {
+    require !(self string isBlank) else BlankLabel.
+};
+
+usecase RequestBerth(BerthLabel) behavior {
+    execute java {
+        return;
+    }
+}
+
+adapter BerthApi inbound http uses RequestBerth requestBerth {
+    base "/berths";
+
+    request {
+        POST "/";
+        body BerthRequest;
+        execute requestBerth {
+            berthLabel <- body.label;
+        }
+        respond 204;
+    }
+
+    schema BerthRequest(String label);
+
+    errors {
+        when invalid request then respond 400 "INVALID_REQUEST" "Supply a JSON berth label.";
+        when validation then respond 422 "INVALID_LABEL" "A berth label is required.";
+        otherwise default;
+    }
+}

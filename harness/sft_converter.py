@@ -44,7 +44,7 @@ def load_jsonl(path):
 
 def group_of(r):
     tk = r.get("task_kind") or r.get("kind") or ""
-    if tk.startswith("one-shot"):
+    if tk.startswith("one-shot") or tk in {"workflow-plan", "workflow-implementation"}:
         return tk
     if r.get("kind") == "worker_run" or "run_id" in r:
         return "worker-multiturn"
@@ -147,6 +147,29 @@ def convert_run(r, failures):
             "tools": tools, "loss_mask": loss}
 
 
+def with_terminal_verdict(sample, record, tool):
+    """Build an opt-in completion target from a verified discovery workflow."""
+    import jsonschema
+
+    function = tool["function"]
+    args = record["harness_completion"]["arguments"]
+    jsonschema.validate(args, function["parameters"])
+    name = function["name"]
+    tools = [entry for entry in sample["tools"] if entry["function"]["name"] != name]
+    messages = [dict(message) for message in sample["messages"]]
+    messages[0]["content"] += "\nComplete this worker step by calling submit-verdict."
+    messages.append({
+        "role": "assistant", "content": "",
+        "tool_calls": [{"id": "call_submit_verdict", "type": "function",
+                        "function": {"name": name, "arguments": json.dumps(args)}}],
+    })
+    return {
+        **sample, "id": sample["id"] + "-with-verdict",
+        "group": "worker-harness-completion",
+        "messages": messages, "tools": [*tools, tool],
+        "loss_mask": [*sample["loss_mask"], True],
+    }
+
 def convert_exercise(r, failures):
     ctx = r.get("context") or {}
     exp = r.get("expected") or {}
@@ -192,12 +215,20 @@ def main():
     ap.add_argument("--corpus", default=str(ROOT))
     ap.add_argument("--export-dir", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--submit-verdict-tool", type=pathlib.Path,
+                    help="Native submit-verdict tool definition exported from the Axiomant role")
     args = ap.parse_args()
 
     outdir = pathlib.Path(args.out)
     outdir.mkdir(parents=True, exist_ok=True)
     failures = []
     groups = {}
+    completion_tool = None
+    if args.submit_verdict_tool:
+        completion_tool = json.loads(args.submit_verdict_tool.read_text())
+        if (completion_tool.get("type") != "function"
+                or completion_tool.get("function", {}).get("name") != "submit-verdict"):
+            ap.error("--submit-verdict-tool expects the native submit-verdict function definition")
 
     for name, conv in (("worker-runs-sft.jsonl", convert_run),
                        ("exercises-sft.jsonl", convert_exercise)):
@@ -209,6 +240,9 @@ def main():
             sample = conv(r, failures)
             if sample:
                 groups.setdefault(sample["group"], []).append(sample)
+                if completion_tool and r.get("harness_completion"):
+                    completed = with_terminal_verdict(sample, r, completion_tool)
+                    groups.setdefault(completed["group"], []).append(completed)
 
     approx = True
     tok = None

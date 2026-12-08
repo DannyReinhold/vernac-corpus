@@ -1,0 +1,1 @@
+PASS: module descriptors published, imported value reused, configured provider binding generated.
