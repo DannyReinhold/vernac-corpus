@@ -7,17 +7,19 @@ Qwen4-35B-A3B und A100 80GB mit Qwen3-4B-Instruct-2507).
 ## Dateien
 | Datei | Zweck |
 |---|---|
-| `pretokenize.py` | Rendert die SFT-Chat-Exports (`<group>.jsonl`) mit dem Chat-Template des ZIELMODELLS (tools + loss_mask), baut stratifizierten train/dev-Split, schreibt Token-Stats. Alle Pfade per CLI-Argument. |
+| `pretokenize.py` | Rendert die SFT-Chat-Exports (`<group>.jsonl`) mit dem Chat-Template des Zielmodells, prüft den festen Train-/Dev-Split und schreibt Token-Hashes. Alle Pfade per CLI-Argument. |
 | `train_lora.py` | LoRA-SFT auf pretokenisiertem jsonl. Basis/Tokenizer/Dataset/Output und alle Hyperparameter per Argument. Defaults spiegeln die Korpus-Laeufe (r=16, alpha=32, lr 1e-4, 2 Epochen, bf16). |
-| `train_launch.sh` | Launcher fuer RunPod-Pods: Umgebungsvariablen MODEL_DIR, DATASET_DIR, RUN_DIR, LOG_DIR, RATE (Pod-Preis/h), CAP_USD, MAXLEN, EPOCHS, LR, MICRO_BS, GRAD_ACCUM, COPY_TO_RAMDISK. Enthaelt Cost-Watcher (kill bei CAP_USD) und DONE-Marker. |
+| `train_launch.sh` | Launcher fuer RunPod-Pods: Umgebungsvariablen MODEL_DIR, DATASET_DIR, RUN_DIR, LOG_DIR, RATE (Pod-Preis/h), CAP_USD, MAXLEN, EPOCHS, LR, MICRO_BS, GRAD_ACCUM. |
 | `patch_transformers_kernels.py` | Idempotenter Per-Boot-Patch: entfernt transformers-Hub-Kernel-Mappings ohne torch-2.8-Builds (mamba-ssm, activation, rotary) zugunsten der nativen Implementierungen. |
 | `prefetch_kernels.py` | Laedt benoetigte kernels-community-Kernels (liger-kernels v4, einops v1) in den HF-Cache, damit Training mit HF_HUB_OFFLINE=1 laeuft. |
 
-## Ablauf pro Lauf
-1. Basismodell nach `<BASE>/models/<modell-slug>` laden (z.B. `hf download`)
-2. `pretokenize.py --model-dir ... --sft-chat-dir <exports> --dataset-dir <BASE>/dataset-<slug> --stats-file <BASE>/seq-stats-<slug>.json`
-3. Pod starten, `MODEL_DIR=... RATE=<preis> sh train_launch.sh` (detached)
-4. Ergebnis-Adapter: `<RUN_DIR>/final_adapter`
+## Vergleichbare Läufe
+
+Siehe [Benchmark und gemeinsamer Korpus](../docs/paired-benchmark.md).
+`pretokenize.py` nimmt den bereits assemblierten Split mit `--input` entgegen.
+`train_launch.sh` startet das explizit gestagte Modell und verwendet den geprüften
+Datensatz. Das Zeitlimit begrenzt den Trainingsprozess. Der Pod wird separat
+gestoppt.
 
 ## runs/ - Rohdaten und Ergebnisse pro Modell
 Jeder Lauf bekommt ein EIGENES Verzeichnis unter `train/runs/<modell-slug>/`

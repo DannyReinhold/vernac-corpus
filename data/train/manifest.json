@@ -1,5 +1,5 @@
 {
-  "version": "2.38.0-gen6-hard-skill-implementations",
+  "version": "2.39.0-paired-recovery-benchmark",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -166,7 +166,7 @@
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 713,
+      "total": 755,
       "eval_protocol": 49,
       "verification_calibration": 13,
       "eval_protocol_bare": 49,
@@ -182,7 +182,9 @@
       "gen4_verdicts": 56,
       "gen5_observed_repairs": 24,
       "gen5_postgres_integration": 2,
-      "gen6_hard_skill_implementations": 42
+      "gen6_hard_skill_implementations": 42,
+      "benchmark_red_green_repairs": 14,
+      "benchmark_paired_verdicts": 28
     },
     "worker_runs": {
       "verification": 16,
@@ -236,7 +238,8 @@
     "gen4": "56 combined workspaces passed model check and 152 named Vernac scenarios. 32 additionally passed 112 generated-code checks. 43 isolated one-file repairs have captured red/green outcomes. 56 paired verdicts and seven saved-state MCP replays.",
     "gen5": "24 replayed actual error classes on known independent workspaces, including six generated-Java failures. 67 diagnostic-recovery chat records assembled from these and the prior replay-backed repair corpus.",
     "gen5_integration": "Two distinct BARE implementation fixtures, four Vernac scenarios and eight executed PostgreSQL integration checks. Sixteen new real warm ScenarioCli MCP overlay repair sessions.",
-    "gen6": "42 BARE implementation tasks, 21 structural shapes across the seven hard-skill families, 112 passing Vernac scenarios and 88 runtime checks."
+    "gen6": "42 BARE implementation tasks, 21 structural shapes across the seven hard-skill families, 112 passing Vernac scenarios and 88 runtime checks.",
+    "paired_recovery": "Fourteen independently replayed compiler failures and restorations, twenty-eight verdict targets and fourteen feedback conversations across the seven hard-skill families. Identical sample IDs and chat data verified with native Qwen3 and Qwen4 templates."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -260,13 +263,13 @@
       "change": 57
     },
     "exercises": {
-      "exported": 645,
+      "exported": 687,
       "blocked": 68,
       "by_kind": {
         "workflow-implementation-bare": 5,
-        "one-shot-eval-protocol-bare": 432,
+        "one-shot-eval-protocol-bare": 446,
+        "one-shot-verdict-protocol-bare": 96,
         "not_applicable-decision-drill": 71,
-        "one-shot-verdict-protocol-bare": 68,
         "classic-exercise": 57,
         "workflow-implementation": 3,
         "workflow-plan": 9
@@ -305,5 +308,10 @@
     "train": 608,
     "dev": 58,
     "manifest": "data/evidence/gen6/mix.json"
+  },
+  "paired_training_mix": {
+    "train": 664,
+    "dev": 58,
+    "manifest": "data/evidence/benchmark-recovery/mix.json"
   }
 }

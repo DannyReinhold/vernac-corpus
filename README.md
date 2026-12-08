@@ -70,6 +70,8 @@ and never used as training data.
 
 ## Training and acceptance
 
+For comparable model runs, use the [paired fine-tuning benchmark](docs/paired-benchmark.md).
+
 Use the [Gen 5 preparation, training and acceptance commands](docs/round5.md).
 They record the exact train/dev inputs and keep the first-attempt and
 diagnostic-recovery scores visible separately. The current implementation pack adds

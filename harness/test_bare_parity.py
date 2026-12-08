@@ -64,7 +64,7 @@ def main():
                 continue
             prompt_text = tok.apply_chat_template(sample["messages"][:2], tokenize=False,
                                                    add_generation_prompt=True, enable_thinking=False)
-            runner_ids = tok(prompt_text)["input_ids"]
+            runner_ids = tok(prompt_text, add_special_tokens=False)["input_ids"]
             full_text = tok.apply_chat_template(sample["messages"], tokenize=False,
                                                 add_generation_prompt=False, enable_thinking=False)
             full_ids = tok(full_text, add_special_tokens=False)["input_ids"]

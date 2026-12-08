@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import tempfile
@@ -18,6 +19,36 @@ def tokenizer_fingerprint(tokenizer):
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
+
+def prefix_labels(tokenizer, sample, seq_limit):
+    """Use exact character boundaries when a native template has no generation blocks."""
+    messages = sample["messages"]
+    options = dict(tools=sample.get("tools") or None, tokenize=False, enable_thinking=False)
+    text = tokenizer.apply_chat_template(messages, add_generation_prompt=False, **options)
+    tokenized = tokenizer(text, add_special_tokens=False, return_offsets_mapping=True)
+    ids = tokenized["input_ids"]
+    labels = [-100] * len(ids)
+    if not 0 < len(ids) <= seq_limit:
+        raise ValueError(f"{sample['id']}: invalid sequence length")
+    for index, flag in enumerate(sample["loss_mask"]):
+        if not flag:
+            continue
+        prompt = tokenizer.apply_chat_template(messages[:index], add_generation_prompt=True, **options)
+        completed = tokenizer.apply_chat_template(messages[:index+1], add_generation_prompt=False, **options).rstrip()
+        if not (text.startswith(completed) and completed.startswith(prompt)):
+            raise ValueError(f"{sample['id']}: template cannot reconstruct assistant boundaries")
+        left, right = len(prompt), len(completed)
+        selected = [i for i, (start, end) in enumerate(tokenized["offset_mapping"])
+                    if start < right and end > left]
+        if not selected or any(not left <= tokenized["offset_mapping"][i][0] <
+                               tokenized["offset_mapping"][i][1] <= right for i in selected):
+            raise ValueError(f"{sample['id']}: token crosses assistant boundary")
+        if ids[selected[-1]] != tokenizer.eos_token_id:
+            raise ValueError(f"{sample['id']}: missing assistant EOS")
+        for i in selected:
+            labels[i] = ids[i]
+    return {"id": sample["id"], "group": sample["group"], "input_ids": ids, "labels": labels}
+
 def render(tokenizer, sample, seq_limit):
     messages = sample["messages"]
     mask = sample["loss_mask"]
@@ -25,6 +56,8 @@ def render(tokenizer, sample, seq_limit):
         flag and message["role"] != "assistant" for flag, message in zip(mask, messages)
     ):
         raise ValueError(f"{sample['id']}: invalid message loss mask")
+    if not re.search(r"{%-?\s*generation\s*-?%}", tokenizer.get_chat_template()):
+        return prefix_labels(tokenizer, sample, seq_limit)
     encoded = tokenizer.apply_chat_template(
         messages, tools=sample.get("tools") or None, tokenize=True, return_dict=True,
         return_assistant_tokens_mask=True, add_generation_prompt=False, enable_thinking=False,

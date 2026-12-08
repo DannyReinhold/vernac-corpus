@@ -76,9 +76,13 @@ def verify_rendered(directory, tokenizer):
         )
         final = rendered.rsplit("<|im_start|>assistant", 1)[-1]
         assert final.count("<tool_call>") == 1, sample["id"]
-        assert "<function=submit-verdict>" in final, sample["id"]
-        for key, value in call["function"]["arguments"].items():
-            assert f"<parameter={key}>\n{value}\n</parameter>" in final, sample["id"]
+        payload = final.split("<tool_call>", 1)[1].split("</tool_call>", 1)[0].strip()
+        if payload.startswith("{"):
+            assert json.loads(payload) == call["function"], sample["id"]
+        else:
+            assert "<function=submit-verdict>" in payload, sample["id"]
+            for key, value in call["function"]["arguments"].items():
+                assert f"<parameter={key}>\n{value}\n</parameter>" in payload, sample["id"]
     print(f"{len(samples)} terminal verdicts rendered successfully")
 
 

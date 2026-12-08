@@ -364,10 +364,10 @@ def exercise_exportable(r):
                 files = answer.get("files")
                 if not isinstance(files, dict) or not files:
                     reasons.append("eval-protocol answer has no files object")
-                elif r.get("id", "").startswith(("exercise-lc-", "exercise-repair-", "exercise-gen4-", "exercise-gen5-", "exercise-gen6-")):
+                elif r.get("id", "").startswith(("exercise-lc-", "exercise-repair-", "exercise-gen4-", "exercise-gen5-", "exercise-gen6-", "exercise-bench-")):
                     reasons.extend(scoped_evidence_issues(r, files))
             elif tk == "one-shot-verdict-protocol":
-                if r.get("id", "").startswith("exercise-gen4-"):
+                if r.get("id", "").startswith(("exercise-gen4-", "exercise-bench-")):
                     reasons.extend(verdict_workspace_issues(r))
                 verdict = answer.get("verdict")
                 if verdict not in ("valid", "invalid"):

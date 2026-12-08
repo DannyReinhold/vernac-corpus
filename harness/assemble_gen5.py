@@ -49,6 +49,28 @@ def recovery_samples():
             }
 
 
+def benchmark_recovery_samples():
+    folder = ROOT / "data/train"
+    sources = {r["id"]: r for path in folder.glob("exercises-gen6-*-bare.jsonl") for r in load_jsonl(path)}
+    for row in load_jsonl(folder / "exercises-benchmark-repair-bare.jsonl"):
+        source = sources[row["implementation_id"]]
+        evidence = row["real_verification"]
+        yield {
+            "id": row["id"] + "-feedback",
+            "group": "diagnostic-recovery",
+            "messages": [
+                {"role": "system", "content": source["context"]["system"]},
+                {"role": "user", "content": source["context"]["user"]},
+                {"role": "assistant", "content": json.dumps({"files": row["expected"]["start_files"]})},
+                {"role": "user", "content": recovery_feedback(
+                    {"reason": "daemon check failed"}, json.dumps(evidence["start_check"]),
+                )},
+                {"role": "assistant", "content": row["response"]["content"]},
+            ],
+            "tools": [], "loss_mask": [False, False, False, False, True],
+        }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chat", type=Path, required=True)
@@ -60,6 +82,10 @@ def main():
     if missing:
         parser.error("Gen 6 implementation coverage missing from export: " + ", ".join(sorted(missing)))
     samples.extend(recovery_samples())
+    benchmark_rows = list(benchmark_recovery_samples())
+    if not {row["id"].removesuffix("-feedback") for row in benchmark_rows} <= implementation_ids:
+        parser.error("benchmark repair missing from verified export")
+    samples.extend(benchmark_rows)
     splits = {"train": [], "dev": []}
     seen = set()
     for sample in samples:

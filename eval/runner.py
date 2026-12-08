@@ -109,7 +109,7 @@ def live_answer(cfg, context, ticket_text, followup=()):
         req = urllib.request.Request(
             cfg["base_url"].rstrip("/") + "/chat/completions",
             data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json", "User-Agent": "vc-eval-runner/1.0",
+            headers={"Content-Type": "application/json",
                      "User-Agent": "vc-eval/1.0",
                      "Authorization": "Bearer " + key})
         try:
@@ -349,7 +349,11 @@ def main():
     all_ids = sorted(i[:-5] for i in os.listdir(tickets_dir)
                      if i.endswith(".json") and i.startswith("ev-acc-"))
     ids = [i for i in all_ids if not args.only or i in set(args.only)]
-    if args.limit:
+    if args.only and set(args.only) - set(all_ids):
+        ap.error("unknown --only ticket ID")
+    if args.limit is not None:
+        if args.limit < 1:
+            ap.error("--limit must be positive")
         ids = ids[:args.limit]
 
     global RAW_DIR
@@ -375,7 +379,7 @@ def main():
                 save_raw(tid, "", {"answer": answer, **output})
             else:
                 prompt = ticket_prompt(t, not args.legacy_prompt)
-                save_raw(tid, "", {"prompt": prompt})
+                save_raw(tid, "", {"prompt": prompt, "system_context": ctx})
                 raw = live_answer(cfg, ctx, prompt)
                 det = evaluate_answer(t, raw, cfg, ev, ctx, args.repair_turns)
         except Exception as e:
