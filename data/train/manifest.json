@@ -1,5 +1,5 @@
 {
-  "version": "2.27.3",
+  "version": "2.28.0-bare-eval-parity",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -120,9 +120,11 @@
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 191,
+      "total": 253,
       "eval_protocol": 49,
-      "verification_calibration": 13
+      "verification_calibration": 13,
+      "eval_protocol_bare": 49,
+      "verification_calibration_bare": 13
     },
     "worker_runs": {
       "verification": 16,
@@ -200,6 +202,8 @@
     "escalation": "the run resolves a genuinely open decision human-side (marked as such) and verifies the saved model.",
     "change": "a ticketed implementation/repair/migration: requires a reproducible start, a RECORDED in-session edit (apply_edits/apply_checked), the resulting patch reference and a before/after acceptance. Currently the three reference runs ref-warm-001, ref-fix-001, ref-mig-001.",
     "one-shot-eval-protocol": "a one-shot acceptance-eval-style implementation task: single user message with role contract, vernac reference and syntax reference, eval ticket text requesting exact files and scenario ids; trained answer is the single JSON object {\"files\": {...}} with the daemon-verified solution.",
-    "one-shot-verdict-protocol": "a one-shot verification task: the ticket contains the workspace files; trained answer is {\"verdict\": \"valid\"} for models whose check and scenarios pass, or {\"verdict\": \"invalid\", \"root_cause\": \"...\"} grounded in the real captured daemon diagnostic."
+    "one-shot-verdict-protocol": "a one-shot verification task: the ticket contains the workspace files; trained answer is {\"verdict\": \"valid\"} for models whose check and scenarios pass, or {\"verdict\": \"invalid\", \"root_cause\": \"...\"} grounded in the real captured daemon diagnostic.",
+    "one-shot-eval-protocol-bare": "BARE (short-context) variant of one-shot-eval-protocol: system message is the acceptance-harness short context (contexts/short.md, no Vernac reference or examples), user message is the eval ticket text; trained answer unchanged (the daemon-verified {\"files\": {...}} JSON). Added 2026-12-08 after scenario c (ft-short 1/50 vs base-short 2/50): the adapter had been trained only on FULL-prompt drills, so training and eval prompts diverged. Generator vc-eval gen_bare_drills; Qwen-tokenizer parity check confirmed system+user prefix is token-identical to the serving prompt.",
+    "one-shot-verdict-protocol-bare": "BARE (short-context) variant of one-shot-verdict-protocol: same harness composition (system=short context, user=ticket with embedded workspace files); trained verdict/root_cause unchanged and grounded in the same real daemon diagnostics."
   }
 }
