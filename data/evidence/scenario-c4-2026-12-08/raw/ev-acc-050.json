@@ -1,0 +1,1 @@
+{"id": "ev-acc-050", "raw_answer": "{\"verdict\": \"invalid\", \"root_cause\": \"The model declares a bounded context in the root namespace instead of a named namespace.\"}", "answer": {"verdict": "invalid", "root_cause": "The model declares a bounded context in the root namespace instead of a named namespace."}}

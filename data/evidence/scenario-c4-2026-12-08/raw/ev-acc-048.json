@@ -1,0 +1,1 @@
+{"id": "ev-acc-048", "raw_answer": "{\"verdict\": \"invalid\", \"root_cause\": \"The model declares two bounded contexts in one namespace.\"}", "answer": {"verdict": "invalid", "root_cause": "The model declares two bounded contexts in one namespace."}}
