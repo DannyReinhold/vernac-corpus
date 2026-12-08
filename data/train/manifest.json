@@ -1,5 +1,5 @@
 {
-  "version": "2.28.1-errorclass-drills",
+  "version": "2.28.2-scenario-c-evidence",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -112,6 +112,11 @@
       "date": "2026-12-08",
       "commit": "d59c3fbf3e8247aca5fb4c3e1ac4eba60ad4a6a4",
       "note": "live baseline evidence: the unfine-tuned Qwen4-35B-A3B base model ran the 50 frozen eval tickets (record mode) against the real Vernac 1.0.0 daemon in two context configurations - full reference context 11/50 (22%), short context without language reference 2/50 (4%); per-ticket records and report committed under data/evidence/live-baseline-2026-12-08/; short-context failures are dominated by real daemon syntax errors (legitimate baseline), and scenario c (fine-tuned model, short context) stays open until the SFT run"
+    },
+    {
+      "date": "2026-12-08",
+      "commit": "1991f8df447ad73f43470993c9fa01c7db5ad492",
+      "note": "scenario-c evidence: all acceptance runs of 2026-12-08 committed under data/evidence/scenario-c-2026-12-08/ (originals: ft-full 5/50, ft-short 1/50, base-full 11/50, base-short 2/50; raw-capture repetitions with per-ticket raw answers and full daemon outputs: base-short-raw 50/50 done 2 passes, ft-short-raw 37/50 done 0 passes, base-full-raw 23/50 done 7 passes, ft-full-raw not started - raw arms aborted for GPU cost). Deep analysis: the SFT adapter learned protocol compliance and namespace placement (37/37 raw tickets ok, vs. base-short missing namespaces in 45/50) but under the BARE short-context harness prompt falls back into an invented brace-style construct grammar (value/enum/aggregate with braces, first error typically line 3); correct construct syntax is coupled to the FULL drill prompt format. Eval tickets and FROZEN digests untouched."
     }
   ],
   "composition": {
