@@ -1,0 +1,14 @@
+PASS: service.accepted
+PASS: service.demo-rejected
+PASS: port.configured-offset
+PASS: port.negative-offset
+PASS: event.synchronous-delivery
+PASS: event.payload-order-and-no-duplicates
+PASS: event.recording-contract
+PASS: patch.set-length
+PASS: patch.explicit-null-clears
+PASS: patch.omitted-is-unchanged
+PASS: http.created-json
+PASS: http.response-id
+PASS: http.malformed-json
+PASS: http.domain-validation

@@ -6,14 +6,13 @@ import json
 import pathlib
 import sys
 
-from export_sft import scoped_evidence_issues, workflow_evidence_issues
+from export_sft import VERIFIED_EXECUTIONS, scoped_evidence_issues, workflow_evidence_issues
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TASKS = ROOT / "tasks"
 TRAIN = ROOT / "data" / "train"
 REFERENCE = ROOT / "data" / "reference"
 
-VERIFIED_EXECUTIONS = {"compiler_verified+http_verified", "compiler_verified+module_verified", "compiler_verified+postgres_verified+flyway_verified", "daemon_verified", "daemon_verified+postgres_verified", "daemon_verified+postgres_verified+flyway_verified"}
 ONE_SHOT_KINDS = {"one-shot-eval-protocol", "one-shot-verdict-protocol"}
 
 
@@ -69,7 +68,7 @@ def check_exercise(r, failures):
                     evidence = r.get("real_verification") or {}
                     if eid.startswith(("exercise-lc-", "exercise-repair-")):
                         failures.extend(f"{eid}: {issue}" for issue in scoped_evidence_issues(r, files))
-                    needs_suite = evidence.get("scope") != "model_only"
+                    needs_suite = evidence.get("scope") not in {"model_only", "model_and_runtime"}
                     if (expected.get("solution") not in files.values()
                             or needs_suite and expected.get("scenarios") not in files.values()):
                         failures.append(f"{eid}: eval-protocol answer does not contain the expected solution/scenarios verbatim")

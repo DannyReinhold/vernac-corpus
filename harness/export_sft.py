@@ -34,7 +34,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERIFIED_EXECUTIONS = {"compiler_verified+http_verified", "compiler_verified+module_verified", "compiler_verified+postgres_verified+flyway_verified", "daemon_verified", "daemon_verified+postgres_verified",
+VERIFIED_EXECUTIONS = {"compiler_verified+runtime_verified", "compiler_verified+http_verified", "compiler_verified+module_verified", "compiler_verified+postgres_verified+flyway_verified", "daemon_verified", "daemon_verified+postgres_verified",
                        "daemon_verified+postgres_verified+flyway_verified"}
 EDIT_TOOLS = {"apply_edits", "apply_checked"}
 ONE_SHOT_KINDS = {"one-shot-eval-protocol", "one-shot-verdict-protocol"}
@@ -209,8 +209,15 @@ def workflow_evidence_issues(record):
     if not isinstance(transcript, str) or not transcript.startswith("data/evidence/"):
         return ["workflow implementation missing a corpus verification transcript"]
     transcript_path = ROOT / transcript
-    if not transcript_path.is_file() or "PASS:" not in transcript_path.read_text():
-        return ["workflow implementation transcript missing or without a passing result"]
+    if not transcript_path.is_file():
+        return ["workflow implementation transcript missing"]
+    transcript = transcript_path.read_text()
+    if "PASS:" not in transcript:
+        return ["workflow implementation transcript without a passing result"]
+    if record.get("execution") == "compiler_verified+runtime_verified":
+        issues = runtime_evidence_issues(record)
+        if issues:
+            return issues
     try:
         answer = json.loads(record["response"]["content"])
     except (KeyError, TypeError, json.JSONDecodeError):
@@ -230,10 +237,25 @@ def workflow_evidence_issues(record):
     return []
 
 
+def runtime_evidence_issues(record):
+    transcript = (record.get("real_verification") or {}).get("transcript")
+    if not isinstance(transcript, str) or not transcript.startswith("data/evidence/"):
+        return ["runtime verification needs a corpus transcript"]
+    path = ROOT / transcript
+    if not path.is_file():
+        return ["runtime verification transcript missing"]
+    named_checks = (record.get("expected") or {}).get("runtime_checks") or []
+    passed = {line.removeprefix("PASS: ") for line in path.read_text().splitlines()
+              if line.startswith("PASS: ")}
+    if not named_checks or not set(named_checks) <= passed:
+        return ["runtime verification missing named check results"]
+    return []
+
+
 def scoped_evidence_issues(record, files):
     evidence = record.get("real_verification") or {}
     scope = evidence.get("scope")
-    if scope not in {"model_only", "model_and_scenarios"}:
+    if scope not in {"model_only", "model_and_runtime", "model_and_scenarios"}:
         return ["invalid or missing scoped verification"]
     if (evidence.get("check") or {}).get("valid") is not True:
         return ["scoped verification needs a passing model check"]
@@ -248,9 +270,11 @@ def scoped_evidence_issues(record, files):
         return ["answer files differ from independently verified files"]
     scenario_ids = (record.get("expected") or {}).get("scenario_ids") or []
     outcomes = (evidence.get("test") or {}).get("outcomes") or {}
-    if scope == "model_only":
+    if scope in {"model_only", "model_and_runtime"}:
         if outcomes or scenario_ids or any(path.startswith("src/test/vernac/") for path in files):
-            return ["model-only verification carries scenario claims"]
+            return ["verification without a Vernac suite carries scenario claims"]
+        if scope == "model_and_runtime":
+            return runtime_evidence_issues(record)
     elif (not scenario_ids or {key.rsplit(".", 1)[-1] for key in outcomes} != set(scenario_ids)
           or any(status != "PASSED" for status in outcomes.values())):
         return ["missing or failing scoped scenario evidence"]
@@ -272,14 +296,14 @@ def exercise_exportable(r):
     if r.get("verified") is not True:
         reasons.append("verified is not true")
     tk = r.get("task_kind") or ""
-    if tk == "workflow-implementation":
-        reasons.extend(workflow_evidence_issues(r))
     if tk.endswith("-bare"):
         short_context = (ROOT / "eval" / "contexts" / "short.md").read_text().strip()
         context = r.get("context") or {}
         if context.get("system") != short_context or "\n\n# Task\n\n" in context.get("user", ""):
             reasons.append("BARE record must use separate short system and ticket messages")
         tk = tk.removesuffix("-bare")
+    if tk == "workflow-implementation":
+        reasons.extend(workflow_evidence_issues(r))
     expected = r.get("expected") or {}
     answer_text = (r.get("response") or {}).get("content") or expected.get("answer_json")
     if tk in ONE_SHOT_KINDS:

@@ -1,5 +1,5 @@
 {
-  "version": "2.30.0-verified-round3",
+  "version": "2.31.0-behavior-contracts",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -136,6 +136,10 @@
     {
       "date": "2026-12-08",
       "note": "Round 3 preflight: repaired short prompt composition; scoped verifier evidence; excluded explicit acceptance namespace collisions, including existing records; added compiler repair drills and real warm-daemon traces; fixed Qwen tool argument rendering."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Added five BARE contracts with executed behavior across services, ports, events, tri-state PATCH and HTTP. Replayed all 14 existing model-only DTO and HTTP answers against generated Java."
     }
   ],
   "composition": {
@@ -144,7 +148,7 @@
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 485,
+      "total": 490,
       "eval_protocol": 49,
       "verification_calibration": 13,
       "eval_protocol_bare": 49,
@@ -153,7 +157,8 @@
       "workflow_implementation": 3,
       "workflow_plan": 9,
       "langcover": 187,
-      "compiler_repair_bare": 16
+      "compiler_repair_bare": 16,
+      "workflow_implementation_bare": 5
     },
     "worker_runs": {
       "verification": 16,
@@ -196,7 +201,8 @@
     "model_discovery": "Three real single-session ScenarioCli MCP traces: list_symbols, incoming find_relationships, overlay regression red and green, saved verification. All six affected scenarios passed.",
     "workflow_implementation": "Three independently replayed fixtures: generated schema with full PostgreSQL/Flyway upgrade and schema-check, generated inbound HTTP controller with three MockMvc requests, module descriptor publication and provider-binding generation.",
     "raw_eval_followup": "Four new BARE implementation drills, nine passing ScenarioCli scenarios. Coverage: aggregate identity, mutable enum state and native behavior, optional-parameter guards and absent-field searches. Frozen acceptance tickets were not used as source files.",
-    "round3": "187 language coverage checks passed; 374 per-record scenario outcomes passed across 173 language coverage drills. 14 drills are model-check only. 16 compiler repairs have real red/green checks and 36 passing scenarios; six also have warm MCP replays."
+    "round3": "187 language coverage checks passed; 374 per-record scenario outcomes passed across 173 language coverage drills. 14 drills have separate generated-code verification. 16 compiler repairs have real red/green checks and 36 passing scenarios; six also have warm MCP replays.",
+    "behavior_contracts": "Five new BARE workflows passed 14 runtime checks against generated code. The six existing DTO/PATCH and eight existing inbound HTTP answers also passed 34 generated-code checks. Evidence and replay in data/evidence/behavior-contracts."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -220,9 +226,10 @@
       "change": 34
     },
     "exercises": {
-      "exported": 417,
+      "exported": 422,
       "blocked": 68,
       "by_kind": {
+        "workflow-implementation-bare": 5,
         "one-shot-eval-protocol-bare": 265,
         "not_applicable-decision-drill": 71,
         "classic-exercise": 57,

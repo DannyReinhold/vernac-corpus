@@ -1,0 +1,26 @@
+namespace weatherstation.calibration;
+
+value Reading(int tenths) validates {
+    require (self tenths >= -1000) else BelowSensorRange.
+};
+
+port CalibratedSensor {
+    Reading current();
+}
+
+adapter FixedCalibratedSensor implements CalibratedSensor {
+    configuration {
+        int offset from "weatherstation.calibration.offset";
+    }
+    behavior {
+        public Reading current() java {
+            return Reading.of(150 + self.offset());
+        }
+    }
+};
+
+usecase ReadCalibratedSensor() returns Reading uses CalibratedSensor sensor behavior {
+    execute vernac {
+        return sensor current.
+    }
+};

@@ -91,6 +91,16 @@ def main() -> int:
     ok &= check("repair without failing start blocked", not good, "; ".join(reasons))
     expect("real warm compiler repair exported", "ref-repair-001", True)
 
+    runtime = exercises["exercise-behavior-event"]
+    good, reasons = gate.exercise_exportable(runtime)
+    ok &= check("runtime-verified BARE workflow exported", good, "; ".join(reasons))
+    runtime["expected"] = dict(runtime["expected"], runtime_checks=["event.unsupported-claim"])
+    good, reasons = gate.exercise_exportable(runtime)
+    ok &= check("runtime workflow without named evidence blocked", not good, "; ".join(reasons))
+    dto = exercises["exercise-lc-dto-001"]
+    good, reasons = gate.exercise_exportable(dto)
+    ok &= check("language drill with runtime evidence exported", good, "; ".join(reasons))
+
     print("ALL PASS" if ok else "FAILURES PRESENT")
     return 0 if ok else 1
 

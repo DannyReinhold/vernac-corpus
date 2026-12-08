@@ -1,0 +1,34 @@
+namespace kinetoscope.screening;
+
+id ScreeningId;
+
+value ScreeningLabel(String) validates {
+    require !(self string isBlank) else BlankScreeningLabel.
+};
+
+usecase CreateScreening(ScreeningLabel label) returns (ScreeningId screeningId, ScreeningLabel echo) behavior {
+    execute java {
+        return Result.of(ScreeningId.create(), label);
+    }
+};
+
+adapter ScreeningApi inbound http uses CreateScreening createScreening {
+    base "/screenings";
+    create {
+        POST "/";
+        body CreateScreeningRequest;
+        execute createScreening { label <- body.label; }
+        respond 201 ScreeningResponse using toResponse;
+    }
+    schema CreateScreeningRequest(String label);
+    schema ScreeningResponse(UUID id, String label);
+    mapping toResponse: ScreeningResponse <- CreateScreening.Result {
+        id <- source.screeningId;
+        label <- source.echo;
+    }
+    errors {
+        when invalid request then respond 400 "INVALID_REQUEST" "Supply a JSON screening label.";
+        when validation then respond 422 "INVALID_LABEL" "A screening label is required.";
+        otherwise default;
+    }
+};

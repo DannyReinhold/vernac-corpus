@@ -1,0 +1,22 @@
+namespace archive.annotation;
+
+port AnnotationSink {
+    void flush();
+}
+
+adapter AnnotationMapper implements AnnotationSink {
+    schema AnnotationUpdate(patch String? text);
+    schema AnnotationSummary(patch int? length);
+    mapping summarize: AnnotationSummary <- AnnotationUpdate {
+        return AnnotationSummary length: (match (source text) {
+            set text => Patch set: (text length),
+            clear => Patch clear,
+            unchanged => Patch unchanged
+        }).
+    }
+    behavior {
+        public void flush() {
+            require true else FlushRejectedPigeon.
+        }
+    }
+};

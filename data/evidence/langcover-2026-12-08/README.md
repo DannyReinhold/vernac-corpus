@@ -35,9 +35,8 @@ eclipse-temurin:25-jdk, domain profile):
 - model check: valid for all 23 families (see evidence-langcover/*.check.json)
 - scenario test: 374 scenario outcomes across 173 drills in 21 testable families, all PASSED
   (see evidence-langcover/*.test.json)
-- dto-patch-mapping and http-inbound-adapter are check-only families: their
-  adapters declare Spring MVC wiring that the domain-profile test compile
-  does not provide; the model check is the verification evidence.
+- dto-patch-mapping and http-inbound-adapter have separate generated-code
+  runtime checks for all 14 drills. See [the replay](../behavior-contracts/README.md).
 
 ## Files
 

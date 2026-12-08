@@ -1,0 +1,33 @@
+namespace hatchery.trayindex;
+
+value TrayLabel(String) validates {
+    require !(self string isBlank) else BlankTrayLabel.
+};
+
+recorded event TrayLabelRecorded(TrayLabel trayLabel);
+
+port TrayLabelIndex {
+    void store(TrayLabel trayLabel);
+}
+
+adapter MemoryTrayLabelIndex implements TrayLabelIndex {
+    behavior {
+        public void store(TrayLabel trayLabel) {
+            require !(trayLabel string isBlank) else BlankTrayLabel.
+        }
+    }
+};
+
+synchronous listener IndexRecordedTray on TrayLabelRecorded uses TrayLabelIndex index behavior {
+    execute {
+        index store: (event trayLabel).
+    }
+};
+
+
+usecase RecordTray(TrayLabel label) returns TrayLabel behavior {
+    execute java {
+        self.emit(TrayLabelRecorded.create(label));
+        return label;
+    }
+};

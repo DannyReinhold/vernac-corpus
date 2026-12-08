@@ -1,0 +1,20 @@
+namespace luthier.intake;
+
+value InstrumentCode(String) validates {
+    require !(self string isBlank) else BlankInstrumentCode.
+};
+
+value IntakeResult = ACCEPTED | REJECTED;
+
+service IntakePolicy behavior {
+    public IntakeResult accepts(InstrumentCode instrumentCode) {
+        require !((instrumentCode string) startsWith: "DEMO-") else DemoInstrument.
+        return IntakeResult ACCEPTED.
+    }
+};
+
+usecase InspectInstrument(InstrumentCode instrumentCode) returns IntakeResult uses IntakePolicy guard behavior {
+    execute java {
+        return self.guard().accepts(instrumentCode);
+    }
+};

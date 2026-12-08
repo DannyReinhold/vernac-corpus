@@ -44,7 +44,7 @@ def load_jsonl(path):
 
 def group_of(r):
     tk = r.get("task_kind") or r.get("kind") or ""
-    if tk.startswith("one-shot") or tk in {"workflow-plan", "workflow-implementation"}:
+    if tk.startswith("one-shot") or tk in {"workflow-plan", "workflow-implementation", "workflow-implementation-bare"}:
         return tk
     if r.get("kind") == "worker_run" or "run_id" in r:
         return "worker-multiturn"
