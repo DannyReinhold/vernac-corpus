@@ -1,0 +1,1 @@
+{"verdict": "invalid", "root_cause": "No model or test-suite files were available in the provided workspace context to inspect, so neither the daemon check nor any scenario could be confirmed as passing."}

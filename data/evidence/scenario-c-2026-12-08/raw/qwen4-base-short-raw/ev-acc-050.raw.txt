@@ -1,0 +1,1 @@
+{"verdict": "invalid", "root_cause": "No model or test files are present in the workspace, so there is no bounded context for the daemon to check and no scenarios that can pass."}
