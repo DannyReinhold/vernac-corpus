@@ -1,0 +1,101 @@
+{
+ "exercise-classic": {
+  "n": 57,
+  "total": 97740,
+  "min": 1535,
+  "p50": 1701,
+  "p90": 1904,
+  "p95": 1981,
+  "max": 1999
+ },
+ "one-shot-eval-protocol-bare": {
+  "n": 364,
+  "total": 281306,
+  "min": 470,
+  "p50": 715,
+  "p90": 1037,
+  "p95": 1197,
+  "max": 1341
+ },
+ "one-shot-verdict-protocol-bare": {
+  "n": 68,
+  "total": 48062,
+  "min": 435,
+  "p50": 697,
+  "p90": 800,
+  "p95": 803,
+  "max": 1209
+ },
+ "worker-harness-completion": {
+  "n": 23,
+  "total": 52745,
+  "min": 425,
+  "p50": 2911,
+  "p90": 3709,
+  "p95": 3721,
+  "max": 3727
+ },
+ "worker-multiturn": {
+  "n": 52,
+  "total": 160749,
+  "min": 1635,
+  "p50": 2192,
+  "p90": 4642,
+  "p95": 4879,
+  "max": 5262
+ },
+ "workflow-implementation-bare": {
+  "n": 5,
+  "total": 2718,
+  "min": 476,
+  "p50": 525,
+  "p90": 629,
+  "p95": 629,
+  "max": 629
+ },
+ "workflow-implementation": {
+  "n": 3,
+  "total": 2371,
+  "min": 401,
+  "p50": 557,
+  "p90": 1413,
+  "p95": 1413,
+  "max": 1413
+ },
+ "workflow-plan": {
+  "n": 9,
+  "total": 1774,
+  "min": 168,
+  "p50": 184,
+  "p90": 230,
+  "p95": 230,
+  "max": 230
+ },
+ "ALL": {
+  "n": 581,
+  "total": 647465,
+  "min": 168,
+  "p50": 778,
+  "p90": 1896,
+  "p95": 3223,
+  "max": 5262,
+  "over_16384": 0,
+  "over_32768": 0
+ },
+ "dev_ids": [
+  "exercise-behavior-service",
+  "exercise-gen4-query-04-invalid",
+  "exercise-lc-svc-004",
+  "exercise-tr-0004",
+  "exercise-tr-0012",
+  "exercise-tr-0034",
+  "exercise-tr-0045",
+  "exercise-wfi-0003",
+  "exercise-wfp-0009",
+  "ref-mig-001",
+  "ref-mvc-003",
+  "ref-repair-001",
+  "wr-tr-0004",
+  "wr-tr-0015"
+ ]
+}
