@@ -1,5 +1,5 @@
 {
-  "version": "2.32.0-axiomant-verdict",
+  "version": "2.33.0-scenario-c3-evidence",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -144,6 +144,11 @@
     {
       "date": "2026-12-08",
       "note": "Added the user-supplied native submit-verdict contract. Converter replaces the terminal prose in nine replay-backed workflows and includes seven authored verdict drills."
+    },
+    {
+      "date": "2026-12-08",
+      "commit": "c95f4dc4",
+      "note": "scenario-c3 evidence: THIRD SFT generation (Gen 3 final_adapter, trained on corpus 2ee9438f manifest 2.32.0: langcover 187 drills + BARE one-shots + errorclass + verdict drills, 419 samples, 204 steps, train_loss 0.3571) evaluated on the FULL 50 frozen eval tickets in 3 blocks, committed under data/evidence/scenario-c3-2026-12-08/. ft3-short (BARE): 8/50 (16%) - first generation with real implementation passes (vo-bounds 001/003/004, enum-lifecycle 005/007, aggregate-invariant 009) plus verification 049/050. References: ft2-short 3/50, base-short 2/50, base-full 11/50. Skill distribution: passes ONLY in vo-bounds 3/8, enum-lifecycle 3/8, aggregate-invariant 2/6; 0/28 in repository-queries/recorded-events/entity-collections/service-computation/port-adapter/rest-errors/permissions-roles; repair 0/5; verification 2/5. New dominant failure class on multi-construct tickets: aggregate brace form (list clause before behavior block + outer braces), invented keywords (modifies, modify self f = v, query instead of find), header confusion; simple construct syntax clean (ft1/ft2 brace invention eliminated there). Verdict regression: 046-048 (valid) declared invalid with invented root causes (ft2 passed those) - calibration flipped to over-skeptical. Infra incident documented: runaway generation on 042 forced serving restart, block-1 502 artifacts re-run in block 3 (042 real daemon fail, 046-048 real verdict fails). Full raw captures (100 files) + runs + configs + scripts + deep analysis included. Cost ~$10.60 (H200 session 15:56-17:55 UTC, training + full acceptance). Eval tickets and FROZEN digests untouched."
     }
   ],
   "composition": {
