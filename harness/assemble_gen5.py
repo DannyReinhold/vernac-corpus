@@ -14,6 +14,13 @@ sys.path.insert(0, str(ROOT / "eval"))
 from feedback import recovery_feedback
 
 
+HARD_SKILLS = ("query", "event", "entity", "service", "port", "rest", "authorization")
+GEN6_IMPLEMENTATIONS = {
+    f"exercise-gen6-{family}-{shape}-{variant}"
+    for family in HARD_SKILLS for shape in range(3) for variant in range(2)
+}
+
+
 def recovery_samples():
     folder = ROOT / "data/train"
     implementations = {r["id"]: r for r in load_jsonl(folder / "exercises-gen4-composition-bare.jsonl")}
@@ -48,6 +55,10 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     samples = [s for group in GROUPS for s in load_jsonl(args.chat / f"{group}.jsonl")]
+    implementation_ids = {row["id"] for row in samples if row["group"] == "one-shot-eval-protocol-bare"}
+    missing = GEN6_IMPLEMENTATIONS - implementation_ids
+    if missing:
+        parser.error("Gen 6 implementation coverage missing from export: " + ", ".join(sorted(missing)))
     samples.extend(recovery_samples())
     splits = {"train": [], "dev": []}
     seen = set()

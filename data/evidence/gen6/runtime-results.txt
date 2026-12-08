@@ -1,0 +1,130 @@
+PASS: exercise-gen6-query-0-0.exclusive-ceiling
+PASS: exercise-gen6-query-0-0.absent-ceiling
+MODEL: exercise-gen6-query-0-0 1555e85c9fb736613b12fc47a502ba0b742808bb9df167a73278828f4358d6d0
+PASS: exercise-gen6-query-0-1.exclusive-ceiling
+PASS: exercise-gen6-query-0-1.absent-ceiling
+MODEL: exercise-gen6-query-0-1 824567b4daa28fcc83e03f825bbec6157afe2ee82e5e761aa70dd41f68f79365
+PASS: exercise-gen6-query-1-0.prefix-and-present-alias
+MODEL: exercise-gen6-query-1-0 1288f9863c47369b2f92eb3ae3aa3be842b8cb701ded547af2348f5e8e4dec04
+PASS: exercise-gen6-query-1-1.prefix-and-present-alias
+MODEL: exercise-gen6-query-1-1 ee90ca497d4e97431bf5b84aa6f50598463383848cb5243131570dc19100668a
+PASS: exercise-gen6-query-2-0.excludes-both-boundaries
+MODEL: exercise-gen6-query-2-0 86fea743cb7a62ce9ed148cc998d16526b51768bf7e14b95965d768560c581a0
+PASS: exercise-gen6-query-2-1.excludes-both-boundaries
+MODEL: exercise-gen6-query-2-1 ad12f0e2f880635823cb3cfd893b53e829e16935c0cf9d94b66674ef95ac71cb
+PASS: exercise-gen6-event-0-0.receipt-through-listener
+MODEL: exercise-gen6-event-0-0 cab00dd154064b5a8e4fc5afa0f5d0140220ceb62515845e944f1be280d5070a
+PASS: exercise-gen6-event-0-1.receipt-through-listener
+MODEL: exercise-gen6-event-0-1 6bc26a2db659d37602397a1261e827366aecf92a7d465da6182ddb19c7a663e7
+PASS: exercise-gen6-event-1-0.tag-return-0
+PASS: exercise-gen6-event-1-0.tag-return-1
+PASS: exercise-gen6-event-1-0.emission-and-listener-saves
+MODEL: exercise-gen6-event-1-0 855225a33f302b8b631d7edd7afb96d6e00a964c02c9244dab625dee1bbd0693
+PASS: exercise-gen6-event-1-1.tag-return-0
+PASS: exercise-gen6-event-1-1.tag-return-1
+PASS: exercise-gen6-event-1-1.emission-and-listener-saves
+MODEL: exercise-gen6-event-1-1 8071f803778cfd1386d0c0901741c333d335faeee4302c70778e8263c57569bf
+PASS: exercise-gen6-event-2-0.tag-return-0
+PASS: exercise-gen6-event-2-0.tag-return-1
+PASS: exercise-gen6-event-2-0.emission-and-listener-saves
+MODEL: exercise-gen6-event-2-0 52c977ef53eb71e5b585dbda0515bb250ca65d38af33398fb899802597a0eae0
+PASS: exercise-gen6-event-2-1.tag-return-0
+PASS: exercise-gen6-event-2-1.tag-return-1
+PASS: exercise-gen6-event-2-1.emission-and-listener-saves
+MODEL: exercise-gen6-event-2-1 84729a531ce57cb72ee6b3d16f3b451e6083b3fbbfe5771489db2ce34917c5e4
+PASS: exercise-gen6-entity-0-0.load-mutate-save
+PASS: exercise-gen6-entity-0-0.mutation-total
+MODEL: exercise-gen6-entity-0-0 011cdd032b95209e2a511cc02e49e2438eac2d5c6bf17d0318234f14abdc75ff
+PASS: exercise-gen6-entity-0-1.load-mutate-save
+PASS: exercise-gen6-entity-0-1.mutation-total
+MODEL: exercise-gen6-entity-0-1 c57496b64cd4697a2ff7eab9b71ddcd38f01d29f56708bd3dc61de452f932252
+PASS: exercise-gen6-entity-1-0.load-mutate-save
+PASS: exercise-gen6-entity-1-0.mutation-total
+MODEL: exercise-gen6-entity-1-0 776301b161fee25e35504fa7f2656d31d02d7f514acc632fa1db6bfd599d1103
+PASS: exercise-gen6-entity-1-1.load-mutate-save
+PASS: exercise-gen6-entity-1-1.mutation-total
+MODEL: exercise-gen6-entity-1-1 39b1774584c5370ae6f5b6560773a478a79bc2b72a10ec04946606f4250eb0da
+PASS: exercise-gen6-entity-2-0.load-mutate-save
+PASS: exercise-gen6-entity-2-0.count-not-amount
+PASS: exercise-gen6-entity-2-0.mutation-total
+MODEL: exercise-gen6-entity-2-0 8da2c012f0e8dbd6f75d6d24a9a20a077c6bc5d4cc593c281e380660c95c8a94
+PASS: exercise-gen6-entity-2-1.load-mutate-save
+PASS: exercise-gen6-entity-2-1.count-not-amount
+PASS: exercise-gen6-entity-2-1.mutation-total
+MODEL: exercise-gen6-entity-2-1 70b8f3b57c5ff43094110f6fa0454ea238961b41debde16cb1e018b43fb771e4
+PASS: exercise-gen6-service-0-0.load-mutate-save
+PASS: exercise-gen6-service-0-0.service-result
+MODEL: exercise-gen6-service-0-0 033b3dcd3d06ae9afb9a293827181529ce10ece7e63e2bdc0076dca95a3649fb
+PASS: exercise-gen6-service-0-1.load-mutate-save
+PASS: exercise-gen6-service-0-1.service-result
+MODEL: exercise-gen6-service-0-1 c6bcd74838dc684b0532d089c284a0b1b2a10d223a3370ec3cc4153b2e942b90
+PASS: exercise-gen6-service-1-0.load-mutate-save
+PASS: exercise-gen6-service-1-0.service-result
+MODEL: exercise-gen6-service-1-0 5762743f18615bf51c00f9624bdfc1bad8372d0c40727062aca10e2567387c8d
+PASS: exercise-gen6-service-1-1.load-mutate-save
+PASS: exercise-gen6-service-1-1.service-result
+MODEL: exercise-gen6-service-1-1 36ca7f6da3ad5433fefcde25511d117c13ffcc2d5908181ea0c82ff3e58d724b
+PASS: exercise-gen6-service-2-0.load-mutate-save
+PASS: exercise-gen6-service-2-0.service-result
+MODEL: exercise-gen6-service-2-0 530d05472960aa46d999cb2dd9e72b874d822ec0a6110963a3fe74dfa2c04bd1
+PASS: exercise-gen6-service-2-1.load-mutate-save
+PASS: exercise-gen6-service-2-1.service-result
+MODEL: exercise-gen6-service-2-1 8b604b6a2193fcf2d25507f361d390095545d27c2f1362dfbb7297abefdc52d3
+PASS: exercise-gen6-port-0-0.configuration-through-use-case
+MODEL: exercise-gen6-port-0-0 80e906e3b9a68ffc7334be5f18b9616a711470793c9143eef68fa59ebffd7797
+PASS: exercise-gen6-port-0-1.configuration-through-use-case
+MODEL: exercise-gen6-port-0-1 9467b59d3199e7455f3a6aa0795c97e62a51f9bd7cdd83154a8c4d6d8e4b0111
+PASS: exercise-gen6-port-1-0.configuration-through-use-case
+MODEL: exercise-gen6-port-1-0 85e26d1117789610cc0f2b2561eb181bbe07f18358a6a9c1b52657d8b7c7933c
+PASS: exercise-gen6-port-1-1.configuration-through-use-case
+MODEL: exercise-gen6-port-1-1 62f6f02e8871720c82a408739da1b693c29f20d41848a6831d505c23ec11d6b7
+PASS: exercise-gen6-port-2-0.configuration-through-use-case
+PASS: exercise-gen6-port-2-0.native-second-port
+MODEL: exercise-gen6-port-2-0 29e530dc2a34d13d111c5ab78befe606b81b338ff490d639944d44738b5896fc
+PASS: exercise-gen6-port-2-1.configuration-through-use-case
+PASS: exercise-gen6-port-2-1.native-second-port
+MODEL: exercise-gen6-port-2-1 bca17e47c87da05d7f225afc542a6fe1bb5338637dd0a1455ecba4770dca98c4
+PASS: exercise-gen6-rest-0-0.response-mapping
+PASS: exercise-gen6-rest-0-0.absence-status
+MODEL: exercise-gen6-rest-0-0 9e74f0f45740cd05d0d79d72936318a19b20628f28b9a93bd2cf3ecc071bb60b
+PASS: exercise-gen6-rest-0-1.response-mapping
+PASS: exercise-gen6-rest-0-1.absence-status
+MODEL: exercise-gen6-rest-0-1 28f9deae73b90da9d4fcd84d940cb8361d5e4a631a4affe92af9c1ba25415bb7
+PASS: exercise-gen6-rest-1-0.response-mapping
+PASS: exercise-gen6-rest-1-0.absence-status
+PASS: exercise-gen6-rest-1-0.removed-is-error
+MODEL: exercise-gen6-rest-1-0 299b7590249d279f898af78d6f6ecdd972213843a8fd20989840603bf3df8a6d
+PASS: exercise-gen6-rest-1-1.response-mapping
+PASS: exercise-gen6-rest-1-1.absence-status
+PASS: exercise-gen6-rest-1-1.removed-is-error
+MODEL: exercise-gen6-rest-1-1 98eb69fe7582111602f3d2ee3eaa217c97fdf4ac46497f1421ce415935a42821
+PASS: exercise-gen6-rest-2-0.response-mapping
+PASS: exercise-gen6-rest-2-0.absence-status
+PASS: exercise-gen6-rest-2-0.forbidden-classification
+PASS: exercise-gen6-rest-2-0.delete-through-use-case
+MODEL: exercise-gen6-rest-2-0 78654ff875536d8cc9ac64b3155add507bf8fb17a648bc255319e4a4378905aa
+PASS: exercise-gen6-rest-2-1.response-mapping
+PASS: exercise-gen6-rest-2-1.absence-status
+PASS: exercise-gen6-rest-2-1.forbidden-classification
+PASS: exercise-gen6-rest-2-1.delete-through-use-case
+MODEL: exercise-gen6-rest-2-1 b9d940995ed7856b09522da30a1863e08f897ad2c079c6a16d5215cd11abc6f2
+PASS: exercise-gen6-authorization-0-0.correct-grant-and-resource
+PASS: exercise-gen6-authorization-0-0.denies-other-resource
+MODEL: exercise-gen6-authorization-0-0 f5ad365be4120729910c6bbecf36a561494a85c4e5e7995070944c797034f669
+PASS: exercise-gen6-authorization-0-1.correct-grant-and-resource
+PASS: exercise-gen6-authorization-0-1.denies-other-resource
+MODEL: exercise-gen6-authorization-0-1 efbaf93442c76b22352a84a2d64c312f54d662814183232a85c927fb48a32525
+PASS: exercise-gen6-authorization-1-0.requires-both
+PASS: exercise-gen6-authorization-1-0.correct-grant-and-resource
+PASS: exercise-gen6-authorization-1-0.denies-other-resource
+MODEL: exercise-gen6-authorization-1-0 6bc9bff3d5f88094f6f397d4b9eb4fa2bdf25471c4c6f4c7e8dd5b35897d7dbb
+PASS: exercise-gen6-authorization-1-1.requires-both
+PASS: exercise-gen6-authorization-1-1.correct-grant-and-resource
+PASS: exercise-gen6-authorization-1-1.denies-other-resource
+MODEL: exercise-gen6-authorization-1-1 dbf8ce5af027696e9ef1bdee0bb570f688679fd0d074b85048f46d29f99581cc
+PASS: exercise-gen6-authorization-2-0.correct-grant-and-resource
+PASS: exercise-gen6-authorization-2-0.denies-other-resource
+MODEL: exercise-gen6-authorization-2-0 6bcdc824fb9e72c4fd0cd5369389897647765fb9960ee9490364969892972349
+PASS: exercise-gen6-authorization-2-1.correct-grant-and-resource
+PASS: exercise-gen6-authorization-2-1.denies-other-resource
+MODEL: exercise-gen6-authorization-2-1 fa00fc8b282ecac7ba054ded384928d033f574e25c9281599590924b99af2903

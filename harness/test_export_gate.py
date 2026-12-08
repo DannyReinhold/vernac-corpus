@@ -120,6 +120,13 @@ def main() -> int:
     good, reasons = gate.exercise_exportable(verdict)
     ok &= check("verification input must match captured workspace", not good, "; ".join(reasons))
 
+    hard = exercises["exercise-gen6-query-0-0"]
+    good, reasons = gate.exercise_exportable(hard)
+    ok &= check("Gen 6 query with executed evidence exported", good, "; ".join(reasons))
+    hard["real_verification"] = dict(hard["real_verification"], transcript=None)
+    good, reasons = gate.exercise_exportable(hard)
+    ok &= check("Gen 6 implementation without runtime transcript blocked", not good, "; ".join(reasons))
+
     print("ALL PASS" if ok else "FAILURES PRESENT")
     return 0 if ok else 1
 

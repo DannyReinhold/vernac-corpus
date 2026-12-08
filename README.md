@@ -72,7 +72,8 @@ and never used as training data.
 
 Use the [Gen 5 preparation, training and acceptance commands](docs/round5.md).
 They record the exact train/dev inputs and keep the first-attempt and
-diagnostic-recovery scores visible separately.
+diagnostic-recovery scores visible separately. The current implementation pack adds
+[new exercises and executed checks across the seven hard-skill families](data/evidence/gen6/).
 
 ## Honest results so far
 

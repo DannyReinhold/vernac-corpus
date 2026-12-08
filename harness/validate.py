@@ -66,7 +66,7 @@ def check_exercise(r, failures):
                     failures.append(f"{eid}: eval-protocol answer has no files object")
                 else:
                     evidence = r.get("real_verification") or {}
-                    if eid.startswith(("exercise-lc-", "exercise-repair-", "exercise-gen4-", "exercise-gen5-")):
+                    if eid.startswith(("exercise-lc-", "exercise-repair-", "exercise-gen4-", "exercise-gen5-", "exercise-gen6-")):
                         failures.extend(f"{eid}: {issue}" for issue in scoped_evidence_issues(r, files))
                     needs_suite = evidence.get("scope") not in {"model_only", "model_and_runtime"}
                     if evidence.get("scope") != "repair_overlay" and (expected.get("solution") not in files.values()
