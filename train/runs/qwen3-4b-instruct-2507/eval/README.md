@@ -28,7 +28,7 @@ Total: 16/50 PASS (implementation 13/40, repair 1/5, verification 2/5)
 - Zero scores (entity-collections, service-computation, recorded-events, rest-errors,
   permissions-roles) are thin corpus areas (seed tasks T09-T12 have ~1 example each):
   the 4B model invents grammar exactly where it has seen few examples.
-- Baseline comparison (same tickets, other model):
+- Historical context (protocols differ or lack matching provenance):
   - qwen4-35b-a3b BASE, full context: 3/51
   - qwen4-35b-a3b BASE, short context: 2/51
   - qwen3-4b-ft (this run), short context: 16/50
@@ -36,3 +36,5 @@ Total: 16/50 PASS (implementation 13/40, repair 1/5, verification 2/5)
   ("how small is large enough").
 
 Raw data: results.jsonl (per-ticket grades incl. daemon diagnostics tails), report.txt.
+
+See the [cross-run comparability notes](../../../../docs/results.md#gen-5-and-gen-6-model-comparisons).

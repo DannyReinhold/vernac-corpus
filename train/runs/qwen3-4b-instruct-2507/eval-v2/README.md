@@ -29,19 +29,16 @@ vs. v1 (same model, older corpus): 16/50 -> +7 tickets, zero infrastructure erro
 | permissions-roles | 0/4 |
 
 ## Interpretation
-- vo-bounds and enum-lifecycle are now perfect (4/4 each, were 4/7 and 5/8 in v1);
-  aggregate-invariant and repository-queries improved to 3/4.
-- The new hard-skill training data mainly paid off in protocol competence
-  (repair 1/5 -> 4/5, verification 2/5 -> 4/5, zero infra errors).
-- Still 0/4: entity-collections, service-computation, recorded-events, rest-errors,
-  permissions-roles. These families remain the thin-surface area for a 4B model;
-  the corpus now contains drills for them, but the model still invents grammar there.
-- Comparison on the same harness/tickets:
-  - qwen4-35b-a3b BASE, full context: 3/51
-  - qwen4-35b-a3b BASE, short context: 2/51
-  - qwen3-4b-instruct-2507 FT v1, short context: 16/50
-  - qwen3-4b-instruct-2507 FT v2 (this run), short context: 23/50
+
+All 23 passes were first-attempt passes. No warm repair turn was exercised.
+Compared with v1, nine tickets turned green (010–012, 041–043, 046–048)
+and two regressed (031 and 049). Repository queries stayed at 3/4.
+The sole entity-collections pass was verification ticket 048.
+The runner had grounded verification enabled. Treat the v1 comparison as
+an observed score change under different recorded conditions.
 
 Raw data: results.jsonl (per-ticket grades), raw/ev-acc-*.json (per-ticket full
 captures: prompt, system context, raw answer, daemon check/test outputs), report.txt.
 Training metrics of this run: ../run2.json, ../loss-history-v2.txt, ../seq-stats-v2.json.
+
+See the [cross-run comparability notes](../../../../docs/results.md#gen-5-and-gen-6-model-comparisons).

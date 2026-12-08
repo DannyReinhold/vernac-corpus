@@ -65,3 +65,7 @@ Gen 6 priorities derived from it.
 - runs/ft5-short/: both block result files, logs, config and launch scripts
 
 Eval tickets and FROZEN digests untouched.
+
+The 13/50 is a historical run result. See the [cross-run comparability
+notes](../../../docs/results.md#gen-5-and-gen-6-model-comparisons) for the
+limits of comparisons with the 4B and later Qwen4 runs.

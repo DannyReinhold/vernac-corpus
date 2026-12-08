@@ -46,3 +46,25 @@ multi-construct repairs) is quantified in
 [data/evidence/scenario-c4-2026-12-08/raw-analysis-ft4.md](../data/evidence/scenario-c4-2026-12-08/raw-analysis-ft4.md).
 Every failed claim in earlier releases that we found has been documented
 in place (see data/README.md, corpus review sections) rather than deleted.
+
+## Gen 5 and Gen 6 model comparisons
+
+These are observed scores from individual runs. The shared ticket set
+allows ticket-level analysis. Comparisons across these runs have differing
+or incompletely recorded training and serving/evaluation conditions.
+
+| Model and run | Score | Protocol and evidence |
+|---|---:|---|
+| Qwen4-35B-A3B Gen 5 | 13/50 | Historical SHORT run. [Results and diagnostics](../data/evidence/scenario-c5-2026-12-08/) |
+| Qwen3-4B-Instruct-2507 v1 (Gen 5) | 16/50 | SHORT, historical runner. [Evaluation](../train/runs/qwen3-4b-instruct-2507/eval/) and [training metadata](../train/runs/qwen3-4b-instruct-2507/run.json) |
+| Qwen3-4B-Instruct-2507 v2 (Gen 6 corpus work; run directory calls the pipeline gen5) | 23/50 | SHORT, 23 first-attempt passes, zero repair turns, zero infrastructure errors, runner with grounded verification. [Per-ticket grades, raw responses and diagnostics](../train/runs/qwen3-4b-instruct-2507/eval-v2/) |
+| Qwen4-35B-A3B Gen 6 | Pending checked-in results | Record the actually executed protocol alongside the result. |
+
+Gen 5 lacks matched end-to-end execution records for both models. For Gen 6,
+the shared 708/58 split was prepared for both native tokenizers, but the
+4B evaluation was run outside the paired warm protocol. Shared preparation
+and equal planned step counts are insufficient to establish execution parity.
+These results do not isolate model size, corpus changes, or the effect of
+warm recovery. A one-shot repair ticket starts with defective files and is
+distinct from a follow-up that repairs the worker's own failed answer.
+See the [paired benchmark protocol](paired-benchmark.md) for controlled runs.

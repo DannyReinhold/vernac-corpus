@@ -4,12 +4,29 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from benchmark import EVAL, frozen_order, summarize
+from benchmark import EVAL, frozen_order, matched_training, summarize
 
 
 class BenchmarkTest(unittest.TestCase):
     def test_exact_frozen_order(self):
         self.assertEqual(frozen_order(EVAL / "tickets"), [f"ev-acc-{i:03d}" for i in range(1, 51)])
+
+    def test_training_accepts_native_tokenizers_and_rejects_split_drift(self):
+        manifest = {
+            "schema": 1,
+            "comparison": {"chat_splits": {"train": "train-a", "dev": "dev-a"},
+                           "recipe": {"epochs": 2}},
+            "result": {"optimizer_steps": 354, "adapter_sha256": "adapter"},
+        }
+        with tempfile.TemporaryDirectory() as work:
+            first, second = (Path(work) / name for name in ("qwen3.json", "qwen4.json"))
+            first.write_text(json.dumps({**manifest, "tokenization": {"tokenizer_sha256": "qwen3"}}))
+            second.write_text(json.dumps({**manifest, "tokenization": {"tokenizer_sha256": "qwen4"}}))
+            self.assertEqual(len(matched_training([first, second])), 2)
+            manifest["comparison"]["chat_splits"]["dev"] = "dev-b"
+            second.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, "chat_splits"):
+                matched_training([first, second])
 
     def test_recovery_and_infrastructure_are_distinct(self):
         rows = [

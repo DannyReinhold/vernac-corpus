@@ -15,8 +15,27 @@ same daemon commands and a `daemon.mcp_argv` argument array as described in
 keys through the configured environment variables. With both adapters served:
 
 ```sh
-python eval/benchmark.py --config qwen3-ft.json --config qwen4-ft.json --out paired-ft
+python eval/benchmark.py \
+  --config qwen3-ft.json --training-provenance run-4b/training-provenance.json \
+  --config qwen4-ft.json --training-provenance run-35b/training-provenance.json \
+  --protocol warm --out paired-ft
 ```
+
+Use `--protocol one-shot` for a matched single-attempt comparison.
+The manifests are checked before either model is queried. The chat
+content and order hashes, trainer and renderer hashes, training recipe,
+and optimizer step count must match. Tokenization and package versions
+are recorded per arm. Associate each serving config with its actual
+adapter and pin the serving image, model revision, chat template,
+thinking mode and generation defaults in the serving deployment. The
+benchmark cannot attest to what weights or server settings a remote
+endpoint actually loaded. Daemon command hashes identify the invocations,
+so pin their image and mounted Vernac artifacts as well.
+
+Each direct runner invocation records its effective protocol next to
+the JSONL. The paired entry point verifies that both protocol records
+agree apart from the served model identifier. Publish the benchmark
+metadata, both protocol records, scores and raw evidence together.
 
 The benchmark writes the revision, fixed order and scores, plus raw evidence
 in each arm directory. It reports first attempt and final pass separately.

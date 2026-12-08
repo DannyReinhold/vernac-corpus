@@ -12,6 +12,8 @@ Defaults of the hyperparameters mirror the vernac-corpus SFT runs
 via the pretokenized labels).
 """
 import argparse, hashlib, json
+from importlib.metadata import version
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -67,6 +69,30 @@ output.mkdir(parents=True, exist_ok=True)
 for name in ("mix.json", "tokenization.json"):
     shutil.copyfile(data_dir / name, output / name)
 
+target_modules = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+recipe = {
+    "method": "lora-sft", "epochs": a.epochs, "lr": a.lr,
+    "lora_r": a.lora_r, "lora_alpha": a.lora_alpha, "lora_dropout": 0.05,
+    "target_modules": target_modules, "micro_batch": a.micro_bs, "grad_accum": a.grad_accum,
+    "max_len": a.max_len, "precision": "bf16", "attention": "sdpa", "seed": 42,
+    "scheduler": "cosine", "warmup_steps": 8, "gradient_checkpointing": "non-reentrant",
+    "checkpoint_selection": "lowest epoch dev loss", "world_size": int(os.environ.get("WORLD_SIZE", "1")),
+}
+provenance = {
+    "schema": 1,
+    "comparison": {
+        "chat_splits": {split: mix[split]["sha256"] for split in ("train", "dev")},
+        "recipe": recipe,
+        "trainer_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "renderer_sha256": hashlib.sha256(
+            (Path(__file__).resolve().parents[1] / "training/pretokenize.py").read_bytes()
+        ).hexdigest(),
+    },
+    "base_config_sha256": hashlib.sha256((Path(a.base) / "config.json").read_bytes()).hexdigest(),
+    "tokenization": stats,
+    "packages": {package: version(package) for package in ("torch", "transformers", "peft", "accelerate")},
+}
+
 class DS(Dataset):
     def __init__(self, rows): self.rows = rows
     def __len__(self): return len(self.rows)
@@ -87,7 +113,7 @@ model = AutoModelForCausalLM.from_pretrained(a.base, dtype=torch.bfloat16,
     attn_implementation="sdpa")
 model.config.use_cache = False
 lora = LoraConfig(r=a.lora_r, lora_alpha=a.lora_alpha, lora_dropout=0.05,
-    target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"],
+    target_modules=target_modules,
     task_type="CAUSAL_LM")
 model = get_peft_model(model, lora)
 model.print_trainable_parameters()
@@ -102,8 +128,17 @@ args = TrainingArguments(output_dir=a.out, num_train_epochs=a.epochs,
     greater_is_better=False, dataloader_num_workers=2, seed=42)
 tr = Trainer(model=model, args=args, train_dataset=DS(train_rows),
     eval_dataset=DS(dev_rows), data_collator=collate)
+manifest = output / "training-provenance.json"
+manifest.write_text(json.dumps(provenance, indent=2) + "\n")
 tr.train()
 model.save_pretrained(a.out + "/final_adapter")
 tok.save_pretrained(a.out + "/final_adapter")
-open(a.out + "/DONE", "w").write("done")
+provenance["result"] = {
+    "optimizer_steps": tr.state.global_step,
+    "best_checkpoint": Path(tr.state.best_model_checkpoint).name if tr.state.best_model_checkpoint else None,
+    "best_dev_loss": tr.state.best_metric,
+    "adapter_sha256": hashlib.sha256((output / "final_adapter/adapter_model.safetensors").read_bytes()).hexdigest(),
+}
+manifest.write_text(json.dumps(provenance, indent=2) + "\n")
+(output / "DONE").write_text("done\n")
 print("DONE-SAVE", a.out + "/final_adapter", flush=True)

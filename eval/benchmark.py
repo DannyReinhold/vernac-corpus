@@ -64,9 +64,28 @@ def summarize(path, expected):
     return metrics, rows
 
 
+def matched_training(paths):
+    manifests = [load_json(path) for path in paths]
+    for path, manifest in zip(paths, manifests):
+        if (manifest.get("schema") != 1 or not manifest.get("result", {}).get("adapter_sha256")
+                or not manifest.get("comparison")):
+            raise ValueError(f"{path}: completed training provenance required")
+    for path, manifest in zip(paths[1:], manifests[1:]):
+        if manifest["comparison"] != manifests[0]["comparison"]:
+            fields = sorted(key for key in manifest["comparison"].keys() | manifests[0]["comparison"].keys()
+                            if manifest["comparison"].get(key) != manifests[0]["comparison"].get(key))
+            raise ValueError(f"{path}: training differs in {', '.join(fields)}")
+        if manifest["result"]["optimizer_steps"] != manifests[0]["result"]["optimizer_steps"]:
+            raise ValueError(f"{path}: optimizer step count differs")
+    return manifests
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, action="append", required=True, help="One serving configuration per adapter")
+    parser.add_argument("--training-provenance", type=Path, action="append", required=True,
+                        help="Completed training manifest for each --config, in the same order")
+    parser.add_argument("--protocol", choices=("warm", "one-shot"), default="warm")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--max-tokens", type=int, default=8192)
     args = parser.parse_args()
@@ -74,25 +93,41 @@ def main():
         parser.error("--max-tokens must be positive")
     ids = frozen_order(EVAL / "tickets")
     configs = [load_json(path) for path in args.config]
+    if len(configs) != len(args.training_provenance) or len(configs) < 2:
+        parser.error("provide at least two configs and one training manifest per config")
+    try:
+        training = matched_training(args.training_provenance)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    if len({(cfg["base_url"], cfg["model"]) for cfg in configs}) != len(configs):
+        parser.error("each arm needs a distinct endpoint/model pair")
     if any(not load_api_key(cfg) for cfg in configs):
         parser.error("set the API key for every endpoint before starting")
-    if any(not cfg.get("daemon", {}).get("mcp_argv") for cfg in configs):
+    if args.protocol == "warm" and any(not cfg.get("daemon", {}).get("mcp_argv") for cfg in configs):
         parser.error("every config needs daemon.mcp_argv")
     if any(cfg["daemon"] != configs[0]["daemon"] for cfg in configs):
         parser.error("use the same daemon commands for every endpoint")
+    flags = ["--verification-evidence", "--grounded-verification"]
+    if args.protocol == "warm":
+        flags += ["--warm", "--repair-turns", "1"]
     args.out.mkdir(parents=True, exist_ok=False)
     metadata = {
         "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "tickets": ids, "temperature": 0, "max_tokens": args.max_tokens,
-        "protocol": "BARE with workspace files, one warm recovery turn",
+        "protocol": args.protocol,
+        "runner_flags": flags,
+        "frozen_manifest_sha256": hashlib.sha256((EVAL / "tickets/FROZEN.json").read_bytes()).hexdigest(),
+        "daemon_commands_sha256": hashlib.sha256(json.dumps(configs[0]["daemon"], sort_keys=True).encode()).hexdigest(),
         "short_context_sha256": hashlib.sha256((EVAL / "contexts/short.md").read_bytes()).hexdigest(),
         "runs": [],
     }
-    for i, cfg in enumerate(configs):
-        metadata["runs"].append({"name": cfg["name"], "model": cfg["model"], "directory": f"arm-{i+1}"})
+    for i, (cfg, provenance) in enumerate(zip(configs, training)):
+        metadata["runs"].append({"name": cfg["name"], "model": cfg["model"], "directory": f"arm-{i+1}",
+                                 "training": provenance})
     (args.out / "benchmark.json").write_text(json.dumps(metadata, indent=2) + "\n")
 
     scores, results = [], []
+    shared_protocol = None
     for meta, config in zip(metadata["runs"], configs):
         directory = args.out / meta["directory"]
         directory.mkdir()
@@ -104,8 +139,12 @@ def main():
             temp.write_text(json.dumps(effective))
             results_path = directory / "results.jsonl"
             subprocess.run([sys.executable, str(EVAL / "runner.py"), "--eval-dir", str(EVAL),
-                            "--config", str(temp), "--out", str(results_path), "--warm",
-                            "--repair-turns", "1", "--verification-evidence", "--grounded-verification"], check=True)
+                            "--config", str(temp), "--out", str(results_path), *flags], check=True)
+        protocol = load_json(Path(str(results_path) + ".protocol.json"))
+        protocol.pop("model")
+        if shared_protocol is not None and protocol != shared_protocol:
+            raise ValueError(f"{directory}: effective evaluation protocol differs")
+        shared_protocol = protocol
         metrics, rows = summarize(results_path, ids)
         scores.append({**meta, **metrics})
         results.append(rows)

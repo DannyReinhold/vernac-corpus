@@ -19,7 +19,7 @@ VC_HOME environment variable ($VC_HOME); nothing server-specific is
 stored in the repo. See eval/README.md for the container invocation
 used on the build host.
 """
-import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 import urllib.error, urllib.request
 from pathlib import Path
 from contextlib import ExitStack
@@ -380,6 +380,21 @@ def main():
         if args.limit < 1:
             ap.error("--limit must be positive")
         ids = ids[:args.limit]
+
+    metadata = {
+        "model": cfg["model"], "mock": args.mock,
+        "context": cfg["context"], "context_sha256": hashlib.sha256(ctx.encode()).hexdigest(),
+        "temperature": cfg.get("temperature", 0.2), "max_tokens": cfg.get("max_tokens", 4096),
+        "warm": args.warm, "repair_turns": args.repair_turns, "legacy_prompt": args.legacy_prompt,
+        "verification_evidence": args.verification_evidence, "grounded_verification": args.grounded_verification,
+        "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "daemon_commands_sha256": hashlib.sha256(json.dumps(cfg.get("daemon"), sort_keys=True).encode()).hexdigest(),
+        "tickets": {tid: hashlib.sha256((Path(tickets_dir) / f"{tid}.json").read_bytes()).hexdigest()
+                    for tid in ids},
+    }
+    with Path(args.out + ".protocol.json").open("x") as protocol_file:
+        json.dump(metadata, protocol_file, indent=2)
+        protocol_file.write("\n")
 
     global RAW_DIR
     RAW_DIR = os.path.join(os.path.dirname(os.path.abspath(args.out)) or ".", "raw", cfg["name"])
