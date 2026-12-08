@@ -1,0 +1,27 @@
+ev-acc-001 pass 
+ev-acc-002 pass 
+ev-acc-003 fail expected scenario ids missing from test output
+ev-acc-004 pass 
+ev-acc-005 pass 
+ev-acc-006 pass 
+ev-acc-007 pass 
+ev-acc-008 pass 
+ev-acc-009 fail daemon check failed
+ev-acc-010 fail daemon test failed
+ev-acc-011 fail daemon check failed
+ev-acc-012 pass 
+ev-acc-013 fail daemon check failed
+ev-acc-014 fail daemon check failed
+ev-acc-015 fail daemon check failed
+ev-acc-016 fail daemon check failed
+ev-acc-017 fail daemon test failed
+ev-acc-018 fail daemon test failed
+ev-acc-019 fail daemon check failed
+ev-acc-020 fail daemon check failed
+ev-acc-021 fail daemon check failed
+ev-acc-022 fail daemon check failed
+ev-acc-023 fail daemon check failed
+ev-acc-024 fail daemon check failed
+ev-acc-025 fail daemon check failed
+{"config": "qwen4-ft4-short", "tickets": 25, "passed": 8, "failed": 17}
+DONE_FT4_BLOCK1

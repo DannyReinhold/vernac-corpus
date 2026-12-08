@@ -1,0 +1,68 @@
+Deep analysis ft4-short (Gen 4, 2026-12-08)
+
+TOTAL: 10/50 (20%). ft3-short was 8/50 (16%). Net +2, all from implementation
+tickets; the hard-skill block (013-045) stayed 0/33, verification 2/5
+unchanged, repair 0/5 unchanged.
+
+PROTOCOL/QUALITY: 50/50 answers parsed as the one-shot JSON files protocol;
+namespace placement correct in all 50 (inherited from Gen 3 level). No 502s,
+no runaways, no infra repairs needed (block 2 clean).
+
+WHAT THE GEN4 DRILLS FIXED:
+- enum-lifecycle full sweep in block 1 (005/006/007/008 all pass; Gen 3 had
+  005/007 only) - the composition drills (avg 7.4 constructs) stabilized
+  multi-construct enum+value files.
+- vo-bounds 002 recovered (Gen 3 failed it with a token-stream syntax error).
+- aggregate-invariant 012 (optional field + invariant) now passes.
+
+WHAT REGRESSED:
+- ev-acc-003: pure scenario-id naming miss ("rejectsBlankLockerCount" instead of
+  "rejectsBlankLockerCode"); all 4 scenarios PASSED. The required scenario ids
+  are listed verbatim in the ticket; the model paraphrased one. Cheap fix
+  candidate: drills that pin exact required scenario ids.
+- ev-acc-009: Gen-3 pass, now a vernac.syntax ERROR in the aggregate area of
+  quarry/haulage (line 13) - misplaced keyword at a construct boundary, same
+  family as the composition weak spots but on an uncovered combination.
+- ev-acc-010 improved from check-fail (Gen 3) to 2/3 scenarios, only
+  acceptsSafeForce FAILED - semantic boundary near-miss, not syntax.
+
+VERDICTS (046-048): still invalid-given-valid with invented root causes,
+unchanged from Gen 3 despite 56 balanced verdict drills (28 valid/28 invalid).
+The model answers in ~3-7s and rejects valid workspaces. The drill calibration
+did not transfer to the BARE eval context; consider (a) BARE-context verdict
+drills, (b) drills whose valid cases carry checks that LOOK suspicious but pass.
+
+HARD SKILLS (0/28 in the 7 uncovered domains):
+- repository-queries (013-016): "missing 'for'" / "mismatched ... expecting 'for'"
+  on every find declaration. The corpus contains only abstract one-line
+  repository patterns (find SomeAggregates ofX(...) where ...) that themselves
+  do not use the daemon's find-for grammar. The model learned a plausible but
+  wrong form - coverage problem, not a capacity problem.
+- recorded-events (017-020): two java_compile failures from unmarked Java-style
+  bodies, one emits-placement error, one top-level '=' error.
+- entity-collections (021-024): mixed entity/aggregate grammar errors
+  (read/list placement, ':' expecting 'for', unmarked Java).
+- service-computation (025-028): native service syntax wrong everywhere
+  ('(' expecting '{','java','implemented','vernac'; Unknown type 'TotalGrams'
+  = undeclared value type referenced by a service).
+- port-adapter (029-032): configuration/uses grammar systematically wrong
+  across all four tickets.
+- rest-errors (033-036): unmarked Java bodies + view/response section grammar.
+- permissions-roles (037-040): requires/permission/role grammar wrong across
+  all four; 040 even invents SQL-style role names (VIEW/RELEASE/RETURN as bare
+  tokens).
+
+RECOMMENDED GEN 5 CORPUS WORK (priority order):
+1. repository find-for grammar pack (daemon-verified, full repository blocks
+   incl. optional params, find-many, find-one, absent filters)
+2. port/adapter + rest-error + permissions/roles grammar packs (the three
+   blocks where EVERY ticket fails in the same two or three lines)
+3. recorded events + entity collections + service native syntax packs
+4. scenario-id-exactness drills (pin the required ids verbatim)
+5. verdict recalibration in BARE composition, valid-heavy
+
+COST: Gen-4-attributable GPU time on pod egwibcuag6sniy (17:59-19:05 UTC:
+corpus pull, pipeline4 gates, tmpfs copy, 33-min training, serving, full
+50-ticket eval) ~ $4.3 (buckets 17:00-19:00 + disk). Pod-day total incl. the
+earlier Gen-3 sessions: $20.16. Pod stopped at 19:05 UTC; final_adapter (gen4)
+and the backups persist on the network volume.
