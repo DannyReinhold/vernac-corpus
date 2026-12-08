@@ -1,0 +1,47 @@
+namespace fieldwork.kilnprobes;
+
+value Reading(int tenths) validates {
+    require (self tenths > -1000) else BelowSensorRange.
+};
+
+port ReadingProbe {
+    behavior Reading current();
+}
+
+adapter CalibratedProbe implements ReadingProbe {
+    configuration {
+        int offsetTenths from "fieldwork.kilnprobes.offset";
+    }
+    behavior {
+        java uses {
+            java.time.Clock clock;
+        }
+
+        public Reading current() java {
+            int reading = 132;
+            return Reading.of(reading + self.offsetTenths());
+        }
+    }
+}
+
+usecase ReadProbe()
+    returns Reading
+    uses ReadingProbe temperatureSensor
+behavior {
+    execute vernac {
+        return temperatureSensor current.
+    }
+}
+
+value ReadingBand = ABOVE_FREEZING | NOT_ABOVE_FREEZING;
+
+service ReadoutPolicy behavior {
+    public boolean aboveFreezing(Reading reading) java { return reading.tenths() > 0; }
+};
+
+usecase ClassifyProbe() returns ReadingBand uses ReadingProbe temperatureSensor, ReadoutPolicy policy behavior {
+    execute java {
+        return self.policy().aboveFreezing(self.temperatureSensor().current())
+            ? ReadingBand.ABOVE_FREEZING : ReadingBand.NOT_ABOVE_FREEZING;
+    }
+};

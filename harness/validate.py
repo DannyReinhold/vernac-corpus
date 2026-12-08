@@ -6,7 +6,7 @@ import json
 import pathlib
 import sys
 
-from export_sft import VERIFIED_EXECUTIONS, scoped_evidence_issues, workflow_evidence_issues
+from export_sft import VERIFIED_EXECUTIONS, scoped_evidence_issues, verdict_workspace_issues, workflow_evidence_issues
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TASKS = ROOT / "tasks"
@@ -66,16 +66,18 @@ def check_exercise(r, failures):
                     failures.append(f"{eid}: eval-protocol answer has no files object")
                 else:
                     evidence = r.get("real_verification") or {}
-                    if eid.startswith(("exercise-lc-", "exercise-repair-")):
+                    if eid.startswith(("exercise-lc-", "exercise-repair-", "exercise-gen4-")):
                         failures.extend(f"{eid}: {issue}" for issue in scoped_evidence_issues(r, files))
                     needs_suite = evidence.get("scope") not in {"model_only", "model_and_runtime"}
-                    if (expected.get("solution") not in files.values()
+                    if evidence.get("scope") != "repair_overlay" and (expected.get("solution") not in files.values()
                             or needs_suite and expected.get("scenarios") not in files.values()):
                         failures.append(f"{eid}: eval-protocol answer does not contain the expected solution/scenarios verbatim")
                     for p in files:
                         if not (p.startswith("src/main/vernac/") or p.startswith("src/test/vernac/")):
                             failures.append(f"{eid}: eval-protocol answer has a path outside src/*/vernac: {p}")
             elif tk == "one-shot-verdict-protocol":
+                if eid.startswith("exercise-gen4-"):
+                    failures.extend(f"{eid}: {issue}" for issue in verdict_workspace_issues(r))
                 verdict = answer.get("verdict")
                 if verdict not in ("valid", "invalid"):
                     failures.append(f"{eid}: verdict-protocol answer has verdict {verdict!r}")

@@ -1,0 +1,20 @@
+namespace fieldwork.instrumentkits;
+
+suite WorkspaceRules {
+    scenario accumulatesTotals {
+        given assembly = Kit(KitSupplies(), TotalPieces(0));
+        when assembly.install(KitSupply(SupplyCode("BOLT-8"), Amount(3)));
+        when assembly.install(KitSupply(SupplyCode("BOLT-8"), Amount(4)));
+        expect (assembly totalPieces pieces == 7);
+    }
+
+    scenario startsEmpty {
+        given assembly = Kit(KitSupplies(), TotalPieces(0));
+        expect (assembly totalPieces pieces == 0);
+    }
+
+    scenario rejectsZeroAmount {
+        expect Amount(0) is invalid;
+    }
+
+}

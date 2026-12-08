@@ -1,5 +1,5 @@
 {
-  "version": "2.33.0-scenario-c3-evidence",
+  "version": "2.34.0-composition-gen4",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -149,6 +149,10 @@
       "date": "2026-12-08",
       "commit": "c95f4dc4",
       "note": "scenario-c3 evidence: THIRD SFT generation (Gen 3 final_adapter, trained on corpus 2ee9438f manifest 2.32.0: langcover 187 drills + BARE one-shots + errorclass + verdict drills, 419 samples, 204 steps, train_loss 0.3571) evaluated on the FULL 50 frozen eval tickets in 3 blocks, committed under data/evidence/scenario-c3-2026-12-08/. ft3-short (BARE): 8/50 (16%) - first generation with real implementation passes (vo-bounds 001/003/004, enum-lifecycle 005/007, aggregate-invariant 009) plus verification 049/050. References: ft2-short 3/50, base-short 2/50, base-full 11/50. Skill distribution: passes ONLY in vo-bounds 3/8, enum-lifecycle 3/8, aggregate-invariant 2/6; 0/28 in repository-queries/recorded-events/entity-collections/service-computation/port-adapter/rest-errors/permissions-roles; repair 0/5; verification 2/5. New dominant failure class on multi-construct tickets: aggregate brace form (list clause before behavior block + outer braces), invented keywords (modifies, modify self f = v, query instead of find), header confusion; simple construct syntax clean (ft1/ft2 brace invention eliminated there). Verdict regression: 046-048 (valid) declared invalid with invented root causes (ft2 passed those) - calibration flipped to over-skeptical. Infra incident documented: runaway generation on 042 forced serving restart, block-1 502 artifacts re-run in block 3 (042 real daemon fail, 046-048 real verdict fails). Full raw captures (100 files) + runs + configs + scripts + deep analysis included. Cost ~$10.60 (H200 session 15:56-17:55 UTC, training + full acceptance). Eval tickets and FROZEN digests untouched."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Gen 4 after the complete FT3 raw review: composition, minimal repairs, paired verification and recorded warm repair sessions."
     }
   ],
   "composition": {
@@ -157,7 +161,7 @@
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 490,
+      "total": 645,
       "eval_protocol": 49,
       "verification_calibration": 13,
       "eval_protocol_bare": 49,
@@ -167,7 +171,10 @@
       "workflow_plan": 9,
       "langcover": 187,
       "compiler_repair_bare": 16,
-      "workflow_implementation_bare": 5
+      "workflow_implementation_bare": 5,
+      "gen4_composition": 56,
+      "gen4_repairs": 43,
+      "gen4_verdicts": 56
     },
     "worker_runs": {
       "verification": 16,
@@ -180,14 +187,15 @@
       "warm_daemon": "ref-warm-001",
       "correction_loop": "ref-fix-001",
       "flyway_upgrade": "ref-mig-001",
-      "total": 35,
+      "total": 42,
       "incremental_bound_change": "ref-inc-001",
       "batch3_change_traces": "ref-nat-001 (freight container margin), ref-nat-002 (library loan renewal counter), ref-nat-003 (invoice single-line limit), ref-nat-004 (parcel ubiquitous-language rename), ref-nat-005 (permit lifecycle state), ref-nat-006 (greenhouse cold-range extension), ref-nat-007 (rental reserved serial bound), ref-nat-008 (farm staple price cap), ref-mvc-001 (coop task board view component extraction), ref-mvc-002 (vineyard cellar additive fallback view), ref-mvc-003 (observatory visit board restyle), ref-mvc-004 (harbor mooring component restructure with pagination move), ref-mvc-005 (railway departure board platform number, combined domain+view+suite), ref-ev-001 (fleet refuel event payload with suite realignment), ref-ev-002 (press dispatch deferred archive listener with status extension), ref-ev-003 (bakery order compile-failure diagnose repair with deferred listener), ref-fixture-001 (ferry passage suite fixtures with maven-verified execution), ref-fixture-002 (harbor toll fixture bean repair with maven-caught failure)",
       "model_discovery": [
         "ref-discovery-001",
         "ref-discovery-002",
         "ref-discovery-003"
-      ]
+      ],
+      "gen4_warm_composition_repairs": 7
     },
     "seed_tasks": {
       "batch1": 8,
@@ -215,7 +223,8 @@
     "workflow_implementation": "Three independently replayed fixtures: generated schema with full PostgreSQL/Flyway upgrade and schema-check, generated inbound HTTP controller with three MockMvc requests, module descriptor publication and provider-binding generation.",
     "raw_eval_followup": "Four new BARE implementation drills, nine passing ScenarioCli scenarios. Coverage: aggregate identity, mutable enum state and native behavior, optional-parameter guards and absent-field searches. Frozen acceptance tickets were not used as source files.",
     "round3": "187 language coverage checks passed; 374 per-record scenario outcomes passed across 173 language coverage drills. 14 drills have separate generated-code verification. 16 compiler repairs have real red/green checks and 36 passing scenarios; six also have warm MCP replays.",
-    "behavior_contracts": "Five new BARE workflows passed 14 runtime checks against generated code. The six existing DTO/PATCH and eight existing inbound HTTP answers also passed 34 generated-code checks. Evidence and replay in data/evidence/behavior-contracts."
+    "behavior_contracts": "Five new BARE workflows passed 14 runtime checks against generated code. The six existing DTO/PATCH and eight existing inbound HTTP answers also passed 34 generated-code checks. Evidence and replay in data/evidence/behavior-contracts.",
+    "gen4": "56 combined workspaces passed model check and 152 named Vernac scenarios. 32 additionally passed 112 generated-code checks. 43 isolated one-file repairs have captured red/green outcomes. 56 paired verdicts and seven saved-state MCP replays."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -230,23 +239,23 @@
       "wr-tr-0030"
     ],
     "exclusion_reason": "persistence-upgrade runs: the ticketed model change was never applied in the run; the embedded outputs verify only the unmodified seed solution (corpus review 2026-12-06, finding 1). They stay in the corpus marked sft_export=false / execution=unverified_change for transparency.",
-    "approved_reference_runs": 34,
+    "approved_reference_runs": 41,
     "gate": "harness/export_sft.py v2 (task-kind aware): blocks change tickets without a recorded in-session edit and without before/after acceptance; verification/diagnosis/escalation runs must contain no edit steps; full-Flyway tickets require flyway_verified evidence. Regression test harness/test_export_gate.py proves the pre-review wr-tr-0001 (change ticket, pre-staged) is rejected.",
     "exported_by_task_kind": {
       "diagnosis": 9,
       "verification": 16,
       "escalation": 2,
-      "change": 34
+      "change": 41
     },
     "exercises": {
-      "exported": 422,
+      "exported": 577,
       "blocked": 68,
       "by_kind": {
         "workflow-implementation-bare": 5,
-        "one-shot-eval-protocol-bare": 265,
+        "one-shot-eval-protocol-bare": 364,
         "not_applicable-decision-drill": 71,
+        "one-shot-verdict-protocol-bare": 68,
         "classic-exercise": 57,
-        "one-shot-verdict-protocol-bare": 12,
         "workflow-implementation": 3,
         "workflow-plan": 9
       },
@@ -268,5 +277,10 @@
     "one-shot-verdict-protocol": "a one-shot verification task: the ticket contains the workspace files; trained answer is {\"verdict\": \"valid\"} for models whose check and scenarios pass, or {\"verdict\": \"invalid\", \"root_cause\": \"...\"} grounded in the real captured daemon diagnostic.",
     "one-shot-eval-protocol-bare": "BARE (short-context) variant of one-shot-eval-protocol: system message is the acceptance-harness short context (contexts/short.md, no Vernac reference or examples), user message is the eval ticket text; trained answer unchanged (the daemon-verified {\"files\": {...}} JSON). Added 2026-12-08 after scenario c (ft-short 1/50 vs base-short 2/50): the adapter had been trained only on FULL-prompt drills, so training and eval prompts diverged. Generator vc-eval gen_bare_drills; Qwen-tokenizer parity check confirmed system+user prefix is token-identical to the serving prompt.",
     "one-shot-verdict-protocol-bare": "BARE (short-context) variant of one-shot-verdict-protocol: same harness composition (system=short context, user=ticket with embedded workspace files); trained verdict/root_cause unchanged and grounded in the same real daemon diagnostics."
+  },
+  "gen4_training_mix": {
+    "train": 480,
+    "dev": 35,
+    "manifest": "data/evidence/gen4/mix.json"
   }
 }

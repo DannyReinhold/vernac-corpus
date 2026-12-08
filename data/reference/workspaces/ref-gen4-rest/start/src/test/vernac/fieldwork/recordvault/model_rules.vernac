@@ -1,0 +1,8 @@
+namespace fieldwork.recordvault;
+
+suite WorkspaceRules {
+    scenario rejectsBlankShelfMark {
+        expect LocationTag(" ") is invalid;
+    }
+
+}

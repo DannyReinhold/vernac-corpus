@@ -101,6 +101,25 @@ def main() -> int:
     good, reasons = gate.exercise_exportable(dto)
     ok &= check("language drill with runtime evidence exported", good, "; ".join(reasons))
 
+    overlay = exercises["exercise-gen4-invariant-02-repair"]
+    good, reasons = gate.exercise_exportable(overlay)
+    ok &= check("one-file repair can update a suite without rewriting the model", good, "; ".join(reasons))
+    answer = json.loads(overlay["response"]["content"])
+    answer["files"] = {**overlay["expected"]["start_files"], **answer["files"]}
+    overbroad = dict(overlay, response={"content": json.dumps(answer)})
+    good, reasons = gate.exercise_exportable(overbroad)
+    ok &= check("overbroad repair blocked", not good, "; ".join(reasons))
+    semantic = exercises["exercise-gen4-invariant-05-semantic-repair"]
+    good, reasons = gate.exercise_exportable(semantic)
+    ok &= check("semantic repair requires verified red scenarios", good, "; ".join(reasons))
+    semantic["real_verification"] = dict(semantic["real_verification"], start_test={})
+    good, reasons = gate.exercise_exportable(semantic)
+    ok &= check("unverified semantic repair blocked", not good, "; ".join(reasons))
+    verdict = exercises["exercise-gen4-event-01-valid"]
+    verdict["context"] = dict(verdict["context"], user="Workspace contents removed.")
+    good, reasons = gate.exercise_exportable(verdict)
+    ok &= check("verification input must match captured workspace", not good, "; ".join(reasons))
+
     print("ALL PASS" if ok else "FAILURES PRESENT")
     return 0 if ok else 1
 

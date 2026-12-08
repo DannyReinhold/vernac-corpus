@@ -1,0 +1,52 @@
+namespace fieldwork.instrumentkits;
+
+id KitId;
+id SupplyId;
+
+value SupplyCode(String) validates {
+    require !(self string isBlank) else BlankPartNumber.
+};
+
+value Amount(int pieces) validates {
+    require (self pieces >= 1) else NonPositiveAmount.
+};
+
+value TotalPieces(int pieces) validates {
+    require (self pieces >= 0) else NegativeTotal.
+};
+
+entity KitSupply[SupplyId](SupplyCode partNumber, Amount amount) list KitSupplies;
+
+aggregate Kit[KitId](mut KitSupplies components, mut TotalPieces totalPieces) behavior {
+    modify void install(KitSupply component) java {
+        self.components(self.components().plus(component));
+        self.totalPieces(TotalPieces.of(self.totalPieces().pieces() + component.amount().pieces()));
+    }
+} list Kits;
+
+repository KitRepository for Kit {
+    find Kits coveringTotal(TotalPieces minimum)
+        where totalPieces >= :minimum order by totalPieces desc;
+}
+
+service KitMath behavior {
+    public int sum(Kit assembly) java {
+        int total = 0;
+        for (var component : assembly.components().asList()) {
+            total += component.amount().pieces();
+        }
+        return total;
+    }
+}
+
+usecase PackSupply(KitId assemblyId, SupplyCode partNumber, Amount amount) returns (SupplyId supplyId, TotalPieces total)
+uses KitRepository assemblies, KitMath math
+behavior {
+    execute java {
+        var assembly = self.assemblies().byId(assemblyId);
+        var component = KitSupply.create(partNumber, amount);
+        assembly.install(component);
+        self.assemblies().save(assembly);
+        return Result.of(component.id(), TotalPieces.of(self.math().sum(assembly)));
+    }
+}

@@ -1,0 +1,61 @@
+namespace fieldwork.recordvault;
+
+id CatalogId;
+
+value LocationTag(String) validates {
+    require !(self string isBlank) else BlankShelfMark.
+};
+
+value CatalogRejection = LOCKED_ENTRY | MISSING_REASON;
+
+port CatalogGateway {
+    LocationTag? lookup(CatalogId);
+    void purge();
+}
+
+adapter CatalogHttp implements CatalogGateway {
+    configuration {
+        URI baseUri from "fieldwork.recordvault.base-url";
+    }
+    rest {
+        client http;
+        base baseUri;
+        LocationTag? lookup(CatalogId documentId) {
+            GET "/entries/{documentId}";
+            path "documentId" <- documentId;
+            response Payload using toShelfMark;
+            on 404 absent;
+            errors {
+                response Problem;
+                when status = 422 and response.code = "SEALED"
+                then reject CatalogRejection.LOCKED_ENTRY "The document is sealed";
+
+                when status = 409 and response.meta.reason is absent
+                then reject CatalogRejection.MISSING_REASON "No reason was supplied";
+
+                when status = 429 and response.attempts >= 3
+                then fail remote RATE_LIMITED "The remote archive is limiting requests";
+
+                when status = 401
+                then fail local AUTHENTICATION "Check the configured credentials";
+
+                otherwise default;
+            }
+        }
+        void purge() {
+            DELETE "/entries";
+            errors {
+                when status = 409
+                then fail local UNEXPECTED_STATUS "Purge conflict";
+            }
+        }
+    }
+    schema Payload(String shelfMark);
+    schema Problem(String? code, Meta? meta, int? attempts);
+    schema Meta(String? reason);
+    mapping toShelfMark: LocationTag <- Payload { string <- source.shelfMark; }
+}
+
+usecase LocateEntry(CatalogId id) returns LocationTag? uses CatalogGateway catalog behavior {
+    execute java { return self.catalog().lookup(id); }
+};

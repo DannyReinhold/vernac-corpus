@@ -1,0 +1,27 @@
+namespace fieldwork.resinbins;
+
+suite WorkspaceRules {
+    scenario fillsRack {
+        given rack = Rack(SlotCount(7), SlotCount(0), RackPhase.OPEN);
+        when rack.fill(SlotCount(3));
+        expect rack.occupied equals SlotCount(3);
+    }
+
+    scenario rollsBackExcess {
+        given rack = Rack(SlotCount(7), SlotCount(3), RackPhase.OPEN);
+        when rack.fill(SlotCount(8)) rejects RackOverCapacity;
+        expect rack.occupied equals SlotCount(3);
+    }
+
+    scenario sealPreventsFill {
+        given rack = Rack(SlotCount(7), SlotCount(0), RackPhase.OPEN);
+        when rack.seal();
+        when rack.fill(SlotCount(3)) rejects RackSealed;
+        expect rack.occupied equals SlotCount(0);
+    }
+
+    scenario rejectsNegativeSlots {
+        expect SlotCount(-1) is invalid;
+    }
+
+}

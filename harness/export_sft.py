@@ -252,24 +252,57 @@ def runtime_evidence_issues(record):
     return []
 
 
+def file_digests(files):
+    return {path: hashlib.sha256(source.encode()).hexdigest() for path, source in files.items()}
+
+
+def workspace_matches_prompt(record, files):
+    prompt = (record.get("context") or {}).get("user", "")
+    return files and all(f"File: {path}\n```vernac\n{body}```" in prompt
+                         for path, body in files.items())
+
+
+def verdict_workspace_issues(record):
+    files = (record.get("expected") or {}).get("workspace_files") or {}
+    evidence = record.get("real_verification") or {}
+    if not workspace_matches_prompt(record, files) or evidence.get("file_sha256") != file_digests(files):
+        return ["verification input differs from replayed workspace"]
+    return []
+
+
 def scoped_evidence_issues(record, files):
     evidence = record.get("real_verification") or {}
     scope = evidence.get("scope")
-    if scope not in {"model_only", "model_and_runtime", "model_and_scenarios"}:
+    if scope not in {"model_only", "model_and_runtime", "model_and_scenarios", "repair_overlay"}:
         return ["invalid or missing scoped verification"]
     if (evidence.get("check") or {}).get("valid") is not True:
         return ["scoped verification needs a passing model check"]
-    if record.get("id", "").startswith("exercise-repair-"):
+    if scope == "repair_overlay" or record.get("id", "").startswith("exercise-repair-"):
         start = evidence.get("start_check") or {}
-        if start.get("valid") is not False or not any(
+        compiler_failure = start.get("valid") is False and any(
             diagnostic.get("severity") == "ERROR" for diagnostic in start.get("diagnostics", [])
-        ):
-            return ["repair needs a captured failing start check"]
-    digests = {path: hashlib.sha256(source.encode()).hexdigest() for path, source in files.items()}
+        )
+        scenario_failure = scope == "repair_overlay" and start.get("valid") is True and any(
+            status == "FAILED" for status in ((evidence.get("start_test") or {}).get("outcomes") or {}).values()
+        )
+        if not (compiler_failure or scenario_failure):
+            return ["repair needs a captured failing check or scenario"]
+    if scope == "repair_overlay":
+        start_files = (record.get("expected") or {}).get("start_files") or {}
+        if not workspace_matches_prompt(record, start_files) or evidence.get("start_file_sha256") != file_digests(start_files):
+            return ["repair input differs from replayed starting workspace"]
+        if not files.keys() < start_files.keys() or any(start_files[path] == body for path, body in files.items()):
+            return ["repair must return only the changed subset of existing files"]
+        files = {**start_files, **files}
+    digests = file_digests(files)
     if evidence.get("file_sha256") != digests:
         return ["answer files differ from independently verified files"]
     scenario_ids = (record.get("expected") or {}).get("scenario_ids") or []
     outcomes = (evidence.get("test") or {}).get("outcomes") or {}
+    if scope == "model_and_scenarios" and evidence.get("transcript"):
+        issues = runtime_evidence_issues(record)
+        if issues:
+            return issues
     if scope in {"model_only", "model_and_runtime"}:
         if outcomes or scenario_ids or any(path.startswith("src/test/vernac/") for path in files):
             return ["verification without a Vernac suite carries scenario claims"]
@@ -321,9 +354,11 @@ def exercise_exportable(r):
                 files = answer.get("files")
                 if not isinstance(files, dict) or not files:
                     reasons.append("eval-protocol answer has no files object")
-                elif r.get("id", "").startswith(("exercise-lc-", "exercise-repair-")):
+                elif r.get("id", "").startswith(("exercise-lc-", "exercise-repair-", "exercise-gen4-")):
                     reasons.extend(scoped_evidence_issues(r, files))
             elif tk == "one-shot-verdict-protocol":
+                if r.get("id", "").startswith("exercise-gen4-"):
+                    reasons.extend(verdict_workspace_issues(r))
                 verdict = answer.get("verdict")
                 if verdict not in ("valid", "invalid"):
                     reasons.append(f"verdict-protocol answer has verdict {verdict!r}")

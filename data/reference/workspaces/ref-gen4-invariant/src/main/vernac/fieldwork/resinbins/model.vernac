@@ -1,0 +1,26 @@
+namespace fieldwork.resinbins;
+
+id RackId;
+value SlotCount(int units) validates {
+    require (self units >= 0) else NegativeSlots.
+};
+value RackPhase = OPEN | SEALED;
+
+aggregate Rack[RackId](SlotCount capacity, mut SlotCount occupied, mut RackPhase phase)
+    validates {
+        require (self occupied units) <= (self capacity units) else RackOverCapacity.
+    }
+    behavior {
+        modify void fill(SlotCount count) vernac {
+            require (self phase == RackPhase OPEN) else RackSealed.
+            self occupied = count.
+        }
+        modify void seal() vernac {
+            self phase = RackPhase SEALED.
+        }
+        read int remaining() {
+            return (self capacity units) - (self occupied units).
+        }
+    };
+
+repository RackRepository for Rack {}
