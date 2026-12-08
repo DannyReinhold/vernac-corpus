@@ -1,0 +1,1 @@
+{"id": "ev-acc-047", "raw_answer": "{\"verdict\": \"invalid\", \"root_cause\": \"The daemon check fails because the namespace 'catalog' is declared twice in the same file.\"}", "answer": {"verdict": "invalid", "root_cause": "The daemon check fails because the namespace 'catalog' is declared twice in the same file."}}

@@ -1,0 +1,1 @@
+{"verdict": "invalid", "root_cause": "The daemon check fails because the namespace 'catalog' is declared twice in the same file."}

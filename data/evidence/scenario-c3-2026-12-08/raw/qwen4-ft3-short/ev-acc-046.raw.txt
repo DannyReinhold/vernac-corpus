@@ -1,0 +1,1 @@
+{"verdict": "invalid", "root_cause": "The daemon check fails because the model declares a namespace 'catalog' but the file is located in the 'orders' namespace."}
