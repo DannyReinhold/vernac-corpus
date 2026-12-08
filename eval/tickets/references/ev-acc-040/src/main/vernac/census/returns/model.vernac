@@ -30,7 +30,7 @@ requires all {
     permission ReturnPermissions.VIEW on returnId;
     permission ReturnPermissions.RELEASE on returnId;
 }
-uses ReturnRepository returns
+uses ReturnRepository returnRepository
 behavior {
     execute {
         return returnId.
