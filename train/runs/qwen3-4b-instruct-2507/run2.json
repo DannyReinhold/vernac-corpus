@@ -1,0 +1,83 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_slug": "qwen3-4b-instruct-2507",
+  "task_kind": "experiment-small-model-v2-hard-skills",
+  "corpus_revision": "54a5c0b5f424205d48574e77f54b30826c9e1714",
+  "started_at": "2026-12-08T22:37:00Z",
+  "finished_at": "2026-12-08T23:10:34Z",
+  "compute": {
+    "provider": "RunPod",
+    "pod_id": "v9rktsbeea7diu",
+    "pod_name": "vc-sft-a100-4b-v2",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "gpu_count": 1,
+    "cloud": "SECURE",
+    "data_center": "CA-MTL-3",
+    "rate_usd_per_hour": 2.09,
+    "cost_cap_usd": 85,
+    "train_runtime_seconds": 930.8,
+    "train_cost_usd_approx": 0.54
+  },
+  "data": {
+    "pipeline": "gen5 (validate -> gate -> export -> convert -> assemble_gen5 -> pretokenize)",
+    "train_samples": 708,
+    "dev_samples": 58,
+    "supervised_tokens_train": 265124,
+    "supervised_tokens_dev": 18818,
+    "mix_groups": {
+      "one-shot-eval-protocol-bare": 425,
+      "one-shot-verdict-protocol-bare": 82,
+      "worker-multiturn": 52,
+      "worker-harness-completion": 39,
+      "workflow-implementation": 3,
+      "workflow-implementation-bare": 5,
+      "diagnostic-recovery": 74
+    }
+  },
+  "training": {
+    "method": "LoRA SFT",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "epochs": 2,
+    "lr": 0.0001,
+    "scheduler": "cosine",
+    "warmup_steps": 8,
+    "micro_bs": 1,
+    "grad_accum": 4,
+    "max_len": 8192,
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "seed": 42,
+    "steps": 354
+  },
+  "results": {
+    "train_loss_final": 0.1754,
+    "eval_loss_epoch1": 0.1542,
+    "eval_loss_epoch2": 0.1251,
+    "loss_start": 1.184,
+    "loss_end_last5_avg": 0.0892
+  },
+  "eval": {
+    "config": "ft-short",
+    "tickets": 50,
+    "passed": 23,
+    "failed": 27,
+    "implementation": "15/40",
+    "repair": "4/5",
+    "verification": "4/5",
+    "infrastructure_errors": 0,
+    "baseline_v1_passed": 16
+  },
+  "notes": "v2 run on corpus rev 54a5c0b5 with new hard-skill training data and the gen5 pipeline. Same LoRA hyperparameters as v1 for comparability. Kernel patches applied inside the pipeline (transformers kernel mapping fix + liger prefetch). Eval served via vLLM 0.34.0, graded with the new runner (raw capture, grounded verification) against the frozen 50-ticket suite.",
+  "status": "done"
+}

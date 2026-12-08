@@ -1,0 +1,18 @@
+qwen3-4b-v2-ft-short  (LoRA-FT v2, corpus rev 54a5c0b5, gen5 pipeline)
+tickets: 50   passed: 23   failed: 27   first_passed: 23   repair_turns: 0   infrastructure_errors: 0
+
+per kind:  implementation 15/40   repair 4/5   verification 4/5
+
+per skill:
+vo-bounds: 7/7
+enum-lifecycle: 6/8
+aggregate-invariant: 5/6
+repository-queries: 3/4
+recorded-events: 0/4
+entity-collections: 1/5
+service-computation: 0/4
+port-adapter: 1/4
+rest-errors: 0/4
+permissions-roles: 0/4
+
+baseline v1 (same model, corpus rev before hard-skill expansion): 16/50
