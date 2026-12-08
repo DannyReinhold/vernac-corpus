@@ -273,3 +273,20 @@ REAL tool schemas alone - no Vernac language reference in the prompt.
   validate, flyway_schema_history, preserved legacy rows, 1000 ok, 1001
   rejected) are restored and the export gate now rejects missing or
   placeholder evidence files.
+
+## BARE training export (2026-12-08)
+
+The default SFT export selects 49 corrected BARE implementation drills,
+13 BARE verdict drills, and 13 targeted BARE implementation/repair drills.
+The 62 historical FULL one-shot records remain in the corpus with
+`sft_export: false`. Use the separate BARE groups in the converter output.
+The parity test reads these exported groups directly.
+
+None of the 49 original implementation solutions uses `self intValue`.
+The targeted set includes seven solutions that use it, as well as examples
+that distinguish named components from unnamed ones, enum declarations
+and qualified enum references, cross-field bounds, and repair of existing
+source. The ten newest solutions passed 30 named scenarios under the
+Vernac 1.0.0 ScenarioCli domain profile. The two repair starts also
+produced real compiler diagnostics before applying their golden files.
+The acceptance tickets and reference solutions are outside this batch.

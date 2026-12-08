@@ -183,6 +183,12 @@ def exercise_exportable(r):
     if r.get("verified") is not True:
         reasons.append("verified is not true")
     tk = r.get("task_kind") or ""
+    if tk.endswith("-bare"):
+        short_context = (ROOT / "eval" / "contexts" / "short.md").read_text().strip()
+        context = r.get("context") or {}
+        if context.get("system") != short_context or "\n\n# Task\n\n" in context.get("user", ""):
+            reasons.append("BARE record must use separate short system and ticket messages")
+        tk = tk.removesuffix("-bare")
     expected = r.get("expected") or {}
     answer_text = (r.get("response") or {}).get("content") or expected.get("answer_json")
     if tk in ONE_SHOT_KINDS:

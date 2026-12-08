@@ -37,6 +37,12 @@ def check_exercise(r, failures):
             failures.append(f"{eid}: SFT-exportable exercise without real_verification block")
 
     tk = r.get("task_kind") or ""
+    if tk.endswith("-bare"):
+        short_context = (ROOT / "eval" / "contexts" / "short.md").read_text().strip()
+        context = r.get("context") or {}
+        if context.get("system") != short_context or "\n\n# Task\n\n" in context.get("user", ""):
+            failures.append(f"{eid}: BARE record must use separate short system and ticket messages")
+        tk = tk.removesuffix("-bare")
     expected = r.get("expected") or {}
     answer_text = (r.get("response") or {}).get("content") or expected.get("answer_json")
 

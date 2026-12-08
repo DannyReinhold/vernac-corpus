@@ -1,5 +1,5 @@
 {
-  "version": "2.28.1-errorclass-drills",
+  "version": "2.28.2-bare-training-export",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -120,12 +120,12 @@
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 256,
+      "total": 266,
       "eval_protocol": 49,
       "verification_calibration": 13,
       "eval_protocol_bare": 49,
       "verification_calibration_bare": 13,
-      "errorclass_bare": 3
+      "errorclass_bare": 13
     },
     "worker_runs": {
       "verification": 16,
@@ -183,13 +183,13 @@
       "change": 26
     },
     "exercises": {
-      "exported": 191,
-      "blocked": 0,
+      "exported": 204,
+      "blocked": 62,
       "by_kind": {
         "classic-exercise": 58,
         "not_applicable-decision-drill": 71,
-        "one-shot-eval-protocol": 49,
-        "one-shot-verdict-protocol": 13
+        "one-shot-eval-protocol-bare": 62,
+        "one-shot-verdict-protocol-bare": 13
       },
       "gate": "harness/export_sft.py v3: exercises need verified execution + verification_note + real_verification (or an explicit not_applicable decision-drill note); one-shot answers must parse and match the embedded capture"
     }
