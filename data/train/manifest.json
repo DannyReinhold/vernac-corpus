@@ -1,5 +1,5 @@
 {
-  "version": "2.28.0-bare-eval-parity",
+  "version": "2.28.1-errorclass-drills",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -120,11 +120,12 @@
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 253,
+      "total": 256,
       "eval_protocol": 49,
       "verification_calibration": 13,
       "eval_protocol_bare": 49,
-      "verification_calibration_bare": 13
+      "verification_calibration_bare": 13,
+      "errorclass_bare": 3
     },
     "worker_runs": {
       "verification": 16,
