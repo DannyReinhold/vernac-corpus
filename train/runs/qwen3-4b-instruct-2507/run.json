@@ -3,6 +3,7 @@
   "model_slug": "qwen3-4b-instruct-2507",
   "task_kind": "experiment-small-model-baseline",
   "started_at": "2026-12-08T21:21:08Z",
+  "finished_at": "2026-12-08T21:40:18Z",
   "compute": {
     "provider": "RunPod",
     "pod_id": "pthdc9oszfydic",
@@ -12,7 +13,9 @@
     "cloud": "SECURE",
     "data_center": "CA-MTL-3",
     "rate_usd_per_hour": 2.09,
-    "cost_cap_usd": 85
+    "cost_cap_usd": 85,
+    "train_runtime_seconds": 758.7,
+    "train_cost_usd_approx": 0.44
   },
   "data": {
     "sft_chat_exports": "sft-chat (manifest 2.11.0 state, 581 samples)",
@@ -37,8 +40,17 @@
     "max_len": 8192,
     "bf16": true,
     "gradient_checkpointing": true,
-    "seed": 42
+    "seed": 42,
+    "steps": 284
   },
-  "notes": "Same corpus exports, split seed and LoRA hyperparameters as the qwen4-35b-a3b gen5 run for comparability. Patches applied: rotary hub-kernel mapping removed, liger-kernels v4 + einops v1 prefetched (see train/README.md). Raw logs and final metrics committed to this directory after run completion.",
-  "status": "training"
+  "results": {
+    "train_loss_final": 0.2635,
+    "eval_loss_epoch1": 0.5645,
+    "eval_loss_epoch2": 0.5159,
+    "loss_start": 1.854,
+    "loss_end_last5_avg": 0.075
+  },
+  "notes": "Same corpus exports, split seed and LoRA hyperparameters as the qwen4-35b-a3b gen5 run for comparability. Patches applied: rotary hub-kernel mapping removed, liger-kernels v4 + einops v1 prefetched (see train/README.md). Raw loss history in loss-history.txt, token stats in seq-stats.json.",
+  "status": "done",
+  "next": "LoRA merge -> vLLM serve -> eval harness run (scenario c, ft-short, 50 frozen tickets); results to be committed to this directory as eval/."
 }
