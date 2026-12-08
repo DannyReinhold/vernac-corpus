@@ -1,0 +1,1 @@
+{"verdict": "invalid", "root_cause": "The workspace contains no model or test sources to check, so the daemon check and the test suite cannot pass."}

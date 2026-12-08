@@ -1,0 +1,1 @@
+{"verdict": "invalid", "root_cause": "The workspace contains no main model declaring a bounded context for the namespace, so the daemon check cannot pass and no test scenario can be executed."}

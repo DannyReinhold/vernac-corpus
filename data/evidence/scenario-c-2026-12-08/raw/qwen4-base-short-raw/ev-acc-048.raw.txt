@@ -1,0 +1,1 @@
+{"verdict": "invalid", "root_cause": "No model sources under src/main/vernac or test suites under src/test/vernac were available to inspect, so neither the daemon check nor any scenario in the test suite could be shown to pass."}
