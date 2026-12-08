@@ -1,0 +1,27 @@
+ev-acc-026 fail daemon check failed
+ev-acc-027 fail daemon check failed
+ev-acc-028 fail daemon check failed
+ev-acc-029 fail daemon check failed
+ev-acc-030 fail daemon check failed
+ev-acc-031 fail daemon check failed
+ev-acc-032 fail daemon check failed
+ev-acc-033 fail daemon check failed
+ev-acc-034 fail daemon check failed
+ev-acc-035 fail daemon check failed
+ev-acc-036 fail daemon check failed
+ev-acc-037 fail daemon check failed
+ev-acc-038 fail parse error: json parse: Invalid \escape: line 1 column 601 (char 600)
+ev-acc-039 fail daemon check failed
+ev-acc-040 fail daemon check failed
+ev-acc-041 fail daemon check failed
+ev-acc-042 fail daemon check failed
+ev-acc-043 fail daemon check failed
+ev-acc-044 fail daemon check failed
+ev-acc-045 fail daemon check failed
+ev-acc-046 fail 
+ev-acc-047 fail 
+ev-acc-048 fail 
+ev-acc-049 pass 
+ev-acc-050 pass 
+{"config": "qwen4-ft5-short", "tickets": 25, "passed": 2, "failed": 23}
+DONE_FT5_ALL
