@@ -1,0 +1,20 @@
+====================================================================================================
+ARM qwen4-ft2-short | graded tickets: 50 | raw files: 50
+  grades: {'fail': 47, 'pass': 3}
+  protocol: {'ok': 50}
+  raw answer len: avg 1131, max 1996
+  constructs: {'ns_main_yes': 45, 'ns_rules_yes': 45, 'value_validates': 29, 'value_brace_no_validates': 2, 'enum_ok': 7, 'aggregate': 29, 'behavior': 40, 'enum_kw': 5, 'ns_main_no': 5, 'ns_rules_no': 5}
+  error classes: {'aggregate-behavior-form': 24, 'mismatched-other': 16, 'other': 5, 'require-condition-syntax': 3, 'missing-validates-brace': 2}
+  first-error lines:
+
+ARM qwen4-ft2-full | graded tickets: 8 | raw files: 8
+  grades: {'fail': 8}
+  protocol: {'ok': 8}
+  raw answer len: avg 1042, max 1267
+  constructs: {'ns_main_yes': 8, 'ns_rules_yes': 8, 'value_validates': 12, 'enum_ok': 4, 'aggregate': 4}
+  error classes: {'other': 5, 'mismatched-other': 3}
+  first-error lines:
+
+PAIR ft2-short vs ft1-short: won ['ev-acc-046', 'ev-acc-047', 'ev-acc-048'] | lost ['ev-acc-049']
+PAIR ft2-short vs base-short: won ['ev-acc-046', 'ev-acc-047', 'ev-acc-048'] | lost ['ev-acc-049', 'ev-acc-050']
+FT2_DONE
