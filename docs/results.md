@@ -9,7 +9,7 @@ which is the deployment target; "full" includes the reference.
 
 | Run | Score | Evidence |
 |---|---|---|
-| base-full (unfined-tuned, reference context) | 11/50 (22%) | data/evidence/live-baseline-2026-12-08/ |
+| base-full (not fine-tuned, reference context) | 11/50 (22%) | data/evidence/live-baseline-2026-12-08/ |
 | base-short | 2/50 (4%) | data/evidence/live-baseline-2026-12-08/ |
 | ft1-short (Gen 1) | 1/50 | data/evidence/scenario-c-2026-12-08/ |
 | ft2-short (Gen 2, BARE drills) | 3/50 | data/evidence/scenario-c2-2026-12-08/ |
