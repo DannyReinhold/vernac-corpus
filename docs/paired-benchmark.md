@@ -6,8 +6,8 @@ it explicitly. The frozen manifest and all 50 tickets remain the benchmark
 input. Both arms use the manifest order, the short context, the exact existing
 workspace files, greedy decoding, the same completion cap and the same Vernac
 commands. A failed implementation or repair receives one diagnostic turn in
-the same warm daemon session. Verification remains a one-shot decision with
-independent daemon evidence.
+the same warm daemon session. Verification has two independently requested answers. The blind answer
+feeds the historical score. The second answer receives actual daemon findings.
 
 Use one serving configuration per adapter. These configurations need the
 same daemon commands and a `daemon.mcp_argv` argument array as described in
@@ -23,8 +23,10 @@ in each arm directory. It reports first attempt and final pass separately.
 Recovered is the count of eligible failed first attempts that passed after
 feedback. Infrastructure errors are explicit and make the benchmark
 incomplete. The 28 complex implementations, five repair tickets and five
-verification tickets are visible as separate metrics. Verification reasons
-remain available in the raw outputs for checking against the daemon.
+verification tickets are visible as separate metrics. The evidence-assisted arm reports label accuracy and exact attribution of
+path, line and diagnostic code separately. Root-cause prose remains available
+for human review. The extra request does not contribute to historical or
+recovery scores.
 
 ## Prepare comparable adapters
 
@@ -46,7 +48,7 @@ python train/pretokenize.py --model-dir /path/to/target-tokenizer \
 The renderer uses generation spans where the template provides them and
 exact assistant character/token boundaries otherwise. It rejects ambiguous
 spans, hash mismatches and sequences over the limit. The current shared mix
-has 664 train and 58 dev examples. The native Qwen3-4B-Instruct-2507 and
+has 708 train and 58 dev examples. The native Qwen3-4B-Instruct-2507 and
 Qwen4 tokenizations have distinct hashes and the exact same chat split.
 Other model templates must pass the preparation checks. Keep GPU/software
 dependencies pinned per model. The generic trainer validates the tokenizer
@@ -56,3 +58,23 @@ The additional corpus pack contains 14 real compiler failures restored
 against the existing scenario suites, 28 paired verification cases, and 14
 diagnostic conversations. It uses independent Gen 6 training workspaces.
 See [evidence and exact training manifests](../data/evidence/benchmark-recovery/).
+
+The follow-up pack adds eight repaired workspaces, their eight matching
+feedback dialogues and 28 evidence-assisted verification targets. The
+damaged workspaces cover a reserved parameter, a repository declaration
+boundary, a malformed conjunction and an invariant that compares occupancy
+to itself. All restoration targets passed their existing scenarios.
+
+The focused mutation replays verify that the generated-code tests reject an
+inclusive upper bound, a missing event emission and weakening ALL to ANY.
+A separate replay removes a blank-code validation. The correct assertion
+detects the defect, while a duplicate number-range assertion masks it.
+
+```sh
+python eval/test_grounded.py
+python data/evidence/benchmark-recovery/check_distinct_assertion.py --classpath "$VERNAC_TEST_CLASSPATH"
+python data/evidence/gen6/mutation_checks.py
+```
+
+The last command needs the same disposable PostgreSQL configuration as the
+[Gen 6 generated-code replay](../data/evidence/gen6/).

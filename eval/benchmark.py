@@ -52,6 +52,14 @@ def summarize(path, expected):
             "recovery_attempted": sum(r["attempt_count"] > 1 for r in eligible),
             "recovered": sum(r["grade"] == "pass" for r in eligible),
         }
+    grounded = [r["grounded_verification"] for r in rows if "grounded_verification" in r]
+    metrics["verification_with_evidence"] = {
+        "scored": len(grounded),
+        "correct_labels": sum(r["label_correct"] for r in grounded),
+        "correct_source_attribution": sum(r["location_correct"] is True for r in grounded),
+        "diagnosable_invalid": sum(r["location_correct"] is not None for r in grounded),
+        "errors": [r["id"] for r in rows if "grounded_verification_error" in r],
+    }
     metrics["infrastructure_errors"] = [r["id"] for r in rows if r.get("infrastructure_error")]
     return metrics, rows
 
@@ -97,7 +105,7 @@ def main():
             results_path = directory / "results.jsonl"
             subprocess.run([sys.executable, str(EVAL / "runner.py"), "--eval-dir", str(EVAL),
                             "--config", str(temp), "--out", str(results_path), "--warm",
-                            "--repair-turns", "1", "--verification-evidence"], check=True)
+                            "--repair-turns", "1", "--verification-evidence", "--grounded-verification"], check=True)
         metrics, rows = summarize(results_path, ids)
         scores.append({**meta, **metrics})
         results.append(rows)
@@ -112,7 +120,7 @@ def main():
                           "final": dict(Counter(f"{a['grade']}/{b['grade']}" for a, b in common))})
     (args.out / "paired.json").write_text(json.dumps(pairs, indent=2) + "\n")
     print(json.dumps(pairs))
-    if any(score["infrastructure_errors"] for score in scores):
+    if any(s["infrastructure_errors"] or s["verification_with_evidence"]["errors"] for s in scores):
         raise SystemExit("Benchmark incomplete: infrastructure failures in scores.json")
 
 

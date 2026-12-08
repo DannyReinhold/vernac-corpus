@@ -23,6 +23,7 @@ import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
 import urllib.error, urllib.request
 from pathlib import Path
 from contextlib import ExitStack
+from grounded import observations, prompt_with_evidence, score as score_grounded
 from warm_daemon import WarmDaemon
 from feedback import diagnostic_entries, recovery_feedback
 import shlex
@@ -225,6 +226,27 @@ def grade_ticket(t, answer, cfg, eval_dir, evidence=None, warm=None, workspace=N
             shutil.rmtree(ws, ignore_errors=True)
 
 
+
+def evaluate_grounded(ticket, cfg, context):
+    root = cfg.get("workspace_root")
+    if root:
+        os.makedirs(root, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="ev-evidence-", dir=root) as work:
+        materialize(work, ticket["start"]["files"])
+        check_exit, check = run_cmd(cfg["daemon"]["check"].replace("{ws}", shlex.quote(work)))
+        test_exit, test = None, ""
+        if check_exit == 0:
+            test_exit, test = run_cmd(cfg["daemon"]["test"].replace("{ws}", shlex.quote(work)))
+        observed = observations(check_exit, check, test_exit, test)
+    prompt = prompt_with_evidence(ticket_prompt(ticket), observed)
+    raw = live_answer(cfg, context, prompt)
+    answer, error = parse_answer(raw)
+    save_raw(ticket["id"], "", {"grounded_verification": {
+        "prompt": prompt, "raw_answer": raw, "answer": answer, "parse_error": error,
+        "check_output": check, "test_output": test, "observed": observed,
+    }})
+    return score_grounded(answer, observed)
+
 def evaluate_answer(ticket, raw, cfg, eval_dir, context, repair_turns):
     with ExitStack() as stack:
         workspace, warm = None, None
@@ -322,7 +344,10 @@ def main():
     ap.add_argument("--warm", action="store_true", help="Use one ScenarioCli MCP session per implementation/repair ticket")
     ap.add_argument("--legacy-prompt", action="store_true", help="Send exactly the staged ticket text")
     ap.add_argument("--verification-evidence", action="store_true", help="Record independent daemon outputs for verification")
+    ap.add_argument("--grounded-verification", action="store_true", help="Add an independent verification turn with daemon evidence")
     args = ap.parse_args()
+    if args.mock and args.grounded_verification:
+        ap.error("--grounded-verification requires a live endpoint")
     if args.mock and args.repair_turns:
         ap.error("--repair-turns requires a live endpoint")
 
@@ -382,6 +407,11 @@ def main():
                 save_raw(tid, "", {"prompt": prompt, "system_context": ctx})
                 raw = live_answer(cfg, ctx, prompt)
                 det = evaluate_answer(t, raw, cfg, ev, ctx, args.repair_turns)
+                if args.grounded_verification and t["kind"] == "verification":
+                    try:
+                        det["grounded_verification"] = evaluate_grounded(t, cfg, ctx)
+                    except Exception as exc:
+                        det["grounded_verification_error"] = str(exc)
         except Exception as e:
             det = {"config": cfg["name"], "id": tid, "kind": t["kind"],
                    "skill": t["skill"], "grade": "fail",

@@ -12,6 +12,7 @@ from sft_converter import load_jsonl
 
 sys.path.insert(0, str(ROOT / "eval"))
 from feedback import recovery_feedback
+from grounded import observations, prompt_with_evidence
 
 
 HARD_SKILLS = ("query", "event", "entity", "service", "port", "rest", "authorization")
@@ -51,8 +52,11 @@ def recovery_samples():
 
 def benchmark_recovery_samples():
     folder = ROOT / "data/train"
-    sources = {r["id"]: r for path in folder.glob("exercises-gen6-*-bare.jsonl") for r in load_jsonl(path)}
-    for row in load_jsonl(folder / "exercises-benchmark-repair-bare.jsonl"):
+    paths = [*folder.glob("exercises-gen6-*-bare.jsonl"), folder / "exercises-gen4-composition-bare.jsonl"]
+    sources = {r["id"]: r for path in paths for r in load_jsonl(path)}
+    repairs = [row for name in ("repair", "extra-repair")
+               for row in load_jsonl(folder / f"exercises-benchmark-{name}-bare.jsonl")]
+    for row in repairs:
         source = sources[row["implementation_id"]]
         evidence = row["real_verification"]
         yield {
@@ -63,11 +67,35 @@ def benchmark_recovery_samples():
                 {"role": "user", "content": source["context"]["user"]},
                 {"role": "assistant", "content": json.dumps({"files": row["expected"]["start_files"]})},
                 {"role": "user", "content": recovery_feedback(
-                    {"reason": "daemon check failed"}, json.dumps(evidence["start_check"]),
+                    {"reason": "daemon test failed" if evidence["start_check"]["valid"] else "daemon check failed"},
+                    json.dumps(evidence["start_check"]), json.dumps(evidence.get("start_test", {})),
                 )},
                 {"role": "assistant", "content": row["response"]["content"]},
             ],
             "tools": [], "loss_mask": [False, False, False, False, True],
+        }
+
+
+
+def grounded_samples():
+    path = ROOT / "data/train/exercises-benchmark-verdict-bare.jsonl"
+    for row in load_jsonl(path):
+        evidence = row["real_verification"]
+        valid = evidence["check"]["valid"]
+        observed = observations(0 if valid else 1, json.dumps(evidence["check"]),
+                                0 if valid else None, json.dumps(evidence.get("test")))
+        answer = json.loads(row["response"]["content"])
+        if not valid:
+            first = observed["diagnostics"][0]
+            answer["evidence"] = {key: first[key] for key in ("path", "line", "code")}
+        yield {
+            "id": row["id"] + "-grounded", "group": "grounded-verification",
+            "messages": [
+                {"role": "system", "content": row["context"]["system"]},
+                {"role": "user", "content": prompt_with_evidence(row["context"]["user"], observed)},
+                {"role": "assistant", "content": json.dumps(answer, ensure_ascii=False)},
+            ],
+            "tools": [], "loss_mask": [False, False, True],
         }
 
 
@@ -86,6 +114,11 @@ def main():
     if not {row["id"].removesuffix("-feedback") for row in benchmark_rows} <= implementation_ids:
         parser.error("benchmark repair missing from verified export")
     samples.extend(benchmark_rows)
+    grounded = list(grounded_samples())
+    verdict_ids = {row["id"] for row in samples if row["group"] == "one-shot-verdict-protocol-bare"}
+    if not {row["id"].removesuffix("-grounded") for row in grounded} <= verdict_ids:
+        parser.error("grounded verification source missing from verified export")
+    samples.extend(grounded)
     splits = {"train": [], "dev": []}
     seen = set()
     for sample in samples:

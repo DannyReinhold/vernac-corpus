@@ -1,0 +1,4 @@
+PASS: query mutant rejected by exclusive-ceiling
+PASS: event mutant rejected by receipt-through-listener
+PASS: authorization mutant rejected by Unexpected permission grant
+PASS: missing blank validation fails its own assertion; duplicate range assertion masks the defect

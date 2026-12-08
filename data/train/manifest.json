@@ -1,5 +1,5 @@
 {
-  "version": "2.39.0-paired-recovery-benchmark",
+  "version": "2.40.0-grounded-closure",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -158,6 +158,10 @@
       "date": "2026-12-08",
       "commit": "2eeec2854dc40492812ce201991a03398145287f",
       "note": "scenario-c4 evidence: FOURTH SFT generation (Gen 4 final_adapter 18:45 UTC, trained on corpus ad841618 manifest 2.34.0-composition-gen4: gen4 composition 56 + repairs 43 + verdicts 56 + compiler_repair_bare 16, 567 train/14 dev samples, 284 steps, train_loss 0.2967, dev eval_loss 0.4774) evaluated on the FULL 50 frozen eval tickets in 2 blocks, committed under data/evidence/scenario-c4-2026-12-08/. ft4-short (BARE): 10/50 (20%) - up from ft3-short 8/50; implementation passes 001/002/004/005/006/007/008/012 (enum-lifecycle full sweep of block 1, vo-bounds recovered 002, aggregate-invariant 012) plus verification 049/050. Pair vs ft3: won 002/006/008/012, lost 003 (scenario-id naming near-miss: all 4 scenarios PASSED but one required id paraphrased) and 009 (construct-boundary syntax regression). Hard skills unchanged 0/28 (repository-queries/recorded-events/entity-collections/service-computation/port-adapter/rest-errors/permissions-roles); repair 0/5; verdicts 046-048 still invalid-on-valid despite balanced gen4 verdict drills (calibration did not transfer to BARE context). Dominant new failure classes: repository find-for grammar, port/adapter configuration/uses grammar, permissions-roles grammar, native usecase/service syntax, unmarked Java bodies. Corpus audit: repository syntax exists only as abstract one-line patterns that themselves do not use the daemon find-for grammar - coverage problem, not capacity. Gen 5 priority: daemon-verified drill packs for the 7 uncovered domains, scenario-id exactness drills, BARE-context verdict recalibration. No infra incident (0x 502, no runaways). Full raw captures (100 files) + runs + configs + scripts + deep analysis included. Gen-4 session cost ~$4.3 GPU (pod stopped 19:05 UTC, adapters persist on volume). Eval tickets and FROZEN digests untouched."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Gen 5 follow-up adds reserved parameter, repository boundary, conjunction and wrong-limit repair contrasts, grounded verification, mutation evidence and JSON roundtrip regression tests."
     }
   ],
   "composition": {
@@ -166,7 +170,7 @@
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 755,
+      "total": 763,
       "eval_protocol": 49,
       "verification_calibration": 13,
       "eval_protocol_bare": 49,
@@ -184,7 +188,8 @@
       "gen5_postgres_integration": 2,
       "gen6_hard_skill_implementations": 42,
       "benchmark_red_green_repairs": 14,
-      "benchmark_paired_verdicts": 28
+      "benchmark_paired_verdicts": 28,
+      "benchmark_extra_repairs": 8
     },
     "worker_runs": {
       "verification": 16,
@@ -239,7 +244,8 @@
     "gen5": "24 replayed actual error classes on known independent workspaces, including six generated-Java failures. 67 diagnostic-recovery chat records assembled from these and the prior replay-backed repair corpus.",
     "gen5_integration": "Two distinct BARE implementation fixtures, four Vernac scenarios and eight executed PostgreSQL integration checks. Sixteen new real warm ScenarioCli MCP overlay repair sessions.",
     "gen6": "42 BARE implementation tasks, 21 structural shapes across the seven hard-skill families, 112 passing Vernac scenarios and 88 runtime checks.",
-    "paired_recovery": "Fourteen independently replayed compiler failures and restorations, twenty-eight verdict targets and fourteen feedback conversations across the seven hard-skill families. Identical sample IDs and chat data verified with native Qwen3 and Qwen4 templates."
+    "paired_recovery": "Fourteen independently replayed compiler failures and restorations, twenty-eight verdict targets and fourteen feedback conversations across the seven hard-skill families. Identical sample IDs and chat data verified with native Qwen3 and Qwen4 templates.",
+    "closure": "Eight additional red/green minimal repairs, eight matching diagnostic dialogues and 28 grounded verification targets. Four executed behavioral test mutation checks."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -263,11 +269,11 @@
       "change": 57
     },
     "exercises": {
-      "exported": 687,
+      "exported": 695,
       "blocked": 68,
       "by_kind": {
         "workflow-implementation-bare": 5,
-        "one-shot-eval-protocol-bare": 446,
+        "one-shot-eval-protocol-bare": 454,
         "one-shot-verdict-protocol-bare": 96,
         "not_applicable-decision-drill": 71,
         "classic-exercise": 57,
@@ -310,7 +316,7 @@
     "manifest": "data/evidence/gen6/mix.json"
   },
   "paired_training_mix": {
-    "train": 664,
+    "train": 708,
     "dev": 58,
     "manifest": "data/evidence/benchmark-recovery/mix.json"
   }
