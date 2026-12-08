@@ -1,0 +1,22 @@
+tickets: 50 configs: ['qwen3-4b-ft-short']
+
+== kind: implementation
+  qwen3-4b-ft-short        13/40
+
+== kind: repair
+  qwen3-4b-ft-short        1/5
+
+== kind: verification
+  qwen3-4b-ft-short        2/5
+
+== per skill
+  aggregate-invariant | qwen3-4b-ft-s 2/6
+  entity-collections | qwen3-4b-ft-s 0/5
+  enum-lifecycle | qwen3-4b-ft-s 5/8
+  permissions-roles | qwen3-4b-ft-s 0/4
+  port-adapter | qwen3-4b-ft-s 2/4
+  recorded-events | qwen3-4b-ft-s 0/4
+  repository-queries | qwen3-4b-ft-s 3/4
+  rest-errors | qwen3-4b-ft-s 0/4
+  service-computation | qwen3-4b-ft-s 0/4
+  vo-bounds | qwen3-4b-ft-s 4/7
