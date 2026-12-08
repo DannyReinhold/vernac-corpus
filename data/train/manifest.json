@@ -1,5 +1,5 @@
 {
-  "version": "2.28.6-manifest-provenance-followup",
+  "version": "2.28.7-scenario-c2-evidence",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -122,6 +122,11 @@
       "date": "2026-12-08",
       "commit": "73c52dc2c94c9eabce776a48cf0d088ceef64a6e",
       "note": "training data followup (raw-eval response, commits 73c52dc2 + 3875604d, manifest version bumped 2.28.2 -> 2.28.5 without provenance at the time - this entry documents it): +14 error-class BARE drills (exercises-errorclass-bare-p2 10 records, p3 4 records; one-shot-eval-protocol-bare, real daemon verification, new disjoint domains acoustics.dosimetry, beekeeping.harvest, coastal.dredging, theatre.lighting, observatory.mounts, ferry.dispatch, loom.calibration, quarry.screening, museum.conservation, brewery.cellaring, textile.spindles, alpine.beacons, glassworks.batches, seagrass.transects) targeting the recurring raw-eval failure classes (value X(int) validates with self intValue, enum/aggregate/repository forms); +3 model-discovery worker runs ref-discovery-001..003 (bound change with red-green scenario suite, overlay workflow, daemon_verified, authored_training_target label, workspaces + session transcripts committed); +workflow-plan/implementation exercises and worker-runs-correction-p1..p3 (daemon-verified diagnosis runs); +language-surface evidence for inbound-http, module-port and schema-candidate (Flyway + Postgres verified, new namespaces basin.booking, icefield.monitor, quayside.inspection). Converter serialization of the workflow-plan records not yet verified at the time of this entry - checked separately."
+    },
+    {
+      "date": "2026-12-08",
+      "commit": "b8001805edd25e7d2671b75e0ace7d86bda79eac",
+      "note": "scenario-c2 evidence: SECOND SFT generation (final_adapter 13:34 UTC, trained on HEAD 831e0610 with BARE drills, 193/12 samples) evaluated on the 50 frozen eval tickets, committed under data/evidence/scenario-c2-2026-12-08/. ft2-short (BARE context): 3/50 (6%) - passes ev-acc-046/047/048 (verification verdicts), beats ft1-short (1/50) and base-short (2/50). Pair vs ft1-short: won 046-048, lost 049; vs base-short: won 046-048, lost 049/050. ft2-full ABORTED after 8 tickets (0/8) by decision, partial data included. Deep analysis: invented brace grammar eliminated (value X(...) validates 29x, brace-without-validates 2x vs 18x in ft1 raw; enum form correct 7x; protocol 50/50; namespace 45/50). New dominant failure class: aggregate/behavior syntax (mismatched input '(' expecting '[', 24x; 29 aggregate + 40 behavior attempts in wrong form); plus require-condition chaining (3x) and residual missing-validates (2x). self string / self int component accesses confirmed VALID Vernac (initial misdiagnosis corrected against daemon outputs). Next corpus batch should target aggregate/behavior forms, validates reliability and require condition syntax. Eval tickets and FROZEN digests untouched."
     }
   ],
   "composition": {
