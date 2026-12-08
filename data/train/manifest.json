@@ -1,5 +1,5 @@
 {
-  "version": "2.28.7-scenario-c2-evidence",
+  "version": "2.29.0-langcover",
   "generated": "2026-12-08",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -127,6 +127,11 @@
       "date": "2026-12-08",
       "commit": "b8001805edd25e7d2671b75e0ace7d86bda79eac",
       "note": "scenario-c2 evidence: SECOND SFT generation (final_adapter 13:34 UTC, trained on HEAD 831e0610 with BARE drills, 193/12 samples) evaluated on the 50 frozen eval tickets, committed under data/evidence/scenario-c2-2026-12-08/. ft2-short (BARE context): 3/50 (6%) - passes ev-acc-046/047/048 (verification verdicts), beats ft1-short (1/50) and base-short (2/50). Pair vs ft1-short: won 046-048, lost 049; vs base-short: won 046-048, lost 049/050. ft2-full ABORTED after 8 tickets (0/8) by decision, partial data included. Deep analysis: invented brace grammar eliminated (value X(...) validates 29x, brace-without-validates 2x vs 18x in ft1 raw; enum form correct 7x; protocol 50/50; namespace 45/50). New dominant failure class: aggregate/behavior syntax (mismatched input '(' expecting '[', 24x; 29 aggregate + 40 behavior attempts in wrong form); plus require-condition chaining (3x) and residual missing-validates (2x). self string / self int component accesses confirmed VALID Vernac (initial misdiagnosis corrected against daemon outputs). Next corpus batch should target aggregate/behavior forms, validates reliability and require condition syntax. Eval tickets and FROZEN digests untouched."
+    },
+    {
+      "date": "2026-12-08",
+      "commit": "07a31fa0",
+      "note": "langcover corpus: 187 drills in 23 language-surface families (27 new disjoint domains, BARE composition system=short.md + user=ticket, answer={\"files\":{...}}) covering aggregate contained entities with list clause, aggregate invariants on modify, optional fields, state machines, declarative repository searches, optional singleton repositories, offset/cursor pagination, native execute usecases, compound results, service operations, recorded events with listeners, port/adapter configuration, dto patch mapping (check-only), REST outbound adapters, HTTP inbound adapter (check-only, Spring profile), unique id references, value list/set collections, multi-file namespaces, value ranges/shapes/decimals/behavior keyword methods. All 23 families check VALID against the real daemon; 21 testable families 348 scenarios ALL PASSED (dto-patch-mapping and http-inbound-adapter check-only because inbound HTTP requires Spring and breaks domain-profile test compilation). Evidence: data/evidence/langcover-2026-12-08/evidence-langcover/ (44 daemon captures), generator scripts in data/evidence/langcover-2026-12-08/scripts/. Per-family drill counts: {\"aggregate-contained-entity\":10,\"aggregate-invariant-modify\":10,\"aggregate-optional-field\":10,\"aggregate-state-machine\":10,\"repository-declarative-search\":10,\"repository-optional-singleton\":8,\"repository-offset-cursor-pagination\":8,\"usecase-native-execute\":10,\"usecase-compound-result\":6,\"service-operation\":6,\"event-port-listener\":6,\"port-adapter-configuration\":6,\"dto-patch-mapping\":6,\"rest-outbound-adapter\":6,\"http-inbound-adapter\":8,\"unique-id-references-global\":6,\"value-list-set-collections\":6,\"multi-file-same-namespace\":5,\"value-blank-string-range\":10,\"value-named-int-range\":10,\"value-string-shape\":10,\"value-decimal-behavior\":10,\"value-behavior-keyword-method\":10}"
     }
   ],
   "composition": {
@@ -135,14 +140,15 @@
       "jdbc": 27,
       "tools": 28,
       "ddd": 16,
-      "total": 282,
+      "total": 469,
       "eval_protocol": 49,
       "verification_calibration": 13,
       "eval_protocol_bare": 49,
       "verification_calibration_bare": 13,
       "errorclass_bare": 17,
       "workflow_implementation": 3,
-      "workflow_plan": 9
+      "workflow_plan": 9,
+      "langcover": 187
     },
     "worker_runs": {
       "verification": 16,
