@@ -1,0 +1,28 @@
+# Deep Analysis ft3-short (Gen 3, BARE)
+
+## Pass/fail by skill (evaluable tickets only, infra artifacts excluded)
+- vo-bounds: 3/8 pass (001, 003, 004)
+- enum-lifecycle: 3/8 pass (005, 007, 049* verification)
+- aggregate-invariant: 2/6 pass (009, 050*)
+- repository-queries 0/4, recorded-events 0/4, entity-collections 0/4, service-computation 0/4, port-adapter 0/4, rest-errors 0/4, permissions-roles 0/4
+- repair 0/5; verification 2/5 (049, 050 pass; 046-048 invalid-on-valid verdict regression)
+
+## Recurring failure classes (first daemon diagnosis per fail, raw/qwen4-ft3-short/)
+1. Aggregate brace form (dominant, ~10+ tickets): the model writes
+   aggregate Tour[TourId](...) list Tours { behavior { public void rename(...) { modify self name = name. } } }
+   Parser: "extraneous input '{' expecting {<EOF>, 'term', ...}" or "extraneous input 'rules'". Correct: behavior block BEFORE the list clause, no outer braces.
+2. Invented keywords: "modifies", "modify self f = v" (assignment instead of declared modify behavior), "query" instead of "find" in repositories.
+3. Header confusion in combined constructs: "mismatched input ';' expecting '{'", "mismatched input 'returns' expecting {',', 'validates', 'behavior'}".
+4. Java bodies without the "java { }" marker ("Use Vernac syntax or mark Java explicitly").
+5. Verdict over-skepticism: valid models declared invalid with fabricated root causes (e.g. namespace-mismatch claims that do not exist in the files).
+
+## Comparison to ft2
+- ft2 (3/50): only verification passes; brace invention dominant on EVERYTHING, incl. simple value/enum.
+- ft3 (8/50): simple surfaces clean (6 impl passes), failure concentrated on construct combination.
+- ft3 lost ft2's 046-048 verification passes; gained 049/050 and 6 implementation passes.
+
+## Gen-4 recommendations
+1. Long combined drill tickets (5-8 constructs per workspace, mirroring eval ticket composition) in BARE form.
+2. Contrast/diagnosis drills: the brace aggregate form as a REAL daemon error with root cause.
+3. Verdict calibration: balanced valid/invalid verdict drills to counter over-skepticism.
+4. Serving hardening: generation length cap / watchdog against runaway generations.
