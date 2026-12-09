@@ -1,6 +1,6 @@
 {
-  "version": "2.40.0-grounded-closure",
-  "generated": "2026-12-08",
+  "version": "2.41.0-native-expressions",
+  "generated": "2026-12-09",
   "vernac_version": "1.0.0",
   "provenance": [
     {
@@ -245,7 +245,8 @@
     "gen5_integration": "Two distinct BARE implementation fixtures, four Vernac scenarios and eight executed PostgreSQL integration checks. Sixteen new real warm ScenarioCli MCP overlay repair sessions.",
     "gen6": "42 BARE implementation tasks, 21 structural shapes across the seven hard-skill families, 112 passing Vernac scenarios and 88 runtime checks.",
     "paired_recovery": "Fourteen independently replayed compiler failures and restorations, twenty-eight verdict targets and fourteen feedback conversations across the seven hard-skill families. Identical sample IDs and chat data verified with native Qwen3 and Qwen4 templates.",
-    "closure": "Eight additional red/green minimal repairs, eight matching diagnostic dialogues and 28 grounded verification targets. Four executed behavioral test mutation checks."
+    "closure": "Eight additional red/green minimal repairs, eight matching diagnostic dialogues and 28 grounded verification targets. Four executed behavioral test mutation checks.",
+    "native_expressions": "Five SHORT implementation drills with 19 passing Vernac 1.0.0 scenarios, including arithmetic in validation and native state updates."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -269,11 +270,11 @@
       "change": 57
     },
     "exercises": {
-      "exported": 695,
+      "exported": 700,
       "blocked": 68,
       "by_kind": {
         "workflow-implementation-bare": 5,
-        "one-shot-eval-protocol-bare": 454,
+        "one-shot-eval-protocol-bare": 459,
         "one-shot-verdict-protocol-bare": 96,
         "not_applicable-decision-drill": 71,
         "classic-exercise": 57,
@@ -319,5 +320,15 @@
     "train": 708,
     "dev": 58,
     "manifest": "data/evidence/benchmark-recovery/mix.json"
+  },
+  "native_expression_training_mix": {
+    "train": {
+      "samples": 713,
+      "sha256": "01fbf24032606f72edd5c2200e351249f7b72e0479cba2cd2824b0ceaa2ae213"
+    },
+    "dev": {
+      "samples": 58,
+      "sha256": "b745edbe14425a7b874a4b7b2c2bbe6c7884de17dc751b233999b007b8e9d7a3"
+    }
   }
 }

@@ -141,3 +141,17 @@ the final patch (by reference), and the acceptance result. `author` and
   new seed tasks with authorized, anonymized domains - batch 1 covers all 8
   existing seed workspaces), 60 validation cases, 80 hidden test tickets with
   family hold-out and two unseen projects.
+
+## Native expression coverage
+
+The native-expression drills exercise arithmetic where it has a domain
+purpose. Tile counts use a remainder and grouped conjunction, calibrated gain
+uses several guards with a grouped alternative, panel dimensions use a
+product, and sheet planning uses grouped integer arithmetic with a
+zero-divisor guard. The hopper exercise combines arithmetic guards and a
+native state update, including rejection with unchanged state.
+
+These are SHORT-context training tasks in independent namespaces. The
+answer files carry ScenarioCli evidence and checksums. The existing frozen
+acceptance tasks and historical training manifests are independent of this
+pack.
