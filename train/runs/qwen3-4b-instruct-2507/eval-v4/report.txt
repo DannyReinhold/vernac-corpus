@@ -1,0 +1,7 @@
+qwen3-4b-v4-ft-short (LoRA-FT v4, corpus d63ba6c0, hard-skill curricula)
+COLD:  tickets 50  passed 24  failed 26  first_passed 24  infra 0  (impl 18/40, repair 4/5, verification 2/5)  - NEW BEST
+WARM:  tickets 50  passed 24  failed 26  first_passed 24  infra 0  (impl 18/40, repair 4/5, verification 2/5)
+warm repair attempts: 22, conversions: 0, breakages: 0
+cold-vs-warm flips: 012 aggregate-invariant pass->fail, 037 permissions-roles fail->pass
+baselines: v1 16/50, v2 23/50, v3 22/50
+training: 488 steps, 2 epochs, train_loss 0.1337, eval_loss 0.1387 (ep1) / 0.1194 (ep2), 723 s on L40S 48GB
