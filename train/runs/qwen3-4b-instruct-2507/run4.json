@@ -1,0 +1,102 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_slug": "qwen3-4b-instruct-2507",
+  "task_kind": "experiment-small-model-v4-hard-skill-curricula",
+  "corpus_revision": "d63ba6c0c43a0d1a540fda89fa22d0765cd85ea5",
+  "started_at": "2026-12-09T10:34:00Z",
+  "finished_at": "2026-12-09T11:20:00Z",
+  "compute": {
+    "provider": "RunPod",
+    "pod_id": "bc7ct17vry94ym",
+    "pod_name": "vc-sft-l40s-4b-v4",
+    "gpu": "NVIDIA L40S 48GB",
+    "gpu_count": 1,
+    "cloud": "SECURE",
+    "data_center": "EU (Secure)",
+    "rate_usd_per_hour": 1.09,
+    "cost_cap_usd": 40,
+    "train_runtime_seconds": 723.2,
+    "train_cost_usd_approx": 0.22,
+    "session_cost_usd_approx": 1.1,
+    "note": "A40 out of stock, A6000 out of stock; L40S was the cheapest available 48GB option. Training 1.3-1.6 s/it, LoRA merged on GPU (~1 min)."
+  },
+  "data": {
+    "pipeline": "gen5 (validate -> gate -> export -> convert -> bare parity -> assemble_gen5 -> pretokenize)",
+    "train_samples": 975,
+    "dev_samples": 58,
+    "supervised_tokens_train": 331767,
+    "supervised_tokens_dev": 18818,
+    "mix_groups": {
+      "one-shot-eval-protocol-bare": 594,
+      "one-shot-verdict-protocol-bare": 104,
+      "worker-multiturn": 52,
+      "worker-harness-completion": 39,
+      "workflow-implementation": 3,
+      "workflow-implementation-bare": 5,
+      "diagnostic-recovery": 128,
+      "grounded-verification": 50
+    },
+    "corpus_additions_since_v3": "verified hard-skill implementation curricula (d63ba6c0): first-draft + benchmark completion + repair exercises for the entity/invariant/service/rest/authorization hard-skill families"
+  },
+  "training": {
+    "method": "LoRA SFT",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "epochs": 2,
+    "lr": 0.0001,
+    "scheduler": "cosine",
+    "warmup_steps": 8,
+    "micro_bs": 1,
+    "grad_accum": 4,
+    "max_len": 8192,
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "seed": 42,
+    "steps": 488
+  },
+  "results": {
+    "train_loss_final": 0.1337,
+    "eval_loss_epoch1": 0.1387,
+    "eval_loss_epoch2": 0.1194,
+    "loss_start": 1.333,
+    "loss_end_last5_avg": 0.0269
+  },
+  "eval": {
+    "cold": {
+      "config": "ft-short",
+      "tickets": 50,
+      "passed": 24,
+      "failed": 26,
+      "first_passed": 24,
+      "infrastructure_errors": 0
+    },
+    "warm": {
+      "config": "ft-short, persistent ScenarioCli MCP session, --repair-turns 1",
+      "tickets": 50,
+      "passed": 24,
+      "failed": 26,
+      "first_passed": 24,
+      "repair_conversions": 0,
+      "repair_attempts": 22,
+      "repair_breakages": 0,
+      "infrastructure_errors": 0
+    },
+    "baselines": {
+      "v1": "16/50",
+      "v2": "23/50",
+      "v3": "22/50 cold / 22/50 warm"
+    }
+  },
+  "notes": "v4 on corpus main d63ba6c0. Cold with --grounded-verification; warm with --warm --repair-turns 1. Two Cloudflare 524 retries on the long verification ticket ev-acc-049 in both runs, both recovered by the runner's retry (no infrastructure error recorded). Grading through the real Vernac 1.0.0 ScenarioCli daemon on prod02.",
+  "status": "done"
+}
