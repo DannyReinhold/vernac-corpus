@@ -1,0 +1,7 @@
+qwen3-4b-v3-ft-short (LoRA-FT v3, corpus 5e34add4)
+COLD:   tickets 50  passed 22  failed 28  first_passed 22  infra 0  (impl 14/40, repair 4/5, verification 4/5)
+WARM:   tickets 50  passed 22  failed 28  first_passed 20  infra 0  (impl 15/40, repair 4/5, verification 3/5)
+warm repair conversions: ev-acc-010 (aggregate-invariant), ev-acc-032 (port-adapter); zero breakages
+cold-vs-warm flips: 010 fail->pass, 011 pass->fail, 018 fail->pass, 029 pass->fail, 032 fail->pass, 050 pass->fail
+baselines: v1 16/50, v2 23/50
+training: 408 steps, 2 epochs, train_loss 0.1598, eval_loss 0.1322 (ep1) / 0.1115 (ep2), 1141 s on A40 48GB
