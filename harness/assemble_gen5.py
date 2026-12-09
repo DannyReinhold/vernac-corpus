@@ -53,10 +53,12 @@ def recovery_samples():
 def benchmark_recovery_samples():
     folder = ROOT / "data/train"
     paths = [*folder.glob("exercises-gen6-*-bare.jsonl"), folder / "exercises-gen4-composition-bare.jsonl",
-             folder / "exercises-langcover-native-expressions.jsonl"]
+             folder / "exercises-langcover-native-expressions.jsonl",
+             *sorted(folder.glob("exercises-v4-first-draft-*-bare.jsonl"))]
     sources = {r["id"]: r for path in paths for r in load_jsonl(path)}
-    repairs = [row for name in ("repair", "extra-repair", "cold-repair")
-               for row in load_jsonl(folder / f"exercises-benchmark-{name}-bare.jsonl")]
+    repair_files = [folder / f"exercises-benchmark-{name}-bare.jsonl" for name in ("repair", "extra-repair", "cold-repair")]
+    repair_files.extend(sorted(folder.glob("exercises-benchmark-v4-repair-*-bare.jsonl")))
+    repairs = [row for path in repair_files for row in load_jsonl(path)]
     for row in repairs:
         source = sources[row["implementation_id"]]
         evidence = row["real_verification"]
@@ -115,7 +117,12 @@ def main():
         for family in ("event", "service", "rest", "authorization", "entity")
         for row in load_jsonl(ROOT / "data/train" / f"exercises-impl-{family}-bare.jsonl")
     }
-    missing = (GEN6_IMPLEMENTATIONS | new_pack) - implementation_ids
+    folder = ROOT / "data/train"
+    v4 = {row["id"]
+          for stem in ("exercises-v4-first-draft", "exercises-benchmark-v4-completion", "exercises-benchmark-v4-repair")
+          for family in ("entity", "service", "rest", "authorization", "invariant")
+          for row in load_jsonl(folder / f"{stem}-{family}-bare.jsonl")}
+    missing = (GEN6_IMPLEMENTATIONS | new_pack | v4) - implementation_ids
     if missing:
         parser.error("Implementation coverage missing from export: " + ", ".join(sorted(missing)))
     samples.extend(recovery_samples())

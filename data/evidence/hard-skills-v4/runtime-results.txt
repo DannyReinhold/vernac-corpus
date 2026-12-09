@@ -1,0 +1,217 @@
+MODEL: exercise-impl-entity-crateallocation f4b7ca453575611859688263926b042af47d4b025e6254e72e03d56164ddeead
+PASS: exercise-impl-entity-crateallocation.initial-total
+PASS: exercise-impl-entity-crateallocation.individual-cap
+PASS: exercise-impl-entity-crateallocation.cap-keeps-state
+PASS: exercise-impl-entity-crateallocation.rejects-with-code
+PASS: exercise-impl-entity-crateallocation.rejection-preserves-state
+PASS: exercise-impl-entity-crateallocation.removes-by-id-and-updates-total
+MODEL: exercise-impl-entity-kilnrepacking 332cdc623b86ba2956f60aefaab4bd44faf531dd87235aeafdc298c47a23f8f0
+PASS: exercise-impl-entity-kilnrepacking.initial-total
+PASS: exercise-impl-entity-kilnrepacking.individual-cap
+PASS: exercise-impl-entity-kilnrepacking.cap-keeps-state
+PASS: exercise-impl-entity-kilnrepacking.rejects-with-code
+PASS: exercise-impl-entity-kilnrepacking.rejection-preserves-state
+PASS: exercise-impl-entity-kilnrepacking.removes-by-id-and-updates-total
+MODEL: exercise-impl-entity-spoolbudget 345c84409d5b85bc420ae4832aa0f77a79e84f87cd37ced5f3ae0de653e0f60b
+PASS: exercise-impl-entity-spoolbudget.initial-total
+PASS: exercise-impl-entity-spoolbudget.individual-cap
+PASS: exercise-impl-entity-spoolbudget.cap-keeps-state
+PASS: exercise-impl-entity-spoolbudget.rejects-with-code
+PASS: exercise-impl-entity-spoolbudget.rejection-preserves-state
+PASS: exercise-impl-entity-spoolbudget.clear-resets-both
+MODEL: exercise-impl-entity-ceramicbatch 9f5750c5ff0225ba9ddb04baf4265795ad07fca486824c61d0a4673f3481821b
+PASS: exercise-impl-entity-ceramicbatch.initial-total
+PASS: exercise-impl-entity-ceramicbatch.individual-cap
+PASS: exercise-impl-entity-ceramicbatch.cap-keeps-state
+PASS: exercise-impl-entity-ceramicbatch.rejects-with-code
+PASS: exercise-impl-entity-ceramicbatch.rejection-preserves-state
+PASS: exercise-impl-entity-ceramicbatch.clear-resets-both
+MODEL: exercise-impl-entity-instrumentcheckin 22b058992c6fb80f0da16dc3056aed37a949dc38999cf00a2bb64604c0ae513b
+PASS: exercise-impl-entity-instrumentcheckin.initial-total
+PASS: exercise-impl-entity-instrumentcheckin.individual-cap
+PASS: exercise-impl-entity-instrumentcheckin.cap-keeps-state
+PASS: exercise-impl-entity-instrumentcheckin.rejects-with-code
+PASS: exercise-impl-entity-instrumentcheckin.rejection-preserves-state
+PASS: exercise-impl-entity-instrumentcheckin.entity-count-distinct-from-amount
+MODEL: exercise-impl-entity-paneldispatch 594b2a4fe576f5f389ffd5738592ba4a95a0825ae5a79c7c2bee73cd9b5ed7d4
+PASS: exercise-impl-entity-paneldispatch.initial-total
+PASS: exercise-impl-entity-paneldispatch.individual-cap
+PASS: exercise-impl-entity-paneldispatch.cap-keeps-state
+PASS: exercise-impl-entity-paneldispatch.rejects-with-code
+PASS: exercise-impl-entity-paneldispatch.rejection-preserves-state
+PASS: exercise-impl-entity-paneldispatch.entity-count-distinct-from-amount
+MODEL: exercise-impl-entity-rackbundles 327f5e72c9e7243b4d4b23a8962f85764097fb7aa825053880c2acaa30906571
+PASS: exercise-impl-entity-rackbundles.initial-total
+PASS: exercise-impl-entity-rackbundles.rejects-with-code
+PASS: exercise-impl-entity-rackbundles.rejection-preserves-state
+PASS: exercise-impl-entity-rackbundles.removes-by-id-and-updates-total
+MODEL: exercise-impl-entity-grainlots 010637a00092661b466a0289d258a139b2cceb0e9b102bc6e6a4ba1097f22dec
+PASS: exercise-impl-entity-grainlots.initial-total
+PASS: exercise-impl-entity-grainlots.rejects-with-code
+PASS: exercise-impl-entity-grainlots.rejection-preserves-state
+PASS: exercise-impl-entity-grainlots.clear-resets-both
+MODEL: exercise-impl-service-samplecredits 2c000d127ef8f78acc2b30a40157f3318d1d08fae431fa862aad0561ec0b0d0b
+PASS: exercise-impl-service-samplecredits.empty-batch
+PASS: exercise-impl-service-samplecredits.mixed-parcel-score
+PASS: exercise-impl-service-samplecredits.loads-without-saving
+MODEL: exercise-impl-service-dispatchpoints 5d89f023c961d9ca3566b8676239d18963071a07780b396c249e538f18a8fd49
+PASS: exercise-impl-service-dispatchpoints.empty-batch
+PASS: exercise-impl-service-dispatchpoints.mixed-parcel-score
+PASS: exercise-impl-service-dispatchpoints.loads-without-saving
+MODEL: exercise-impl-service-dryingcapacity e73eb148039aef672b09ba65ae77edec13e8b2a247edbd3cf0f6d74f77a2acba
+PASS: exercise-impl-service-dryingcapacity.empty-batch
+PASS: exercise-impl-service-dryingcapacity.mixed-parcel-score
+PASS: exercise-impl-service-dryingcapacity.loads-without-saving
+MODEL: exercise-impl-service-opticssurcharge b2c39eb8d74376890ca5e50f6a2fdf6875fe93a6657ec8c5886e9b8019ec3453
+PASS: exercise-impl-service-opticssurcharge.empty-batch
+PASS: exercise-impl-service-opticssurcharge.mixed-parcel-score
+PASS: exercise-impl-service-opticssurcharge.loads-without-saving
+MODEL: exercise-impl-service-loomweights fc1f24ed3940b448fcfeb42f6e2e606faf34b1309220e547bb41cb690c576df5
+PASS: exercise-impl-service-loomweights.empty-batch
+PASS: exercise-impl-service-loomweights.mixed-parcel-score
+PASS: exercise-impl-service-loomweights.loads-without-saving
+MODEL: exercise-impl-service-gradedloads 892ca395e8cb51c4d03a3c3ab2191df7170cebdc0d43127b8f08ac3119eb3bdf
+PASS: exercise-impl-service-gradedloads.empty-batch
+PASS: exercise-impl-service-gradedloads.mixed-parcel-score
+PASS: exercise-impl-service-gradedloads.loads-without-saving
+MODEL: exercise-impl-service-bulkpowder 320fd34aec1919363d51cb05c433062554ad87014f1caaa4f756730c69099d5e
+PASS: exercise-impl-service-bulkpowder.empty-batch
+PASS: exercise-impl-service-bulkpowder.mixed-parcel-score
+PASS: exercise-impl-service-bulkpowder.loads-without-saving
+MODEL: exercise-impl-service-strandpacking fd4bfe4092f14ca02975b10ad32756917a1efb21c0758bf3c1f633d567384b9a
+PASS: exercise-impl-service-strandpacking.empty-batch
+PASS: exercise-impl-service-strandpacking.mixed-parcel-score
+PASS: exercise-impl-service-strandpacking.loads-without-saving
+MODEL: exercise-impl-authorization-patternvault f06799877b60e65c239beffef047ba92a891f382bbc027099578e1f2a22b40b3
+PASS: exercise-impl-authorization-patternvault.denies-no-grants
+PASS: exercise-impl-authorization-patternvault.denies-wrong-resource
+PASS: exercise-impl-authorization-patternvault.denied-before-repository
+PASS: exercise-impl-authorization-patternvault.returns-code-with-permission
+PASS: exercise-impl-authorization-patternvault.authorized-side-effects
+MODEL: exercise-impl-authorization-instrumentaudit 60815611c8f962ffda862e3c6a656db385ef7d86f163bf7dcfc28e91fa180072
+PASS: exercise-impl-authorization-instrumentaudit.denies-no-grants
+PASS: exercise-impl-authorization-instrumentaudit.denies-partial-all
+PASS: exercise-impl-authorization-instrumentaudit.denies-wrong-resource
+PASS: exercise-impl-authorization-instrumentaudit.denied-before-repository
+PASS: exercise-impl-authorization-instrumentaudit.returns-code-with-permission
+PASS: exercise-impl-authorization-instrumentaudit.authorized-side-effects
+MODEL: exercise-impl-authorization-specimendesk c2559cf66fbfd4d1cbb58cc4ea5f17d4857e87d8e4f76afc5c268a24dcd0b78f
+PASS: exercise-impl-authorization-specimendesk.denies-no-grants
+PASS: exercise-impl-authorization-specimendesk.denies-wrong-resource
+PASS: exercise-impl-authorization-specimendesk.denied-before-repository
+PASS: exercise-impl-authorization-specimendesk.returns-code-with-permission
+PASS: exercise-impl-authorization-specimendesk.authorized-side-effects
+MODEL: exercise-impl-authorization-retentionlog 96717a0d085bb0d5bb82bd844f68c2e1d33f405a505d54ec797c4cd195a6287f
+PASS: exercise-impl-authorization-retentionlog.denies-no-grants
+PASS: exercise-impl-authorization-retentionlog.denies-partial-all
+PASS: exercise-impl-authorization-retentionlog.denies-wrong-resource
+PASS: exercise-impl-authorization-retentionlog.denied-before-repository
+PASS: exercise-impl-authorization-retentionlog.returns-code-with-permission
+PASS: exercise-impl-authorization-retentionlog.authorized-side-effects
+MODEL: exercise-impl-authorization-cartrelease e8dc1407774d552a3fe96576f7ee92e9e3facd6f2a736a538c6805b1bcfc8bcb
+PASS: exercise-impl-authorization-cartrelease.denies-no-grants
+PASS: exercise-impl-authorization-cartrelease.denies-wrong-resource
+PASS: exercise-impl-authorization-cartrelease.denied-before-repository
+PASS: exercise-impl-authorization-cartrelease.returns-code-with-permission
+PASS: exercise-impl-authorization-cartrelease.authorized-side-effects
+MODEL: exercise-impl-authorization-glazesamples d2b61b5aca5c9f2992705e1001218ee38d990a1e7748bfbd6e8dd642445c860b
+PASS: exercise-impl-authorization-glazesamples.denies-no-grants
+PASS: exercise-impl-authorization-glazesamples.denies-wrong-resource
+PASS: exercise-impl-authorization-glazesamples.denied-before-repository
+PASS: exercise-impl-authorization-glazesamples.returns-code-with-permission
+PASS: exercise-impl-authorization-glazesamples.authorized-side-effects
+MODEL: exercise-impl-authorization-rulereserve 4b8e112d52a7f418937ac6f51806081030cde2925b36fb98895327d209f1c05d
+PASS: exercise-impl-authorization-rulereserve.denies-no-grants
+PASS: exercise-impl-authorization-rulereserve.denies-partial-all
+PASS: exercise-impl-authorization-rulereserve.denies-wrong-resource
+PASS: exercise-impl-authorization-rulereserve.denied-before-repository
+PASS: exercise-impl-authorization-rulereserve.returns-code-with-permission
+PASS: exercise-impl-authorization-rulereserve.authorized-side-effects
+MODEL: exercise-impl-authorization-mapcheckpoint 87db8fc19da5622a41a6fc2e0bd82bf1d72577615c59a224a98dacb1f4e8ffd2
+PASS: exercise-impl-authorization-mapcheckpoint.denies-no-grants
+PASS: exercise-impl-authorization-mapcheckpoint.denies-wrong-resource
+PASS: exercise-impl-authorization-mapcheckpoint.denied-before-repository
+PASS: exercise-impl-authorization-mapcheckpoint.returns-code-with-permission
+PASS: exercise-impl-authorization-mapcheckpoint.authorized-side-effects
+MODEL: exercise-impl-rest-fixturecatalog d63f9bd9cdda55963d045f4942687d85d840bad5263d70e712ca4c963038d2ff
+PASS: exercise-impl-rest-fixturecatalog.payload-and-path
+PASS: exercise-impl-rest-fixturecatalog.absent-not-error
+PASS: exercise-impl-rest-fixturecatalog.domain-rejection
+PASS: exercise-impl-rest-fixturecatalog.missing-reason-uses-default
+PASS: exercise-impl-rest-fixturecatalog.below-threshold-default
+PASS: exercise-impl-rest-fixturecatalog.integration-classification
+MODEL: exercise-impl-rest-resinregistry a704508b798b2a69bb4a5a41c8c6353bb104616fa3671a869b5b28856ac24c05
+PASS: exercise-impl-rest-resinregistry.payload-and-path
+PASS: exercise-impl-rest-resinregistry.absent-not-error
+PASS: exercise-impl-rest-resinregistry.domain-rejection
+PASS: exercise-impl-rest-resinregistry.missing-reason-uses-default
+PASS: exercise-impl-rest-resinregistry.integration-classification
+MODEL: exercise-impl-rest-sheetdirectory 2e29e8f7bf88ac218bfb19c2ad8e6c3623b8bccce55fd2c5a72b35e3698f1c8d
+PASS: exercise-impl-rest-sheetdirectory.payload-and-path
+PASS: exercise-impl-rest-sheetdirectory.absent-not-error
+PASS: exercise-impl-rest-sheetdirectory.domain-rejection
+PASS: exercise-impl-rest-sheetdirectory.missing-reason-uses-default
+PASS: exercise-impl-rest-sheetdirectory.integration-classification
+MODEL: exercise-impl-rest-ironstock dc10780655d600de55cc76e691594057cd79711ad4cb00576d663e9ea4dcbe76
+PASS: exercise-impl-rest-ironstock.payload-and-path
+PASS: exercise-impl-rest-ironstock.absent-not-error
+PASS: exercise-impl-rest-ironstock.domain-rejection
+PASS: exercise-impl-rest-ironstock.missing-reason-uses-default
+PASS: exercise-impl-rest-ironstock.integration-classification
+MODEL: exercise-impl-rest-threadregistry 9d3e10fba41933e380083f1755535903541315ebe6c109589163dbdfcfd20b89
+PASS: exercise-impl-rest-threadregistry.payload-and-path
+PASS: exercise-impl-rest-threadregistry.absent-not-error
+PASS: exercise-impl-rest-threadregistry.domain-rejection
+PASS: exercise-impl-rest-threadregistry.missing-reason-uses-default
+PASS: exercise-impl-rest-threadregistry.below-threshold-default
+PASS: exercise-impl-rest-threadregistry.integration-classification
+MODEL: exercise-impl-rest-presscatalog 081cab38c53d6e3a4cafe36177413dac09f774ac330ceb11b854b821c0b75de6
+PASS: exercise-impl-rest-presscatalog.payload-and-path
+PASS: exercise-impl-rest-presscatalog.absent-not-error
+PASS: exercise-impl-rest-presscatalog.domain-rejection
+PASS: exercise-impl-rest-presscatalog.missing-reason-uses-default
+PASS: exercise-impl-rest-presscatalog.integration-classification
+MODEL: exercise-impl-rest-benchinventory f5c5c632371d0443e1b16d94a961e4549d3411b919908d63554faae1e9a36ffb
+PASS: exercise-impl-rest-benchinventory.payload-and-path
+PASS: exercise-impl-rest-benchinventory.absent-not-error
+PASS: exercise-impl-rest-benchinventory.domain-rejection
+PASS: exercise-impl-rest-benchinventory.missing-reason-uses-default
+PASS: exercise-impl-rest-benchinventory.integration-classification
+MODEL: exercise-impl-rest-potteryregistry 3ba098d238f2eb83d0d12a84ffe2a954eed3c6123d0726e8ebb12e5c60731245
+PASS: exercise-impl-rest-potteryregistry.payload-and-path
+PASS: exercise-impl-rest-potteryregistry.absent-not-error
+PASS: exercise-impl-rest-potteryregistry.domain-rejection
+PASS: exercise-impl-rest-potteryregistry.missing-reason-uses-default
+PASS: exercise-impl-rest-potteryregistry.integration-classification
+MODEL: exercise-impl-invariant-spindleforces c6f7cc918ff6911c731bb4a97ff23d5f707fe1bbcec4ff6535cddcea5947d15a
+PASS: exercise-impl-invariant-spindleforces.accepts-at-limit
+PASS: exercise-impl-invariant-spindleforces.rejects-with-code
+PASS: exercise-impl-invariant-spindleforces.unchanged-after-rejection
+MODEL: exercise-impl-invariant-lamination f5ad9a5a75796a4c649ea157497d15e01cf3046b8a7e3d3df0bd3e588c22998a
+PASS: exercise-impl-invariant-lamination.accepts-at-limit
+PASS: exercise-impl-invariant-lamination.rejects-with-code
+PASS: exercise-impl-invariant-lamination.unchanged-after-rejection
+MODEL: exercise-impl-invariant-mouldloads de71376c832380cb7a54aed3c15c3b162dcdd80514b0789902ae58edf984b212
+PASS: exercise-impl-invariant-mouldloads.accepts-at-limit
+PASS: exercise-impl-invariant-mouldloads.rejects-with-code
+PASS: exercise-impl-invariant-mouldloads.unchanged-after-rejection
+MODEL: exercise-impl-invariant-railalignment 4a135c324cdc2b6626eb8ddc5341310d0e2b0cc9067af3a6cb4e859cba33d1e5
+PASS: exercise-impl-invariant-railalignment.accepts-at-limit
+PASS: exercise-impl-invariant-railalignment.rejects-with-code
+PASS: exercise-impl-invariant-railalignment.unchanged-after-rejection
+MODEL: exercise-impl-invariant-windingtrial f6b28ff38b44bf78c18f02ac6d262b79440322b2692b75232bbf420e75e45dc3
+PASS: exercise-impl-invariant-windingtrial.accepts-at-limit
+PASS: exercise-impl-invariant-windingtrial.rejects-with-code
+PASS: exercise-impl-invariant-windingtrial.unchanged-after-rejection
+MODEL: exercise-impl-invariant-boretesting 5dd09302d821b58139828a4efde091d75d483989648c833cee5d7b0d7c7035df
+PASS: exercise-impl-invariant-boretesting.accepts-at-limit
+PASS: exercise-impl-invariant-boretesting.rejects-with-code
+PASS: exercise-impl-invariant-boretesting.unchanged-after-rejection
+MODEL: exercise-impl-invariant-rackproof 69e1223bbc7dd08516c863b47363501f397c13c98ddc834cc5a567f26b7a44a6
+PASS: exercise-impl-invariant-rackproof.accepts-at-limit
+PASS: exercise-impl-invariant-rackproof.rejects-with-code
+PASS: exercise-impl-invariant-rackproof.unchanged-after-rejection
+MODEL: exercise-impl-invariant-paneltest e781e37f0c26d4696e11648ab261815c7523b6a50695aa779c0dcb2ae0c55163
+PASS: exercise-impl-invariant-paneltest.accepts-at-limit
+PASS: exercise-impl-invariant-paneltest.rejects-with-code
+PASS: exercise-impl-invariant-paneltest.unchanged-after-rejection

@@ -49,7 +49,7 @@ class ImplementationChecks extends RuntimeChecks {
                 .invoke(null, code, quantity);
     }
 
-    static void collection(String id, String ns, String shape, int limit) throws Exception {
+    static void collection(String id, String ns, String shape, int limit, int cap) throws Exception {
         var plan = domain(ns, "Plan");
         var placements = domain(ns, "Placements");
         var used = domain(ns, "Used");
@@ -64,6 +64,17 @@ class ImplementationChecks extends RuntimeChecks {
         Object snapshot = plan.getMethod("placements").invoke(instance);
         int before = units(plan.getMethod("used").invoke(instance));
         require(before == entries * quantity, id + ".initial-total");
+        if (cap > 0) {
+            var oversized = placement(ns, "Oversized", cap + 1);
+            try {
+                PracticeChecks.invoke(() -> place.invoke(instance, oversized));
+                throw new AssertionError("Expected oversized placement rejection");
+            } catch (IllegalStateException failure) {
+                require("PlacementTooLarge".equals(failure.getMessage()), id + ".individual-cap");
+            }
+            require(snapshot == plan.getMethod("placements").invoke(instance)
+                    && before == units(plan.getMethod("used").invoke(instance)), id + ".cap-keeps-state");
+        }
         String expected = switch (shape) {
             case "capacity" -> "PlanFull";
             case "budget" -> "BudgetExceeded";
@@ -212,7 +223,7 @@ class ImplementationChecks extends RuntimeChecks {
         }
     }
 
-    static void rest(String id, String ns, int rejected, String code, int error, String category, boolean local, boolean nested)
+    static void rest(String id, String ns, int rejected, String code, int error, String category, boolean local, boolean nested, int attempts)
             throws Exception {
         var status = new AtomicInteger(200);
         var json = new AtomicReference<>("{\"bin\":\"A-2\"}");
@@ -259,7 +270,16 @@ class ImplementationChecks extends RuntimeChecks {
                 require(failure.getClass() == PortInvocationException.class, id + ".missing-reason-uses-default");
             }
             status.set(error);
-            json.set("{}");
+            if (attempts > 0) {
+                json.set("{\"attempts\":" + (attempts - 1) + "}");
+                try {
+                    PracticeChecks.invoke(() -> execute.invoke(handler, arg));
+                    throw new AssertionError("Expected default integration error below threshold");
+                } catch (PortInvocationException failure) {
+                    require(failure.getClass() == PortInvocationException.class, id + ".below-threshold-default");
+                }
+            }
+            json.set(attempts == 0 ? "{}" : "{\"attempts\":" + attempts + "}");
             try {
                 PracticeChecks.invoke(() -> execute.invoke(handler, arg));
                 throw new AssertionError("Expected integration exception");
@@ -273,16 +293,37 @@ class ImplementationChecks extends RuntimeChecks {
         }
     }
 
+    static void invariant(String id, String ns, int lower, int upper, boolean exact) throws Exception {
+        var load = domain(ns, "Load");
+        var trial = domain(ns, "Trial");
+        var limit = amount(ns, "Load", lower + 2);
+        var instance = trial.getMethod("create", load, load)
+                .invoke(null, limit, amount(ns, "Load", lower));
+        var accept = trial.getMethod("accept", load);
+        accept.invoke(instance, limit);
+        require(units(trial.getMethod("accepted").invoke(instance)) == lower + 2, id + ".accepts-at-limit");
+        Object denied = amount(ns, "Load", exact ? lower + 1 : upper);
+        try {
+            PracticeChecks.invoke(() -> accept.invoke(instance, denied));
+            throw new AssertionError("Expected OutsideLimit");
+        } catch (org.vernac.runtime.VernacDomainException failure) {
+            require(failure.getMessage().contains("OutsideLimit"), id + ".rejects-with-code");
+        }
+        require(units(trial.getMethod("accepted").invoke(instance)) == lower + 2, id + ".unchanged-after-rejection");
+    }
+
     public static void main(String[] args) throws Exception {
         String id = args[0], ns = args[1];
         switch (args[2]) {
-            case "entity" -> collection(id, ns, args[3], Integer.parseInt(args[4]));
+            case "entity" -> collection(id, ns, args[3], Integer.parseInt(args[4]), args.length > 5 ? Integer.parseInt(args[5]) : 0);
             case "service" -> rating(id, ns, Integer.parseInt(args[3]));
             case "event" -> event(id, ns, Boolean.parseBoolean(args[3]), Integer.parseInt(args[4]),
                     java.util.Arrays.stream(args[5].split(",")).map(Integer::parseInt).toList());
             case "authorization" -> authorization(id, ns, args[3], Boolean.parseBoolean(args[4]));
             case "rest" -> rest(id, ns, Integer.parseInt(args[3]), args[4], Integer.parseInt(args[5]),
-                    args[6], Boolean.parseBoolean(args[7]), Boolean.parseBoolean(args[8]));
+                    args[6], Boolean.parseBoolean(args[7]), Boolean.parseBoolean(args[8]), args.length > 9 ? Integer.parseInt(args[9]) : 0);
+            case "invariant" -> invariant(id, ns, Integer.parseInt(args[3]), Integer.parseInt(args[4]),
+                    Boolean.parseBoolean(args[5]));
             default -> throw new IllegalArgumentException(args[2]);
         }
     }

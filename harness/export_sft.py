@@ -279,7 +279,7 @@ def verdict_workspace_issues(record):
 def scoped_evidence_issues(record, files):
     evidence = record.get("real_verification") or {}
     scope = evidence.get("scope")
-    if scope not in {"model_only", "model_and_runtime", "model_and_scenarios", "repair_overlay"}:
+    if scope not in {"model_only", "model_and_runtime", "model_and_scenarios", "repair_overlay", "completion_overlay"}:
         return ["invalid or missing scoped verification"]
     if (evidence.get("check") or {}).get("valid") is not True:
         return ["scoped verification needs a passing model check"]
@@ -301,6 +301,14 @@ def scoped_evidence_issues(record, files):
             return ["repair input differs from replayed starting workspace"]
         if not files.keys() < start_files.keys() or any(start_files[path] == body for path, body in files.items()):
             return ["repair must return only the changed subset of existing files"]
+        files = {**start_files, **files}
+    if scope == "completion_overlay":
+        start_files = (record.get("expected") or {}).get("start_files") or {}
+        if (not workspace_matches_prompt(record, start_files)
+                or evidence.get("start_file_sha256") != file_digests(start_files)):
+            return ["completion input differs from replayed starting workspace"]
+        if not files or files.keys() & start_files.keys():
+            return ["completion must add files without rewriting the existing workspace"]
         files = {**start_files, **files}
     digests = file_digests(files)
     if evidence.get("file_sha256") != digests:

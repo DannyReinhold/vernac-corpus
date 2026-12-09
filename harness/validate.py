@@ -69,7 +69,7 @@ def check_exercise(r, failures):
                     if eid.startswith(("exercise-lc-", "exercise-repair-", "exercise-gen4-", "exercise-gen5-", "exercise-gen6-", "exercise-impl-", "exercise-bench-")):
                         failures.extend(f"{eid}: {issue}" for issue in scoped_evidence_issues(r, files))
                     needs_suite = evidence.get("scope") not in {"model_only", "model_and_runtime"}
-                    if evidence.get("scope") != "repair_overlay" and (expected.get("solution") not in files.values()
+                    if evidence.get("scope") not in {"repair_overlay", "completion_overlay"} and (expected.get("solution") not in files.values()
                             or needs_suite and expected.get("scenarios") not in files.values()):
                         failures.append(f"{eid}: eval-protocol answer does not contain the expected solution/scenarios verbatim")
                     for p in files:

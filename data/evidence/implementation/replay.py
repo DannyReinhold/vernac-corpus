@@ -61,7 +61,7 @@ def capture(argv):
     return proc.stdout
 
 
-def runtime(cases, java, classpath):
+def runtime(cases, java, classpath, arguments=probe_args):
     with tempfile.TemporaryDirectory() as work:
         source, generated, classes = (Path(work) / name for name in ("sources", "generated", "classes"))
         for case in cases:
@@ -79,7 +79,7 @@ def runtime(cases, java, classpath):
                  str(HERE / "ImplementationChecks.java")])
         def verify(case):
             output = capture([java, "-cp", f"{classes}{os.pathsep}{classpath}", "ImplementationChecks",
-                              case.id, case.namespace, case.family, *probe_args(case)])
+                              case.id, case.namespace, case.family, *arguments(case)])
             prefix = f"PASS: {case.id}."
             lines = [line for line in output.splitlines() if line.startswith(prefix)]
             if not lines:

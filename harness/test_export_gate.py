@@ -109,6 +109,14 @@ def main() -> int:
     overbroad = dict(overlay, response={"content": json.dumps(answer)})
     good, reasons = gate.exercise_exportable(overbroad)
     ok &= check("overbroad repair blocked", not good, "; ".join(reasons))
+    completion = exercises["exercise-bench-v4-complete-entity-crateallocation"]
+    good, reasons = gate.exercise_exportable(completion)
+    ok &= check("scaffold completion exported", good, "; ".join(reasons))
+    answer = json.loads(completion["response"]["content"])
+    answer["files"].update(completion["expected"]["start_files"])
+    overbroad = dict(completion, response={"content": json.dumps(answer)})
+    good, reasons = gate.exercise_exportable(overbroad)
+    ok &= check("completion rewriting its scaffold blocked", not good, "; ".join(reasons))
     semantic = exercises["exercise-gen4-invariant-05-semantic-repair"]
     good, reasons = gate.exercise_exportable(semantic)
     ok &= check("semantic repair requires verified red scenarios", good, "; ".join(reasons))
