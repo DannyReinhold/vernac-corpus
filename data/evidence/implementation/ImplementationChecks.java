@@ -109,6 +109,92 @@ class ImplementationChecks extends RuntimeChecks {
         }
     }
 
+    static void placementFlow(String id, String ns, String action, int limit) throws Exception {
+        var plan = domain(ns, "Plan");
+        var placements = domain(ns, "Placements");
+        var placement = domain(ns, "Placement");
+        var used = domain(ns, "Used");
+        var store = plan.getMethod("create", placements, used)
+                .invoke(null, placements.getMethod("empty").invoke(null), amount(ns, "Used", 0));
+        var key = plan.getMethod("id").invoke(store);
+        var place = plan.getMethod("place", placement);
+        var untouched = placement(ns, "Untouched", 2);
+        var targeted = placement(ns, "Target", 4);
+        place.invoke(store, untouched);
+        if (!action.equals("book")) place.invoke(store, targeted);
+        var untouchedId = placement.getMethod("id").invoke(untouched);
+        var targetedId = placement.getMethod("id").invoke(targeted);
+        var operations = new ArrayList<String>();
+        var repo = domain(ns, "PlanRepository");
+        var binding = Proxy.newProxyInstance(repo.getClassLoader(), new Class<?>[]{repo}, (proxy, method, args) -> {
+            operations.add(method.getName());
+            return switch (method.getName()) {
+                case "byId" -> {
+                    if (!key.equals(args[0])) throw new AssertionError("Wrong aggregate ID");
+                    yield store;
+                }
+                case "save" -> {
+                    if (args[0] != store) throw new AssertionError("Wrong plan saved");
+                    yield null;
+                }
+                default -> throw new AssertionError(method.getName());
+            };
+        });
+        String operation = switch (action) {
+            case "read" -> "LocatePlacement";
+            case "remove" -> "Unplace";
+            default -> "BookPlacement";
+        };
+        var task = useCase(ns, operation);
+        var agent = task.getConstructor(ObjectProvider.class, repo).newInstance(EVENTS, binding);
+        var field = plan.getMethod("placements");
+        var find = placements.getMethod("by", targetedId.getClass());
+        if (action.equals("book")) {
+            var code = value(ns, "PlacementCode", String.class, "Next");
+            var quantity = amount(ns, "Quantity", 4);
+            var execute = task.getMethod("execute", key.getClass(), code.getClass(), quantity.getClass());
+            var result = execute.invoke(agent, key, code, quantity);
+            var addedId = result.getClass().getMethod("bookedId").invoke(result);
+            require(((Optional<?>) find.invoke(field.invoke(store), addedId)).isPresent()
+                    && units(result.getClass().getMethod("total").invoke(result)) == 6, id + ".typed-booking-result");
+            require(operations.equals(List.of("byId", "save")), id + ".booking-saves-once");
+            for (int i = 2; i < limit; i++) place.invoke(store, placement(ns, "Fill" + i, 1));
+            var before = field.invoke(store);
+            operations.clear();
+            try {
+                PracticeChecks.invoke(() -> execute.invoke(agent, key, code, quantity));
+                throw new AssertionError("Expected capacity rejection");
+            } catch (IllegalStateException failure) {
+                require("PlanFull".equals(failure.getMessage()), id + ".booking-rejects-over-capacity");
+            }
+            require(before == field.invoke(store) && operations.equals(List.of("byId")), id + ".denied-booking-no-write");
+        } else {
+            var execute = task.getMethod("execute", key.getClass(), targetedId.getClass());
+            var result = execute.invoke(agent, key, targetedId);
+            if (action.equals("read")) {
+                require(units(result) == 4 && operations.equals(List.of("byId")), id + ".reads-target-without-saving");
+            } else {
+                require(targetedId.equals(result.getClass().getMethod("removedId").invoke(result))
+                        && units(result.getClass().getMethod("remaining").invoke(result)) == 2,
+                        id + ".typed-removal-result");
+                require(((Optional<?>) find.invoke(field.invoke(store), targetedId)).isEmpty()
+                        && operations.equals(List.of("byId", "save")), id + ".removes-only-target-and-saves");
+            }
+            require(((Optional<?>) find.invoke(field.invoke(store), untouchedId)).orElseThrow() == untouched,
+                    id + ".other-entity-unchanged");
+            var before = field.invoke(store);
+            var unknown = targetedId.getClass().getMethod("create").invoke(null);
+            operations.clear();
+            try {
+                PracticeChecks.invoke(() -> execute.invoke(agent, key, unknown));
+                throw new AssertionError("Expected missing entity rejection");
+            } catch (IllegalStateException failure) {
+                require("PlacementNotFound".equals(failure.getMessage()), id + ".rejects-unknown-entity");
+            }
+            require(before == field.invoke(store) && operations.equals(List.of("byId")), id + ".missing-entity-no-write");
+        }
+    }
+
     static void rating(String id, String ns, int expected) throws Exception {
         var type = domain(ns, "Batch");
         var bag = domain(ns, "Parcels");
@@ -132,7 +218,7 @@ class ImplementationChecks extends RuntimeChecks {
         require(operations.equals(List.of("byId", "byId")), id + ".loads-without-saving");
     }
 
-    static void event(String id, String ns, boolean recorded, int start, List<Integer> emitted) throws Exception {
+    static void event(String id, String ns, boolean recorded, int start, List<Integer> emitted, int increment) throws Exception {
         var beans = new DefaultListableBeanFactory();
         var handlers = beans.getBeanProvider(EventHandler.class);
         var eventType = domain(ns, "ReadingRegistered");
@@ -165,11 +251,11 @@ class ImplementationChecks extends RuntimeChecks {
         var execute = register.getMethod("execute", key.getClass());
         var tx = transaction("event");
         for (int i = 1; i <= 3; i++)
-            require(units(tx.execute(status -> PracticeChecks.invoke(() -> execute.invoke(handler, key)))) == start + i,
+            require(units(tx.execute(status -> PracticeChecks.invoke(() -> execute.invoke(handler, key)))) == start + i * increment,
                     id + ".post-update-" + i);
         require(calls.equals(List.of("byId", "save", "byId", "save", "byId", "save")), id + ".register-saves");
         var expected = new ArrayList<List<Object>>();
-        for (int step : emitted) expected.add(List.of(key, amount(ns, "ReadingCount", start + step)));
+        for (int step : emitted) expected.add(List.of(key, amount(ns, "ReadingCount", start + step * increment)));
         require(delivered.equals(expected), id + ".listener-delivery-and-payload");
         if (recorded) {
             var payloads = new ArrayList<List<Object>>();
@@ -223,7 +309,7 @@ class ImplementationChecks extends RuntimeChecks {
         }
     }
 
-    static void rest(String id, String ns, int rejected, String code, int error, String category, boolean local, boolean nested, int attempts)
+    static void rest(String id, String ns, int rejected, String code, int error, String category, boolean local, boolean nested, int attempts, boolean absent)
             throws Exception {
         var status = new AtomicInteger(200);
         var json = new AtomicReference<>("{\"bin\":\"A-2\"}");
@@ -255,19 +341,21 @@ class ImplementationChecks extends RuntimeChecks {
             status.set(404);
             require(Optional.empty().equals(execute.invoke(handler, arg)), id + ".absent-not-error");
             status.set(rejected);
-            json.set(nested ? "{\"meta\":{\"code\":\"" + code + "\"}}" : "{\"code\":\"" + code + "\"}");
+            String matching = nested ? "{\"meta\":{\"code\":\"" + code + "\"}}" : "{\"code\":\"" + code + "\"}";
+            String missing = nested ? "{\"meta\":{}}" : "{}";
+            json.set(absent ? missing : matching);
             try {
                 PracticeChecks.invoke(() -> execute.invoke(handler, arg));
                 throw new AssertionError("Expected domain rejection");
             } catch (PortRejectedException failure) {
                 require(failure.code().name().equals("BLOCKED"), id + ".domain-rejection");
             }
-            json.set(nested ? "{\"meta\":{}}" : "{}");
+            json.set(absent ? matching : missing);
             try {
                 PracticeChecks.invoke(() -> execute.invoke(handler, arg));
-                throw new AssertionError("Expected default integration error for a missing reason");
+                throw new AssertionError("Expected default integration error for a nonmatching reason");
             } catch (PortInvocationException failure) {
-                require(failure.getClass() == PortInvocationException.class, id + ".missing-reason-uses-default");
+                require(failure.getClass() == PortInvocationException.class, id + (absent ? ".nonmatching-reason-uses-default" : ".missing-reason-uses-default"));
             }
             status.set(error);
             if (attempts > 0) {
@@ -315,13 +403,16 @@ class ImplementationChecks extends RuntimeChecks {
     public static void main(String[] args) throws Exception {
         String id = args[0], ns = args[1];
         switch (args[2]) {
-            case "entity" -> collection(id, ns, args[3], Integer.parseInt(args[4]), args.length > 5 ? Integer.parseInt(args[5]) : 0);
+            case "entity" -> {
+                if (args[3].equals("flow")) placementFlow(id, ns, args[4], Integer.parseInt(args[5]));
+                else collection(id, ns, args[3], Integer.parseInt(args[4]), args.length > 5 ? Integer.parseInt(args[5]) : 0);
+            }
             case "service" -> rating(id, ns, Integer.parseInt(args[3]));
             case "event" -> event(id, ns, Boolean.parseBoolean(args[3]), Integer.parseInt(args[4]),
-                    java.util.Arrays.stream(args[5].split(",")).map(Integer::parseInt).toList());
+                    java.util.Arrays.stream(args[5].split(",")).map(Integer::parseInt).toList(), args.length > 6 ? Integer.parseInt(args[6]) : 1);
             case "authorization" -> authorization(id, ns, args[3], Boolean.parseBoolean(args[4]));
             case "rest" -> rest(id, ns, Integer.parseInt(args[3]), args[4], Integer.parseInt(args[5]),
-                    args[6], Boolean.parseBoolean(args[7]), Boolean.parseBoolean(args[8]), args.length > 9 ? Integer.parseInt(args[9]) : 0);
+                    args[6], Boolean.parseBoolean(args[7]), Boolean.parseBoolean(args[8]), args.length > 9 ? Integer.parseInt(args[9]) : 0, args.length > 10 && args[10].equals("absent"));
             case "invariant" -> invariant(id, ns, Integer.parseInt(args[3]), Integer.parseInt(args[4]),
                     Boolean.parseBoolean(args[5]));
             default -> throw new IllegalArgumentException(args[2]);
