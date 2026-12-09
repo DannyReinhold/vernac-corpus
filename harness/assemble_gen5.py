@@ -2,6 +2,7 @@
 """Build a pinned dataset with diagnostic-feedback recovery turns."""
 from collections import Counter
 from audit_mix import catalog, quarantined_dev
+from focused_mix import select
 import argparse
 import json
 from pathlib import Path
@@ -116,6 +117,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chat", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--mix-profile", choices=("qualified", "focused"), default="qualified")
     args = parser.parse_args()
     samples = [s for group in GROUPS for s in load_jsonl(args.chat / f"{group}.jsonl")]
     implementation_ids = {row["id"] for row in samples if row["group"] == "one-shot-eval-protocol-bare"}
@@ -163,6 +165,11 @@ def main():
         splits[split].append(sample)
     excluded = set(quarantined_dev(splits, catalog(ROOT / "data/train")))
     splits["dev"] = [s for s in splits["dev"] if s["id"] not in excluded]
+    removed = []
+    if args.mix_profile == "focused":
+        splits["train"], removed = select(splits["train"])
+        if not removed:
+            parser.error("focused profile found no verified duplicate repair targets")
     namespaces = [declared_namespaces([s["messages"] for s in split]) for split in splits.values()]
     if not all(splits.values()) or namespaces[0] & namespaces[1]:
         parser.error("empty split or train/dev namespace overlap")
@@ -178,6 +185,8 @@ def main():
     (args.out / "mix.json").write_text(json.dumps(manifest, indent=2) + "\n")
     (args.out / "split-qualification.json").write_text(json.dumps({
         "quarantined_dev_ids": sorted(excluded),
+        "mix_profile": args.mix_profile,
+        "deduplicated_targets": removed,
         "reason": "train lineage or namespace-normalized exact solution shape overlaps dev",
     }, indent=2) + "\n")
     print({name: row["samples"] for name, row in manifest.items()})

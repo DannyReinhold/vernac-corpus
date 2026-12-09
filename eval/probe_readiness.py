@@ -81,6 +81,20 @@ def preflight(case, cfg):
             raise ValueError(f"{case['id']}/{name}: reference failed")
 
 
+def first_failed_stage(status, evidence):
+    if status == "pass":
+        return None
+    if status == "infrastructure_error":
+        return "infrastructure"
+    if "behavior_gate" in evidence:
+        return "behavior_gate"
+    if "test" in evidence:
+        return "test"
+    if "check" in evidence:
+        return "check"
+    return "answer"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--suite", type=Path, required=True)
@@ -136,7 +150,8 @@ def main():
                     status, evidence = "infrastructure_error", {"error": str(exc)}
                 counts[name, status] += 1
                 output.write(json.dumps({"id": case["id"], "family": case["family"], "level": name,
-                                         "status": status, "raw_answer": raw, "evidence": evidence}) + "\n")
+                                         "status": status, "first_failed_stage": first_failed_stage(status, evidence),
+                                         "raw_answer": raw, "evidence": evidence}) + "\n")
                 output.flush()
         output.write(json.dumps({"summary": {name: {status: counts[name, status] for status in ("pass", "fail", "infrastructure_error")}
                                               for name in args.levels}}) + "\n")

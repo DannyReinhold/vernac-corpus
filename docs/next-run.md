@@ -112,3 +112,69 @@ python eval/probe_readiness.py --suite /private/release.json --config serving.js
 No public calibration result establishes blind readiness. Author and
 review the private cases before a candidate release, using independent
 domains that have not supplied training examples.
+
+## Next experiment: focused 4B mix
+
+Use the previous base revision and LoRA recipe. The single intended training
+change is `TRAIN_MIX_PROFILE=focused`. Rebuild on the CPU with the native
+Qwen3 tokenizer. Expect **1,199 train / 48 dev**. The qualified reference
+profile remains available via `TRAIN_MIX_PROFILE=qualified`.
+
+The focused profile removes 14 standalone repair samples whose supervised
+file patch is already present in its diagnostic dialogue. The affected
+examples are for collections, REST and services. It preserves those
+dialogues, the newer compound-result repair variants, all complete first
+drafts and the dev set. The corpus files stay intact. The prep manifest
+records the choice and each removed/retained pair. The Qwen3 supervised
+train budget is 374,722 tokens, down from 379,916. Both tokenizer-specific
+retention audits pass. This is a relative reweighting, with no synthetic
+duplicates or extra training targets.
+
+### Evaluation order
+
+1. Archive the finished adapter to persistent storage and test the
+   copy before shutting down the training pod. See the command below.
+2. Run the same 50 cold SHORT regression tickets as v6, with temperature
+   0.2, 16,384 tokens for implementation, 384 for verdicts, one attempt
+   and grounded verification. Check the protocol sidecar. This comparison
+   is descriptive because v6 is available only as recorded results.
+3. Run all three levels of the [public learning probes](../eval/evidence/learning-probes/README.md)
+   with the new adapter. Record the first failed stage for each level.
+   This adds nine model requests. Do not mix the scores into regression.
+4. Save the raw outputs, configs, split and token audit, adapter receipt
+   and paired report. Keep this archive for a same-process comparison
+   against the next adapter. Keep the private release suite untouched.
+
+### Verify the persistent adapter copy
+
+Use the actual shared mount outside the RunPod's local writable disk.
+Record the immutable base model revision used for the run.
+
+```sh
+python train/archive_adapter.py --run "$RUN_DIRECTORY" \
+    --storage "$PERSISTENT_ADAPTER_ROOT" --label qwen3-4b-v7 \
+    --base-revision "$BASE_REVISION"
+```
+
+The archive is staged and verified before publishing the directory. It
+contains the selected unmerged adapter, tokenizer files saved with it,
+training provenance and available split/audit artifacts. Save the receipt
+with the run records. Keep the two newest verified archives. Remove any
+older one only after verifying that both newer archives are independently
+readable outside their original pods. The archive helper never deletes
+existing backups.
+
+### Handoff for the runner operator
+
+> Run the next Qwen3-4B-Instruct-2507 LoRA experiment from this revision.
+> Prepare data with `TRAIN_MIX_PROFILE=focused training/pipeline5.sh`
+> and the native Qwen3 tokenizer. The required environment variables are
+> `MODEL_TOKENIZER` and `PREP_OUT`. Verify 1,199 train / 48 dev and a
+> clean retention audit before training. Use the same base revision,
+> seed and LoRA recipe as v6. Archive the selected adapter with
+> `train/archive_adapter.py` to persistent storage and save its receipt.
+> Run the matching 50 cold SHORT regression tickets, then the nine
+> public probe attempts at the three levels. Save the raw and per-ticket
+> outcomes and report regression gains/losses plus the first failed stage
+> of each probe. Leave the private release suite untouched. Do not start
+> a warm run or another training run for this experiment.

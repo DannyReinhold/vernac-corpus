@@ -16,7 +16,7 @@ python harness/sft_converter.py --export-dir "$out/export" --out "$out/chat" --t
 python harness/test_bare_parity.py --sft-chat "$out/chat" --short-context eval/contexts/short.md \
     --tokenizer "$tokenizer" --groups one-shot-eval-protocol-bare one-shot-verdict-protocol-bare workflow-implementation-bare
 python harness/test_harness_completion.py --sft-chat "$out/chat" --tokenizer "$tokenizer"
-python harness/assemble_gen5.py --chat "$out/chat" --out "$out/input"
+python harness/assemble_gen5.py --chat "$out/chat" --out "$out/input" --mix-profile "${TRAIN_MIX_PROFILE:-qualified}"
 python training/pretokenize.py --input "$out/input" --out "$out/dataset" --tokenizer "$tokenizer" --seq-limit 8192
 audit_args=(--prep "$out" --strict)
 if [[ -n ${BASELINE_MIX_AUDIT:-} ]]; then
