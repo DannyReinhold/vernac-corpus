@@ -1,6 +1,7 @@
 """Regression tests for the acceptance prompt, strict outcomes, and recovery."""
 import json
 from pathlib import Path
+from io import BytesIO
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -47,6 +48,34 @@ class RunnerTest(unittest.TestCase):
         self.assertIn("broken", endpoint.call_args.args[-1][-1]["content"])
         self.assertEqual(materialize.call_args.args[1], {model: "fixed", suite: "retained"})
         self.assertEqual((result["first_grade"], result["grade"], result["attempt_count"]), ("fail", "pass", 2))
+
+    def test_repair_counts_unchanged_merged_workspace(self):
+        row = ticket(1)
+        model = "src/main/vernac/gallery/patrons/model.vernac"
+        suite = "src/test/vernac/gallery/patrons/model_rules.vernac"
+        raw = json.dumps({"files": {model: "bad", suite: "kept"}})
+        repeated = json.dumps({"files": {model: "bad"}})
+        with patch.object(runner, "run_cmd", return_value=(1, "{}")), patch.object(
+            runner, "live_answer", return_value=repeated
+        ):
+            result = runner.evaluate_answer(row, raw, {"daemon": {"check": "check", "test": "test"}}, "", "", 1)
+        self.assertEqual((result["grade"], result["attempt_count"], result["unchanged_repair_attempts"]),
+                         ("fail", 2, 1))
+
+    def test_empty_truncated_verdict_is_not_retried(self):
+        cfg = {"base_url": "http://example.invalid", "model": "qwen", "max_tokens": 4096,
+               "verdict_max_tokens": 128}
+        generation = {}
+        payload = {"choices": [{"message": {"content": None}, "finish_reason": "length"}]}
+        with patch.object(runner, "load_api_key", return_value="test"), patch.object(
+            runner.urllib.request, "urlopen", return_value=BytesIO(json.dumps(payload).encode())
+        ) as send:
+            answer = runner.live_answer(runner.verdict_config(cfg), "system", "prompt", capture=generation)
+        self.assertEqual(answer, "")
+        self.assertEqual(generation["finish_reason"], "length")
+        self.assertEqual(send.call_count, 1)
+        self.assertEqual(json.loads(send.call_args.args[0].data)["max_tokens"], 128)
+        self.assertEqual(cfg["max_tokens"], 4096)
 
     def test_materialize_rejects_traversal(self):
         with tempfile.TemporaryDirectory() as work, self.assertRaises(ValueError):

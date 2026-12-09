@@ -1,5 +1,5 @@
 {
-  "version": "2.46.0-transfer-workflows-v5",
+  "version": "2.47.0-v4-gap-closure",
   "generated": "2026-12-09",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -251,7 +251,8 @@
     "aggregate_identity_recovery": "Two explicit aggregate id collisions reproduce the generated API diagnostic. Both one-file repairs preserve their original suites, with eight passing scenarios. Also rendered as feedback and blind and grounded verdict pairs.",
     "implementation_first_drafts": "Thirty SHORT first-draft tasks across entity collections, services, events, authorization and REST errors, with 60 passing Vernac scenarios and 138 independent generated-code runtime assertions.",
     "hard_skills_v4": "40 complete implementation targets passed model check, 100 Vernac scenarios and 177 independent generated-code assertions. 40 scaffold completions passed the same functional scenarios in split-file layouts. 40 replayed compiler or generated-code failures have ScenarioCli-verified red/green repairs and derived feedback targets.",
-    "transfer_v5": "Thirty-six full transfer tasks passed 72 ScenarioCli scenarios and 186 independent generated-Java runtime assertions. Twenty-four compiler or generated-Java repairs and four scenario-only repairs were independently replayed and also rendered as feedback. Seventeen valid/invalid pairs are rendered as blind and evidence-assisted verdicts."
+    "transfer_v5": "Thirty-six full transfer tasks passed 72 ScenarioCli scenarios and 186 independent generated-Java runtime assertions. Twenty-four compiler or generated-Java repairs and four scenario-only repairs were independently replayed and also rendered as feedback. Seventeen valid/invalid pairs are rendered as blind and evidence-assisted verdicts.",
+    "v4_gap_closure": "18 first drafts passed 42 Vernac scenarios and 54 independent generated-Java runtime assertions. 18 red/green repairs and derived feedback targets, plus six balanced blind/grounded native verdict pairs."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -275,12 +276,12 @@
       "change": 57
     },
     "exercises": {
-      "exported": 984,
+      "exported": 1032,
       "blocked": 68,
       "by_kind": {
         "workflow-implementation-bare": 5,
-        "one-shot-eval-protocol-bare": 687,
-        "one-shot-verdict-protocol-bare": 152,
+        "one-shot-eval-protocol-bare": 723,
+        "one-shot-verdict-protocol-bare": 164,
         "not_applicable-decision-drill": 71,
         "classic-exercise": 57,
         "workflow-implementation": 3,
@@ -449,6 +450,31 @@
         "workflow-implementation-bare": 5,
         "diagnostic-recovery": 156,
         "grounded-verification": 84
+      }
+    },
+    "dev": {
+      "samples": 58,
+      "sha256": "b745edbe14425a7b874a4b7b2c2bbe6c7884de17dc751b233999b007b8e9d7a3",
+      "groups": {
+        "one-shot-eval-protocol-bare": 29,
+        "one-shot-verdict-protocol-bare": 14,
+        "diagnostic-recovery": 15
+      }
+    }
+  },
+  "v4_gap_closure_training_mix": {
+    "train": {
+      "samples": 1213,
+      "sha256": "44f6dcc520690c62046870d4f08c5e314a49af2f6eaaf5b0388e41f4823dc4bf",
+      "groups": {
+        "one-shot-eval-protocol-bare": 694,
+        "one-shot-verdict-protocol-bare": 150,
+        "worker-multiturn": 52,
+        "worker-harness-completion": 39,
+        "workflow-implementation": 3,
+        "workflow-implementation-bare": 5,
+        "diagnostic-recovery": 174,
+        "grounded-verification": 96
       }
     },
     "dev": {

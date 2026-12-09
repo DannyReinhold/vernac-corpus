@@ -97,3 +97,22 @@ python data/evidence/gen6/mutation_checks.py
 
 The last command needs the same disposable PostgreSQL configuration as the
 [Gen 6 generated-code replay](../data/evidence/gen6/).
+
+## Verdict budget and unchanged repairs
+
+The runner uses a separate completion cap for blind and evidence-assisted
+verdicts. The default is 384 tokens, adjustable with
+`--verdict-max-tokens` or `verdict_max_tokens` in a standalone runner
+config. To replay a historical protocol for comparison, set this to the
+historical implementation completion cap when that cap was used for every
+ticket. The effective budget is recorded in the protocol artifact. Runs
+with different verdict caps should be identified as distinct evaluation
+profiles. Endpoints that return a length finish with no text are recorded
+as truncated model answers, without another identical request. Raw
+captures include the response metadata exposed by the endpoint.
+
+A warm repair whose nonempty patch leaves the merged candidate file map
+byte-identical is reported as an unchanged repair attempt. It remains
+scored under the normal rules. This counter measures unchanged bytes,
+not semantic equivalence, and is reported separately from successful
+conversions and infrastructure errors.

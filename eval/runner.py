@@ -90,7 +90,12 @@ def ticket_prompt(ticket, include_workspace=True):
                 prompt += f"\n\nFile: {path}\n```vernac\n{body.rstrip()}\n```"
     return prompt
 
-def live_answer(cfg, context, ticket_text, followup=()):
+def verdict_config(cfg):
+    """Use a bounded completion budget for both independent verdict arms."""
+    return {**cfg, "max_tokens": cfg.get("verdict_max_tokens", 384)}
+
+
+def live_answer(cfg, context, ticket_text, followup=(), capture=None):
     body = {
         "model": cfg["model"],
         "temperature": cfg.get("temperature", 0.2),
@@ -116,7 +121,14 @@ def live_answer(cfg, context, ticket_text, followup=()):
         try:
             with urllib.request.urlopen(req, timeout=cfg.get("request_timeout_s", 600)) as r:
                 data = json.loads(r.read())
-            content = (data.get("choices") or [{}])[0].get("message", {}).get("content")
+            choice = (data.get("choices") or [{}])[0]
+            content = choice.get("message", {}).get("content")
+            finish_reason = choice.get("finish_reason")
+            if capture is not None:
+                capture.update(finish_reason=finish_reason, usage=data.get("usage"), request_attempts=attempt + 1)
+            if content is None and finish_reason == "length":
+                # A spent token budget is a model outcome, even when no visible text was emitted.
+                return ""
             if content is None:
                 last_err = RuntimeError("endpoint returned empty content (choices[0].message.content is null)")
             else:
@@ -239,13 +251,14 @@ def evaluate_grounded(ticket, cfg, context):
             test_exit, test = run_cmd(cfg["daemon"]["test"].replace("{ws}", shlex.quote(work)))
         observed = observations(check_exit, check, test_exit, test)
     prompt = prompt_with_evidence(ticket_prompt(ticket), observed)
-    raw = live_answer(cfg, context, prompt)
+    generation = {}
+    raw = live_answer(verdict_config(cfg), context, prompt, capture=generation)
     answer, error = parse_answer(raw)
     save_raw(ticket["id"], "", {"grounded_verification": {
         "prompt": prompt, "raw_answer": raw, "answer": answer, "parse_error": error,
-        "check_output": check, "test_output": test, "observed": observed,
+        "check_output": check, "test_output": test, "observed": observed, "generation": generation,
     }})
-    return score_grounded(answer, observed)
+    return {**score_grounded(answer, observed), "finish_reason": generation.get("finish_reason")}
 
 def evaluate_answer(ticket, raw, cfg, eval_dir, context, repair_turns):
     with ExitStack() as stack:
@@ -266,6 +279,7 @@ def evaluate_attempts(ticket, raw, cfg, eval_dir, context, repair_turns, warm, w
         answer, error = parse_answer(raw)
         output = {}
         previous_candidate = candidate
+        unchanged = False
         if error:
             report = {"id": ticket["id"], "kind": ticket["kind"], "skill": ticket["skill"],
                       "grade": "fail", "reason": "parse error: " + error}
@@ -275,8 +289,10 @@ def evaluate_attempts(ticket, raw, cfg, eval_dir, context, repair_turns, warm, w
                 if isinstance(patch, dict) and patch:
                     candidate = {**candidate, **patch}
                     answer = {"files": candidate}
+                    unchanged = turn > 0 and candidate == previous_candidate
             _, report = grade_ticket(ticket, answer, cfg, eval_dir, output, warm, workspace)
-        attempts.append({"raw_answer": raw, "answer": answer, **output, "report": report.copy()})
+        attempts.append({"raw_answer": raw, "answer": answer, **output, "report": report.copy(),
+                         "unchanged_candidate": unchanged})
         save_raw(ticket["id"], raw if turn == 0 else "", {
             "answer": answer, "attempts": attempts,
             "check_output": output.get("check_output"), "test_output": output.get("test_output"),
@@ -299,6 +315,7 @@ def evaluate_attempts(ticket, raw, cfg, eval_dir, context, repair_turns, warm, w
             break
     report["first_grade"] = attempts[0]["report"]["grade"]
     report["attempt_count"] = len(attempts)
+    report["unchanged_repair_attempts"] = sum(attempt["unchanged_candidate"] for attempt in attempts)
     return report
 
 RAW_DIR = None
@@ -345,6 +362,7 @@ def main():
     ap.add_argument("--legacy-prompt", action="store_true", help="Send exactly the staged ticket text")
     ap.add_argument("--verification-evidence", action="store_true", help="Record independent daemon outputs for verification")
     ap.add_argument("--grounded-verification", action="store_true", help="Add an independent verification turn with daemon evidence")
+    ap.add_argument("--verdict-max-tokens", type=int, help="Override the separate verdict completion budget (default 384)")
     args = ap.parse_args()
     if args.mock and args.grounded_verification:
         ap.error("--grounded-verification requires a live endpoint")
@@ -352,6 +370,11 @@ def main():
         ap.error("--repair-turns requires a live endpoint")
 
     cfg = expand_cfg_paths(load_json(args.config))
+    if args.verdict_max_tokens is not None:
+        cfg["verdict_max_tokens"] = args.verdict_max_tokens
+    verdict_budget = verdict_config(cfg)["max_tokens"]
+    if type(verdict_budget) is not int or verdict_budget <= 0:
+        ap.error("verdict_max_tokens must be a positive integer")
     if args.warm and (args.mock or not cfg.get("daemon", {}).get("mcp_argv")):
         ap.error("--warm requires live scoring and daemon.mcp_argv in the config")
     cfg["warm"] = args.warm
@@ -386,6 +409,7 @@ def main():
         "context": cfg["context"], "context_sha256": hashlib.sha256(ctx.encode()).hexdigest(),
         "temperature": cfg.get("temperature", 0.2), "max_tokens": cfg.get("max_tokens", 4096),
         "warm": args.warm, "repair_turns": args.repair_turns, "legacy_prompt": args.legacy_prompt,
+        "verdict_max_tokens": verdict_budget,
         "verification_evidence": args.verification_evidence, "grounded_verification": args.grounded_verification,
         "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "daemon_commands_sha256": hashlib.sha256(json.dumps(cfg.get("daemon"), sort_keys=True).encode()).hexdigest(),
@@ -420,8 +444,13 @@ def main():
             else:
                 prompt = ticket_prompt(t, not args.legacy_prompt)
                 save_raw(tid, "", {"prompt": prompt, "system_context": ctx})
-                raw = live_answer(cfg, ctx, prompt)
+                is_verdict = t["kind"] == "verification"
+                generation = {}
+                raw = live_answer(verdict_config(cfg) if is_verdict else cfg, ctx, prompt, capture=generation)
+                save_raw(tid, "", {"generation": generation})
                 det = evaluate_answer(t, raw, cfg, ev, ctx, args.repair_turns)
+                if generation.get("finish_reason") == "length":
+                    det["first_answer_truncated"] = True
                 if args.grounded_verification and t["kind"] == "verification":
                     try:
                         det["grounded_verification"] = evaluate_grounded(t, cfg, ctx)
@@ -439,6 +468,10 @@ def main():
     p = sum(1 for r in results if r["grade"] == "pass")
     summary = {"config": cfg["name"], "tickets": n, "passed": p, "failed": n - p, "repair_turns": args.repair_turns,
                "first_passed": sum(r.get("first_grade", r["grade"]) == "pass" for r in results),
+               "unchanged_repair_attempts": sum(r.get("unchanged_repair_attempts", 0) for r in results),
+               "truncated_blind_verdicts": sum(r.get("first_answer_truncated", False) for r in results if r["kind"] == "verification"),
+               "truncated_grounded_verdicts": sum(r.get("grounded_verification", {}).get("finish_reason") == "length"
+                                                 for r in results),
                "infrastructure_errors": sum(r.get("infrastructure_error", False) for r in results)}
     with open(args.out, "a") as f:
         f.write(json.dumps({"summary": summary}) + "\n")

@@ -195,7 +195,7 @@ class ImplementationChecks extends RuntimeChecks {
         }
     }
 
-    static void rating(String id, String ns, int expected) throws Exception {
+    static void rating(String id, String ns, int expected, boolean compound) throws Exception {
         var type = domain(ns, "Batch");
         var bag = domain(ns, "Parcels");
         var batch = type.getMethod("create", bag).invoke(null, bag.getMethod("empty").invoke(null));
@@ -207,15 +207,66 @@ class ImplementationChecks extends RuntimeChecks {
         var rate = service.getConstructor(ObjectProvider.class, repo, rating)
                 .newInstance(EVENTS, repository(repo, batch, operations), rating.getConstructor().newInstance());
         var execute = service.getMethod("execute", batchId.getClass());
-        require(units(execute.invoke(rate, batchId)) == 0, id + ".empty-batch");
+        require(score(execute.invoke(rate, batchId), batchId, compound) == 0, id + ".empty-batch");
         var parcel = domain(ns, "Parcel");
         var create = parcel.getMethod("create", domain(ns, "Quantity"), domain(ns, "Weight"));
         for (int[] inputs : new int[][]{{2, 5}, {5, 3}, {4, 1}}) {
             var item = create.invoke(null, amount(ns, "Quantity", inputs[0]), amount(ns, "Weight", inputs[1]));
             type.getMethod("append", parcel).invoke(batch, item);
         }
-        require(units(execute.invoke(rate, batchId)) == expected, id + ".mixed-parcel-score");
+        require(score(execute.invoke(rate, batchId), batchId, compound) == expected, id + ".mixed-parcel-score");
         require(operations.equals(List.of("byId", "byId")), id + ".loads-without-saving");
+    }
+
+    static int score(Object result, Object batchId, boolean compound) throws Exception {
+        if (!compound) return units(result);
+        if (!batchId.equals(result.getClass().getMethod("assessedId").invoke(result)))
+            throw new AssertionError("Wrong batch ID in compound result");
+        return units(result.getClass().getMethod("score").invoke(result));
+    }
+
+    static void nonRestPort(String id, String ns, int base, String mode) throws Exception {
+        var configType = org.springframework.core.env.Environment.class;
+        var adapterType = Class.forName(ns + ".adapter.outbound.ConfiguredProbe");
+        var port = domain(ns, "ReadingProbe");
+        var useCase = useCase(ns, "ReadConfigured");
+        for (int offset : new int[]{0, 7, mode.equals("bounded") ? -150 : -5}) {
+            var config = new org.springframework.mock.env.MockEnvironment().withProperty(ns + ".offset", "" + offset);
+            var adapter = adapterType.getConstructor(configType).newInstance(config);
+            var handler = useCase.getConstructor(ObjectProvider.class, port).newInstance(EVENTS, adapter);
+            int raw = base + (mode.equals("scaled") ? offset * 2 : offset);
+            var result = useCase.getMethod("execute").invoke(handler);
+            require((mode.equals("bounded") ? Math.max(-99, raw) : raw)
+                    == (int) result.getClass().getMethod("tenths").invoke(result), id + ".configured-offset-" + offset);
+        }
+    }
+
+    static void nativeBindings(String id, String ns, String begin, String end, int good, int bad) throws Exception {
+        var type = domain(ns, "Control");
+        var stage = domain(ns, "Stage");
+        var load = domain(ns, "Load");
+        var initial = stage.getField(begin).get(null);
+        var target = stage.getField(end).get(null);
+        var control = type.getMethod("create", stage, load).invoke(null, initial, amount(ns, "Load", 5));
+        var apply = type.getMethod("transition", load);
+        Object wrong = amount(ns, "Load", bad);
+        try {
+            PracticeChecks.invoke(() -> apply.invoke(control, wrong));
+            throw new AssertionError("Expected bad load rejection");
+        } catch (org.vernac.runtime.VernacDomainException rejected) {
+            require(rejected.getMessage().contains("InvalidLoad")
+                    && initial.equals(type.getMethod("stage").invoke(control)), id + ".local-and-self-preserve-state");
+        }
+        apply.invoke(control, amount(ns, "Load", good));
+        require(target.equals(type.getMethod("stage").invoke(control)), id + ".qualified-enum-transition");
+        Object right = amount(ns, "Load", good);
+        try {
+            PracticeChecks.invoke(() -> apply.invoke(control, right));
+            throw new AssertionError("Expected already transitioned rejection");
+        } catch (org.vernac.runtime.VernacDomainException rejected) {
+            require(rejected.getMessage().contains("InvalidStage")
+                    && target.equals(type.getMethod("stage").invoke(control)), id + ".rejects-wrong-enum-state");
+        }
     }
 
     static void event(String id, String ns, boolean recorded, int start, List<Integer> emitted, int increment) throws Exception {
@@ -407,7 +458,9 @@ class ImplementationChecks extends RuntimeChecks {
                 if (args[3].equals("flow")) placementFlow(id, ns, args[4], Integer.parseInt(args[5]));
                 else collection(id, ns, args[3], Integer.parseInt(args[4]), args.length > 5 ? Integer.parseInt(args[5]) : 0);
             }
-            case "service" -> rating(id, ns, Integer.parseInt(args[3]));
+            case "service" -> rating(id, ns, Integer.parseInt(args[3]), args.length > 4 && args[4].equals("compound"));
+            case "port" -> nonRestPort(id, ns, Integer.parseInt(args[3]), args[4]);
+            case "native" -> nativeBindings(id, ns, args[3], args[4], Integer.parseInt(args[5]), Integer.parseInt(args[6]));
             case "event" -> event(id, ns, Boolean.parseBoolean(args[3]), Integer.parseInt(args[4]),
                     java.util.Arrays.stream(args[5].split(",")).map(Integer::parseInt).toList(), args.length > 6 ? Integer.parseInt(args[6]) : 1);
             case "authorization" -> authorization(id, ns, args[3], Boolean.parseBoolean(args[4]));

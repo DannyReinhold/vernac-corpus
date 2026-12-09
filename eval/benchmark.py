@@ -51,10 +51,12 @@ def summarize(path, expected):
             "recovery_candidates": len(eligible),
             "recovery_attempted": sum(r["attempt_count"] > 1 for r in eligible),
             "recovered": sum(r["grade"] == "pass" for r in eligible),
+            "unchanged_repair_attempts": sum(r.get("unchanged_repair_attempts", 0) for r in scored),
         }
     grounded = [r["grounded_verification"] for r in rows if "grounded_verification" in r]
     metrics["verification_with_evidence"] = {
         "scored": len(grounded),
+        "truncated": sum(row.get("finish_reason") == "length" for row in grounded),
         "correct_labels": sum(r["label_correct"] for r in grounded),
         "correct_source_attribution": sum(r["location_correct"] is True for r in grounded),
         "diagnosable_invalid": sum(r["location_correct"] is not None for r in grounded),
@@ -85,6 +87,7 @@ def main():
     parser.add_argument("--config", type=Path, action="append", required=True, help="One serving configuration per adapter")
     parser.add_argument("--training-provenance", type=Path, action="append", required=True,
                         help="Completed training manifest for each --config, in the same order")
+    parser.add_argument("--verdict-max-tokens", type=int, default=384)
     parser.add_argument("--protocol", choices=("warm", "one-shot"), default="warm")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--max-tokens", type=int, default=8192)
@@ -107,14 +110,17 @@ def main():
         parser.error("every config needs daemon.mcp_argv")
     if any(cfg["daemon"] != configs[0]["daemon"] for cfg in configs):
         parser.error("use the same daemon commands for every endpoint")
-    flags = ["--verification-evidence", "--grounded-verification"]
+    if args.verdict_max_tokens <= 0:
+        parser.error("--verdict-max-tokens must be positive")
+    flags = ["--verification-evidence", "--grounded-verification",
+             "--verdict-max-tokens", str(args.verdict_max_tokens)]
     if args.protocol == "warm":
         flags += ["--warm", "--repair-turns", "1"]
     args.out.mkdir(parents=True, exist_ok=False)
     metadata = {
         "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "tickets": ids, "temperature": 0, "max_tokens": args.max_tokens,
-        "protocol": args.protocol,
+        "protocol": args.protocol, "verdict_max_tokens": args.verdict_max_tokens,
         "runner_flags": flags,
         "frozen_manifest_sha256": hashlib.sha256((EVAL / "tickets/FROZEN.json").read_bytes()).hexdigest(),
         "daemon_commands_sha256": hashlib.sha256(json.dumps(configs[0]["daemon"], sort_keys=True).encode()).hexdigest(),

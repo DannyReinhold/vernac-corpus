@@ -1,0 +1,72 @@
+MODEL: exercise-impl-port-dryinggauge db29e5c74648e03f0ec699241e7c4d87474ad4b7fed8af4df38edde6a65c3f1c
+PASS: exercise-impl-port-dryinggauge.configured-offset-0
+PASS: exercise-impl-port-dryinggauge.configured-offset-7
+PASS: exercise-impl-port-dryinggauge.configured-offset--5
+MODEL: exercise-impl-port-loftbaseline bbba3af0858feb2f7af47acbae97b1222b30794f51f2f10e7232b8e804d0c499
+PASS: exercise-impl-port-loftbaseline.configured-offset-0
+PASS: exercise-impl-port-loftbaseline.configured-offset-7
+PASS: exercise-impl-port-loftbaseline.configured-offset--5
+MODEL: exercise-impl-port-polishingbias 9c481a7ed8a4047676a184c02970efae9dea3511a94e2a823f92c1921ddf58e2
+PASS: exercise-impl-port-polishingbias.configured-offset-0
+PASS: exercise-impl-port-polishingbias.configured-offset-7
+PASS: exercise-impl-port-polishingbias.configured-offset--150
+MODEL: exercise-impl-port-latheprobe 7625dc28b387230f5b0f3ce506606be3190a4c63f6813fa38c64a36ac2594b97
+PASS: exercise-impl-port-latheprobe.configured-offset-0
+PASS: exercise-impl-port-latheprobe.configured-offset-7
+PASS: exercise-impl-port-latheprobe.configured-offset--5
+MODEL: exercise-impl-port-airflowmeter a50f976901498aeb0926a857fd9391b4be86290d320b21cd8ddeeccd40b493f8
+PASS: exercise-impl-port-airflowmeter.configured-offset-0
+PASS: exercise-impl-port-airflowmeter.configured-offset-7
+PASS: exercise-impl-port-airflowmeter.configured-offset--5
+MODEL: exercise-impl-port-threadsensor 5a487aea9252582792d5642a80ba2be46e4dcb930485d337ecaecfda05b3efa3
+PASS: exercise-impl-port-threadsensor.configured-offset-0
+PASS: exercise-impl-port-threadsensor.configured-offset-7
+PASS: exercise-impl-port-threadsensor.configured-offset--150
+MODEL: exercise-impl-native-oarinspection 285ff2bcf2dff75b659bfbc0328a0cee3241f4e87897eda19e825b7b5591df00
+PASS: exercise-impl-native-oarinspection.local-and-self-preserve-state
+PASS: exercise-impl-native-oarinspection.qualified-enum-transition
+PASS: exercise-impl-native-oarinspection.rejects-wrong-enum-state
+MODEL: exercise-impl-native-loomturn 5e3bb80b86a5867929e78565800f2e8207de041dacf63fbd2ebfbf981f53e1e6
+PASS: exercise-impl-native-loomturn.local-and-self-preserve-state
+PASS: exercise-impl-native-loomturn.qualified-enum-transition
+PASS: exercise-impl-native-loomturn.rejects-wrong-enum-state
+MODEL: exercise-impl-native-riggingpause 10054d67c1ed7f56b5910c1e9f4230a6b5c1062debf3cbd5af0a1eb012479c95
+PASS: exercise-impl-native-riggingpause.local-and-self-preserve-state
+PASS: exercise-impl-native-riggingpause.qualified-enum-transition
+PASS: exercise-impl-native-riggingpause.rejects-wrong-enum-state
+MODEL: exercise-impl-native-glassfiring 6c368313d532a74daebb3305c2307a0931e0dec56dec350de25d5f5eadb5e696
+PASS: exercise-impl-native-glassfiring.local-and-self-preserve-state
+PASS: exercise-impl-native-glassfiring.qualified-enum-transition
+PASS: exercise-impl-native-glassfiring.rejects-wrong-enum-state
+MODEL: exercise-impl-native-rollerset 0bb414bc90cd52a85ff9da214612e6062685800d73c7d6b2b0cedfda93c59924
+PASS: exercise-impl-native-rollerset.local-and-self-preserve-state
+PASS: exercise-impl-native-rollerset.qualified-enum-transition
+PASS: exercise-impl-native-rollerset.rejects-wrong-enum-state
+MODEL: exercise-impl-native-grinderpause afe2eddda1f6e01381d528a346890bceafda1a71dbeeb1e5972edf4cdb5f317e
+PASS: exercise-impl-native-grinderpause.local-and-self-preserve-state
+PASS: exercise-impl-native-grinderpause.qualified-enum-transition
+PASS: exercise-impl-native-grinderpause.rejects-wrong-enum-state
+MODEL: exercise-impl-service-coilcredits 192b087348e5810f0d79ada8448bff3ad710f988e164f2db468e50cd81edaadf
+PASS: exercise-impl-service-coilcredits.empty-batch
+PASS: exercise-impl-service-coilcredits.mixed-parcel-score
+PASS: exercise-impl-service-coilcredits.loads-without-saving
+MODEL: exercise-impl-service-blendtally 54e5345d4b7c3c14d5c4c929ef74b130f4edd3313799e8832ae809bb6f264038
+PASS: exercise-impl-service-blendtally.empty-batch
+PASS: exercise-impl-service-blendtally.mixed-parcel-score
+PASS: exercise-impl-service-blendtally.loads-without-saving
+MODEL: exercise-impl-service-loadscreen 6956818849f11713588dc8e68e532575b80603c22529fce1632cd8e4c1162fb1
+PASS: exercise-impl-service-loadscreen.empty-batch
+PASS: exercise-impl-service-loadscreen.mixed-parcel-score
+PASS: exercise-impl-service-loadscreen.loads-without-saving
+MODEL: exercise-impl-service-coatinglots 64aab093a4a1b8a98a4600720feae75d4670ccac610bb4e0987315690ce442e6
+PASS: exercise-impl-service-coatinglots.empty-batch
+PASS: exercise-impl-service-coatinglots.mixed-parcel-score
+PASS: exercise-impl-service-coatinglots.loads-without-saving
+MODEL: exercise-impl-service-brushloads c1bcc6520e51cfc8314b987d22253bcb907ac4ba4c1a50668d593265afb39fdc
+PASS: exercise-impl-service-brushloads.empty-batch
+PASS: exercise-impl-service-brushloads.mixed-parcel-score
+PASS: exercise-impl-service-brushloads.loads-without-saving
+MODEL: exercise-impl-service-fractionsorter 3733dc964909139b6c2f4003022e6d2afb6ab907895ebf96ea8a86fb51413215
+PASS: exercise-impl-service-fractionsorter.empty-batch
+PASS: exercise-impl-service-fractionsorter.mixed-parcel-score
+PASS: exercise-impl-service-fractionsorter.loads-without-saving
