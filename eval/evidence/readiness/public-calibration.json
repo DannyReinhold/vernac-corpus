@@ -1,0 +1,138 @@
+{
+  "id": "public-calibration-v1",
+  "visibility": "public-calibration",
+  "cases": [
+    {
+      "id": "kiln-quota",
+      "family": "aggregate-invariant",
+      "checks": {
+        "src/test/vernac/readinessceramics/kiln/independent.vernac": "namespace readinessceramics.kiln;\n\nsuite Independent {\n    scenario booksAtCapacity {\n        given plan = Firing(BatchSize(8), BatchSize(2));\n        when plan.book(BatchSize(8));\n        expect (plan booked units == 8);\n    }\n    scenario rejectsAndKeepsPrevious {\n        given plan = Firing(BatchSize(8), BatchSize(3));\n        when plan.book(BatchSize(9)) rejects OverCapacity;\n        expect (plan booked units == 3);\n    }\n}\n"
+      },
+      "scenario_ids": [
+        "readinessceramics.kiln.Independent.booksAtCapacity",
+        "readinessceramics.kiln.Independent.rejectsAndKeepsPrevious"
+      ],
+      "references": [
+        {
+          "src/main/vernac/readinessceramics/kiln/model.vernac": "namespace readinessceramics.kiln;\n\naggregate Firing[FiringId](BatchSize capacity, mut BatchSize booked) behavior {\n    modify void book(BatchSize request) vernac {\n        require (request units) <= (self capacity units) else OverCapacity.\n        self booked = request.\n    }\n} list Firings;\n",
+          "src/main/vernac/readinessceramics/kiln/values.vernac": "namespace readinessceramics.kiln;\n\nid FiringId;\nvalue BatchSize(int units) validates { require (self units >= 1) else InvalidBatch. };\n"
+        },
+        {
+          "src/main/vernac/readinessceramics/kiln/model.vernac": "namespace readinessceramics.kiln;\n\naggregate Firing[FiringId](BatchSize capacity, mut BatchSize booked) behavior {\n    modify void book(BatchSize request) vernac {\n        let maximum = self capacity units.\n        require (request units) <= maximum else OverCapacity.\n        self booked = request.\n    }\n} list Firings;\n",
+          "src/main/vernac/readinessceramics/kiln/values.vernac": "namespace readinessceramics.kiln;\n\nid FiringId;\nvalue BatchSize(int units) validates { require (self units >= 1) else InvalidBatch. };\n"
+        }
+      ],
+      "mutants": [
+        {
+          "src/main/vernac/readinessceramics/kiln/model.vernac": "namespace readinessceramics.kiln;\n\naggregate Firing[FiringId](BatchSize capacity, mut BatchSize booked) behavior {\n    modify void book(BatchSize request) vernac {\n        require (request units) <= (request units) else OverCapacity.\n        self booked = request.\n    }\n} list Firings;\n",
+          "src/main/vernac/readinessceramics/kiln/values.vernac": "namespace readinessceramics.kiln;\n\nid FiringId;\nvalue BatchSize(int units) validates { require (self units >= 1) else InvalidBatch. };\n"
+        }
+      ],
+      "levels": {
+        "bounded": {
+          "prompt": "In readinessceramics.kiln, define FiringId and BatchSize with positive int units, rejecting InvalidBatch. Firing has immutable capacity and mutable booked. book replaces booked, with capacity inclusive. OverCapacity rejection must preserve booked. Declare list Firings. The declarations are supplied. Implement the missing guard in the existing behavior.",
+          "start": {
+            "src/main/vernac/readinessceramics/kiln/model.vernac": "namespace readinessceramics.kiln;\n\naggregate Firing[FiringId](BatchSize capacity, mut BatchSize booked) behavior {\n    modify void book(BatchSize request) vernac {\n        \n        self booked = request.\n    }\n} list Firings;\n",
+            "src/main/vernac/readinessceramics/kiln/values.vernac": "namespace readinessceramics.kiln;\n\nid FiringId;\nvalue BatchSize(int units) validates { require (self units >= 1) else InvalidBatch. };\n"
+          },
+          "editable": [
+            "src/main/vernac/readinessceramics/kiln/model.vernac"
+          ],
+          "reference": {
+            "src/main/vernac/readinessceramics/kiln/model.vernac": "namespace readinessceramics.kiln;\n\naggregate Firing[FiringId](BatchSize capacity, mut BatchSize booked) behavior {\n    modify void book(BatchSize request) vernac {\n        require (request units) <= (self capacity units) else OverCapacity.\n        self booked = request.\n    }\n} list Firings;\n"
+          }
+        },
+        "scaffold": {
+          "prompt": "In readinessceramics.kiln, define FiringId and BatchSize with positive int units, rejecting InvalidBatch. Firing has immutable capacity and mutable booked. book replaces booked, with capacity inclusive. OverCapacity rejection must preserve booked. Declare list Firings. The input types and identity are supplied. Add the aggregate and its behavior.",
+          "start": {
+            "src/main/vernac/readinessceramics/kiln/values.vernac": "namespace readinessceramics.kiln;\n\nid FiringId;\nvalue BatchSize(int units) validates { require (self units >= 1) else InvalidBatch. };\n"
+          },
+          "editable": [
+            "src/main/vernac/readinessceramics/kiln/model.vernac"
+          ],
+          "reference": {
+            "src/main/vernac/readinessceramics/kiln/model.vernac": "namespace readinessceramics.kiln;\n\naggregate Firing[FiringId](BatchSize capacity, mut BatchSize booked) behavior {\n    modify void book(BatchSize request) vernac {\n        require (request units) <= (self capacity units) else OverCapacity.\n        self booked = request.\n    }\n} list Firings;\n"
+          }
+        },
+        "free": {
+          "prompt": "In readinessceramics.kiln, define FiringId and BatchSize with positive int units, rejecting InvalidBatch. Firing has immutable capacity and mutable booked. book replaces booked, with capacity inclusive. OverCapacity rejection must preserve booked. Declare list Firings. Create the input types and identity in values.vernac and the aggregate in model.vernac.",
+          "start": {},
+          "editable": [
+            "src/main/vernac/readinessceramics/kiln/values.vernac",
+            "src/main/vernac/readinessceramics/kiln/model.vernac"
+          ],
+          "reference": {
+            "src/main/vernac/readinessceramics/kiln/model.vernac": "namespace readinessceramics.kiln;\n\naggregate Firing[FiringId](BatchSize capacity, mut BatchSize booked) behavior {\n    modify void book(BatchSize request) vernac {\n        require (request units) <= (self capacity units) else OverCapacity.\n        self booked = request.\n    }\n} list Firings;\n",
+            "src/main/vernac/readinessceramics/kiln/values.vernac": "namespace readinessceramics.kiln;\n\nid FiringId;\nvalue BatchSize(int units) validates { require (self units >= 1) else InvalidBatch. };\n"
+          }
+        }
+      }
+    },
+    {
+      "id": "proof-lifecycle",
+      "family": "enum-lifecycle",
+      "checks": {
+        "src/test/vernac/readinessprinting/proofs/independent.vernac": "namespace readinessprinting.proofs;\n\nsuite Independent {\n    scenario printsOnce {\n        given proof = Proof(Stage.APPROVED);\n        when proof.print();\n        expect proof.stage equals Stage.PRINTED;\n        when proof.print() rejects NotApproved;\n    }\n    scenario rejectsDraft {\n        given proof = Proof(Stage.DRAFT);\n        when proof.print() rejects NotApproved;\n        expect proof.stage equals Stage.DRAFT;\n    }\n}\n"
+      },
+      "scenario_ids": [
+        "readinessprinting.proofs.Independent.printsOnce",
+        "readinessprinting.proofs.Independent.rejectsDraft"
+      ],
+      "references": [
+        {
+          "src/main/vernac/readinessprinting/proofs/model.vernac": "namespace readinessprinting.proofs;\n\naggregate Proof[ProofId](mut Stage stage) behavior {\n    modify void print() vernac {\n        require (self stage == Stage APPROVED) else NotApproved.\n        self stage = Stage PRINTED.\n    }\n} list Proofs;\n",
+          "src/main/vernac/readinessprinting/proofs/values.vernac": "namespace readinessprinting.proofs;\n\nid ProofId;\nvalue Stage = DRAFT | APPROVED | PRINTED;\n"
+        },
+        {
+          "src/main/vernac/readinessprinting/proofs/model.vernac": "namespace readinessprinting.proofs;\n\naggregate Proof[ProofId](mut Stage stage) behavior {\n    modify void print() vernac {\n        let stageBefore = self stage.\n        require (stageBefore == Stage APPROVED) else NotApproved.\n        self stage = Stage PRINTED.\n    }\n} list Proofs;\n",
+          "src/main/vernac/readinessprinting/proofs/values.vernac": "namespace readinessprinting.proofs;\n\nid ProofId;\nvalue Stage = DRAFT | APPROVED | PRINTED;\n"
+        }
+      ],
+      "mutants": [
+        {
+          "src/main/vernac/readinessprinting/proofs/model.vernac": "namespace readinessprinting.proofs;\n\naggregate Proof[ProofId](mut Stage stage) behavior {\n    modify void print() vernac {\n        require (self stage != Stage PRINTED) else NotApproved.\n        self stage = Stage PRINTED.\n    }\n} list Proofs;\n",
+          "src/main/vernac/readinessprinting/proofs/values.vernac": "namespace readinessprinting.proofs;\n\nid ProofId;\nvalue Stage = DRAFT | APPROVED | PRINTED;\n"
+        }
+      ],
+      "levels": {
+        "bounded": {
+          "prompt": "In readinessprinting.proofs, define ProofId and Stage with DRAFT, APPROVED and PRINTED. Proof has mutable stage. Its print operation transitions APPROVED to PRINTED. Any other stage is rejected with NotApproved and remains unchanged. Declare list Proofs. The declarations are supplied. Implement the missing guard in the existing behavior.",
+          "start": {
+            "src/main/vernac/readinessprinting/proofs/model.vernac": "namespace readinessprinting.proofs;\n\naggregate Proof[ProofId](mut Stage stage) behavior {\n    modify void print() vernac {\n        \n        self stage = Stage PRINTED.\n    }\n} list Proofs;\n",
+            "src/main/vernac/readinessprinting/proofs/values.vernac": "namespace readinessprinting.proofs;\n\nid ProofId;\nvalue Stage = DRAFT | APPROVED | PRINTED;\n"
+          },
+          "editable": [
+            "src/main/vernac/readinessprinting/proofs/model.vernac"
+          ],
+          "reference": {
+            "src/main/vernac/readinessprinting/proofs/model.vernac": "namespace readinessprinting.proofs;\n\naggregate Proof[ProofId](mut Stage stage) behavior {\n    modify void print() vernac {\n        require (self stage == Stage APPROVED) else NotApproved.\n        self stage = Stage PRINTED.\n    }\n} list Proofs;\n"
+          }
+        },
+        "scaffold": {
+          "prompt": "In readinessprinting.proofs, define ProofId and Stage with DRAFT, APPROVED and PRINTED. Proof has mutable stage. Its print operation transitions APPROVED to PRINTED. Any other stage is rejected with NotApproved and remains unchanged. Declare list Proofs. The input types and identity are supplied. Add the aggregate and its behavior.",
+          "start": {
+            "src/main/vernac/readinessprinting/proofs/values.vernac": "namespace readinessprinting.proofs;\n\nid ProofId;\nvalue Stage = DRAFT | APPROVED | PRINTED;\n"
+          },
+          "editable": [
+            "src/main/vernac/readinessprinting/proofs/model.vernac"
+          ],
+          "reference": {
+            "src/main/vernac/readinessprinting/proofs/model.vernac": "namespace readinessprinting.proofs;\n\naggregate Proof[ProofId](mut Stage stage) behavior {\n    modify void print() vernac {\n        require (self stage == Stage APPROVED) else NotApproved.\n        self stage = Stage PRINTED.\n    }\n} list Proofs;\n"
+          }
+        },
+        "free": {
+          "prompt": "In readinessprinting.proofs, define ProofId and Stage with DRAFT, APPROVED and PRINTED. Proof has mutable stage. Its print operation transitions APPROVED to PRINTED. Any other stage is rejected with NotApproved and remains unchanged. Declare list Proofs. Create the input types and identity in values.vernac and the aggregate in model.vernac.",
+          "start": {},
+          "editable": [
+            "src/main/vernac/readinessprinting/proofs/values.vernac",
+            "src/main/vernac/readinessprinting/proofs/model.vernac"
+          ],
+          "reference": {
+            "src/main/vernac/readinessprinting/proofs/model.vernac": "namespace readinessprinting.proofs;\n\naggregate Proof[ProofId](mut Stage stage) behavior {\n    modify void print() vernac {\n        require (self stage == Stage APPROVED) else NotApproved.\n        self stage = Stage PRINTED.\n    }\n} list Proofs;\n",
+            "src/main/vernac/readinessprinting/proofs/values.vernac": "namespace readinessprinting.proofs;\n\nid ProofId;\nvalue Stage = DRAFT | APPROVED | PRINTED;\n"
+          }
+        }
+      }
+    }
+  ]
+}

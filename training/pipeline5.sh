@@ -18,4 +18,11 @@ python harness/test_bare_parity.py --sft-chat "$out/chat" --short-context eval/c
 python harness/test_harness_completion.py --sft-chat "$out/chat" --tokenizer "$tokenizer"
 python harness/assemble_gen5.py --chat "$out/chat" --out "$out/input"
 python training/pretokenize.py --input "$out/input" --out "$out/dataset" --tokenizer "$tokenizer" --seq-limit 8192
+audit_args=(--prep "$out" --strict)
+if [[ -n ${BASELINE_MIX_AUDIT:-} ]]; then
+    audit_args+=(--baseline "$BASELINE_MIX_AUDIT")
+fi
+python harness/audit_mix.py "${audit_args[@]}"
+cp "$out/mix-audit.json" "$out/dataset/mix-audit.json"
+cp "$out/input/split-qualification.json" "$out/dataset/split-qualification.json"
 git rev-parse HEAD > "$out/revision"

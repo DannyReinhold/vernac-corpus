@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a pinned dataset with diagnostic-feedback recovery turns."""
 from collections import Counter
+from audit_mix import catalog, quarantined_dev
 import argparse
 import json
 from pathlib import Path
@@ -160,6 +161,8 @@ def main():
         parent = sample.get("parent", sid.removesuffix("-observed-repair"))
         split = "dev" if DEV_ID.fullmatch(parent) else "train"
         splits[split].append(sample)
+    excluded = set(quarantined_dev(splits, catalog(ROOT / "data/train")))
+    splits["dev"] = [s for s in splits["dev"] if s["id"] not in excluded]
     namespaces = [declared_namespaces([s["messages"] for s in split]) for split in splits.values()]
     if not all(splits.values()) or namespaces[0] & namespaces[1]:
         parser.error("empty split or train/dev namespace overlap")
@@ -173,6 +176,10 @@ def main():
             "ids": [r["id"] for r in rows],
         }
     (args.out / "mix.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (args.out / "split-qualification.json").write_text(json.dumps({
+        "quarantined_dev_ids": sorted(excluded),
+        "reason": "train lineage or namespace-normalized exact solution shape overlaps dev",
+    }, indent=2) + "\n")
     print({name: row["samples"] for name, row in manifest.items()})
 
 

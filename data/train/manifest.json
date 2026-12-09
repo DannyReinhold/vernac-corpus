@@ -1,5 +1,5 @@
 {
-  "version": "2.47.0-v4-gap-closure",
+  "version": "2.48.0-qualified-dev",
   "generated": "2026-12-09",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -486,5 +486,10 @@
         "diagnostic-recovery": 15
       }
     }
+  },
+  "qualified_training_mix": {
+    "train": 1213,
+    "dev": 48,
+    "qualification": "data/evidence/methodology/split-qualification.json"
   }
 }

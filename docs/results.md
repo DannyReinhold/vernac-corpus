@@ -68,3 +68,20 @@ These results do not isolate model size, corpus changes, or the effect of
 warm recovery. A one-shot repair ticket starts with defective files and is
 distinct from a follow-up that repairs the worker's own failed answer.
 See the [paired benchmark protocol](paired-benchmark.md) for controlled runs.
+
+## 4B v5 ticket reconciliation
+
+The checked-in v5 result records give cold 22/50 (13 implementation,
+5 repair, 4 blind verification) and warm 25/50 (18 implementation,
+5 repair, 2 blind verification). Warm starts at 22/50 and recovers
+026, 031 and 038. Both arms label all five evidence-assisted verdicts
+correctly. This corrects the inconsistent interim cold implementation
+subtotal. See the [v5 logs](../train/runs/qwen3-4b-instruct-2507/eval-v5/).
+
+Against v4 cold, v5 gains 031, 044 and 046–048, and loses 009, 011,
+012, 029, 038, 039 and 049. Aggregate invariants and permission
+implementations drop to 0/4 in this cold run. Warm recovers two
+permission passes by the end, one of them after feedback. These
+are observed ticket moves between historical runs, not an isolated
+causal estimate. Use the [controlled next-run workflow](next-run.md)
+for new comparisons.

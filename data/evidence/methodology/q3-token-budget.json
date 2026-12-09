@@ -1,0 +1,408 @@
+{
+  "splits": {
+    "train": {
+      "families": {
+        "aggregate-contained-entity": {
+          "loss_tokens": 7025,
+          "records": 12,
+          "token_share": 0.01849092957390581
+        },
+        "aggregate-identity-and-native-lifecycle": {
+          "loss_tokens": 297,
+          "records": 1,
+          "token_share": 0.0007817517556512493
+        },
+        "aggregate-invariant-modify": {
+          "loss_tokens": 4066,
+          "records": 11,
+          "token_share": 0.010702365786121142
+        },
+        "aggregate-optional-field": {
+          "loss_tokens": 3904,
+          "records": 10,
+          "token_share": 0.010275955737584098
+        },
+        "aggregate-state-machine": {
+          "loss_tokens": 2780,
+          "records": 12,
+          "token_share": 0.007317407005759168
+        },
+        "authorization": {
+          "loss_tokens": 32519,
+          "records": 121,
+          "token_share": 0.0855952368418282
+        },
+        "collection": {
+          "loss_tokens": 8937,
+          "records": 24,
+          "token_share": 0.023523621010960317
+        },
+        "ddd": {
+          "loss_tokens": 2051,
+          "records": 7,
+          "token_share": 0.005398561787342465
+        },
+        "dispatch": {
+          "loss_tokens": 617,
+          "records": 1,
+          "token_share": 0.001624043209551585
+        },
+        "dto-patch-mapping": {
+          "loss_tokens": 972,
+          "records": 6,
+          "token_share": 0.00255846029122227
+        },
+        "entity": {
+          "loss_tokens": 28536,
+          "records": 88,
+          "token_share": 0.07511134040156245
+        },
+        "enum-aggregate-repository": {
+          "loss_tokens": 229,
+          "records": 1,
+          "token_share": 0.0006027648216974279
+        },
+        "enum-and-value-in-aggregate": {
+          "loss_tokens": 186,
+          "records": 1,
+          "token_share": 0.0004895819075795702
+        },
+        "enum-lifecycle": {
+          "loss_tokens": 2691,
+          "records": 16,
+          "token_share": 0.007083144695143137
+        },
+        "event": {
+          "loss_tokens": 30254,
+          "records": 111,
+          "token_share": 0.07963339264468988
+        },
+        "event-port-listener": {
+          "loss_tokens": 1471,
+          "records": 6,
+          "token_share": 0.0038719085271481063
+        },
+        "events": {
+          "loss_tokens": 311,
+          "records": 1,
+          "token_share": 0.0008186020067593889
+        },
+        "http": {
+          "loss_tokens": 299,
+          "records": 1,
+          "token_share": 0.0007870160772381264
+        },
+        "http-inbound-adapter": {
+          "loss_tokens": 2125,
+          "records": 8,
+          "token_share": 0.005593341686056918
+        },
+        "http-inbound-runtime": {
+          "loss_tokens": 221,
+          "records": 1,
+          "token_share": 0.0005817075353499194
+        },
+        "invariant": {
+          "loss_tokens": 15293,
+          "records": 78,
+          "token_share": 0.04025363501405574
+        },
+        "jdbc": {
+          "loss_tokens": 1775,
+          "records": 6,
+          "token_share": 0.004672085408353425
+        },
+        "module-provider-composition": {
+          "loss_tokens": 323,
+          "records": 1,
+          "token_share": 0.0008501879362806515
+        },
+        "multi-file-same-namespace": {
+          "loss_tokens": 1544,
+          "records": 5,
+          "token_share": 0.00406405626506912
+        },
+        "named-and-unnamed-int": {
+          "loss_tokens": 221,
+          "records": 1,
+          "token_share": 0.0005817075353499194
+        },
+        "named-and-unnamed-string": {
+          "loss_tokens": 231,
+          "records": 1,
+          "token_share": 0.0006080291432843049
+        },
+        "named-component-and-aggregate-behavior": {
+          "loss_tokens": 229,
+          "records": 1,
+          "token_share": 0.0006027648216974279
+        },
+        "named-int-and-enum-repair": {
+          "loss_tokens": 152,
+          "records": 1,
+          "token_share": 0.00040008844060265955
+        },
+        "named-int-interval-and-enum": {
+          "loss_tokens": 225,
+          "records": 1,
+          "token_share": 0.0005922361785236737
+        },
+        "native": {
+          "loss_tokens": 4519,
+          "records": 42,
+          "token_share": 0.011894734625548806
+        },
+        "native-expressions": {
+          "loss_tokens": 3176,
+          "records": 29,
+          "token_share": 0.008359742679960834
+        },
+        "optional-field-vs-optional-parameter": {
+          "loss_tokens": 243,
+          "records": 1,
+          "token_share": 0.0006396150728055675
+        },
+        "optional-query-parameter": {
+          "loss_tokens": 209,
+          "records": 1,
+          "token_share": 0.0005501216058286569
+        },
+        "patch": {
+          "loss_tokens": 157,
+          "records": 1,
+          "token_share": 0.0004132492445698523
+        },
+        "port": {
+          "loss_tokens": 17170,
+          "records": 75,
+          "token_share": 0.04519420082333989
+        },
+        "port-adapter-configuration": {
+          "loss_tokens": 1652,
+          "records": 8,
+          "token_share": 0.0043483296307604835
+        },
+        "ports-adapters": {
+          "loss_tokens": 1601,
+          "records": 6,
+          "token_share": 0.004214089430295118
+        },
+        "query": {
+          "loss_tokens": 22500,
+          "records": 74,
+          "token_share": 0.05922361785236736
+        },
+        "recorded-events": {
+          "loss_tokens": 1037,
+          "records": 5,
+          "token_share": 0.0027295507427957757
+        },
+        "repository-declarative-search": {
+          "loss_tokens": 3865,
+          "records": 10,
+          "token_share": 0.010173301466639995
+        },
+        "repository-offset-cursor-pagination": {
+          "loss_tokens": 1951,
+          "records": 8,
+          "token_share": 0.005135345707998611
+        },
+        "repository-optional-singleton": {
+          "loss_tokens": 2715,
+          "records": 10,
+          "token_share": 0.007146316554185662
+        },
+        "repository-queries": {
+          "loss_tokens": 3159,
+          "records": 10,
+          "token_share": 0.008314995946472378
+        },
+        "reservations": {
+          "loss_tokens": 434,
+          "records": 1,
+          "token_share": 0.0011423577843523306
+        },
+        "rest": {
+          "loss_tokens": 34654,
+          "records": 122,
+          "token_share": 0.0912149001358195
+        },
+        "rest-errors": {
+          "loss_tokens": 1490,
+          "records": 3,
+          "token_share": 0.003921919582223439
+        },
+        "rest-outbound-adapter": {
+          "loss_tokens": 1552,
+          "records": 5,
+          "token_share": 0.004085113551416629
+        },
+        "schema-additive-upgrade": {
+          "loss_tokens": 1135,
+          "records": 1,
+          "token_share": 0.0029875025005527537
+        },
+        "service": {
+          "loss_tokens": 22983,
+          "records": 75,
+          "token_share": 0.06049495151559819
+        },
+        "service-operation": {
+          "loss_tokens": 1419,
+          "records": 6,
+          "token_share": 0.003735036165889302
+        },
+        "syntax": {
+          "loss_tokens": 1941,
+          "records": 7,
+          "token_share": 0.0051090241000642245
+        },
+        "tools": {
+          "loss_tokens": 1481,
+          "records": 5,
+          "token_share": 0.003898230135082492
+        },
+        "two-named-int-components": {
+          "loss_tokens": 220,
+          "records": 1,
+          "token_share": 0.000579075374556481
+        },
+        "unclassified": {
+          "loss_tokens": 73929,
+          "records": 64,
+          "token_share": 0.19459301529811854
+        },
+        "unique-id-references-global": {
+          "loss_tokens": 1605,
+          "records": 6,
+          "token_share": 0.004224618073468872
+        },
+        "unnamed-int-interval": {
+          "loss_tokens": 210,
+          "records": 1,
+          "token_share": 0.0005527537666220955
+        },
+        "unnamed-int-repair": {
+          "loss_tokens": 138,
+          "records": 1,
+          "token_share": 0.00036323818949451984
+        },
+        "unnamed-int-strict-bound": {
+          "loss_tokens": 136,
+          "records": 1,
+          "token_share": 0.00035797386790764276
+        },
+        "unnamed-int-upper-bound": {
+          "loss_tokens": 148,
+          "records": 1,
+          "token_share": 0.00038955979742890534
+        },
+        "usecase-compound-result": {
+          "loss_tokens": 1045,
+          "records": 6,
+          "token_share": 0.0027506080291432844
+        },
+        "usecase-native-execute": {
+          "loss_tokens": 3670,
+          "records": 12,
+          "token_share": 0.009660030111919477
+        },
+        "value-behavior-keyword-method": {
+          "loss_tokens": 2976,
+          "records": 10,
+          "token_share": 0.007833310521273123
+        },
+        "value-blank-string-range": {
+          "loss_tokens": 2854,
+          "records": 11,
+          "token_share": 0.007512186904473621
+        },
+        "value-decimal-behavior": {
+          "loss_tokens": 2374,
+          "records": 10,
+          "token_share": 0.006248749723623117
+        },
+        "value-list-set-collections": {
+          "loss_tokens": 1367,
+          "records": 6,
+          "token_share": 0.0035981638046304974
+        },
+        "value-named-int-range": {
+          "loss_tokens": 2990,
+          "records": 12,
+          "token_share": 0.007870160772381262
+        },
+        "value-object-int-bounds": {
+          "loss_tokens": 1400,
+          "records": 11,
+          "token_share": 0.0036850251108139693
+        },
+        "value-object-named-int": {
+          "loss_tokens": 222,
+          "records": 1,
+          "token_share": 0.000584339696143358
+        },
+        "value-object-string": {
+          "loss_tokens": 1285,
+          "records": 9,
+          "token_share": 0.0033823266195685364
+        },
+        "value-object-unnamed-int": {
+          "loss_tokens": 209,
+          "records": 1,
+          "token_share": 0.0005501216058286569
+        },
+        "value-string-shape": {
+          "loss_tokens": 2611,
+          "records": 10,
+          "token_share": 0.006872571831668053
+        }
+      },
+      "formats": {
+        "diagnostic-recovery": {
+          "loss_tokens": 54763,
+          "records": 174,
+          "token_share": 0.14414502153107528
+        },
+        "grounded-verification": {
+          "loss_tokens": 3507,
+          "records": 96,
+          "token_share": 0.009230987902588993
+        },
+        "one-shot-eval-protocol-bare": {
+          "loss_tokens": 234051,
+          "records": 694,
+          "token_share": 0.616059865865086
+        },
+        "one-shot-verdict-protocol-bare": {
+          "loss_tokens": 3097,
+          "records": 150,
+          "token_share": 0.008151801977279188
+        },
+        "worker-harness-completion": {
+          "loss_tokens": 33112,
+          "records": 39,
+          "token_share": 0.08715610819233725
+        },
+        "worker-multiturn": {
+          "loss_tokens": 48658,
+          "records": 52,
+          "token_share": 0.12807567988713295
+        },
+        "workflow-implementation": {
+          "loss_tokens": 1679,
+          "records": 3,
+          "token_share": 0.0044193979721833246
+        },
+        "workflow-implementation-bare": {
+          "loss_tokens": 1049,
+          "records": 5,
+          "token_share": 0.0027611366723170384
+        }
+      },
+      "loss_tokens": 379916,
+      "records": 1213
+    }
+  },
+  "tokenizer_sha256": "2da05d7a42279e86592d8fb8a716ba77d034e80328316d4a9bfabdc8566bbe39"
+}

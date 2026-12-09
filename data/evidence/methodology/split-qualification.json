@@ -1,0 +1,40 @@
+{
+  "quarantined_dev_ids": [
+    "exercise-gen4-authorization-04-observed-repair",
+    "exercise-gen4-authorization-04-repair",
+    "exercise-gen4-authorization-08-observed-repair",
+    "exercise-gen4-collection-04-repair",
+    "exercise-gen4-event-04-observed-repair",
+    "exercise-gen4-event-04-repair",
+    "exercise-gen4-event-08-observed-repair",
+    "exercise-gen4-query-04-observed-repair",
+    "exercise-gen4-query-04-repair",
+    "exercise-gen4-query-08-observed-repair"
+  ],
+  "reason": "train lineage or namespace-normalized exact solution shape overlaps dev",
+  "splits": {
+    "train": {
+      "samples": 1213,
+      "sha256": "44f6dcc520690c62046870d4f08c5e314a49af2f6eaaf5b0388e41f4823dc4bf",
+      "groups": {
+        "one-shot-eval-protocol-bare": 694,
+        "one-shot-verdict-protocol-bare": 150,
+        "worker-multiturn": 52,
+        "worker-harness-completion": 39,
+        "workflow-implementation": 3,
+        "workflow-implementation-bare": 5,
+        "diagnostic-recovery": 174,
+        "grounded-verification": 96
+      }
+    },
+    "dev": {
+      "samples": 48,
+      "sha256": "1e0084236f92d65909490c49d7120dd56a29840ce4e2cebca98c5f1d78075e7e",
+      "groups": {
+        "one-shot-eval-protocol-bare": 19,
+        "one-shot-verdict-protocol-bare": 14,
+        "diagnostic-recovery": 15
+      }
+    }
+  }
+}

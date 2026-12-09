@@ -69,6 +69,14 @@ output.mkdir(parents=True, exist_ok=True)
 for name in ("mix.json", "tokenization.json"):
     shutil.copyfile(data_dir / name, output / name)
 
+qualification = {}
+for name in ("mix-audit.json", "split-qualification.json"):
+    artifact = data_dir / name
+    if artifact.is_file():
+        payload = artifact.read_bytes()
+        (output / name).write_bytes(payload)
+        qualification[name] = hashlib.sha256(payload).hexdigest()
+
 target_modules = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 recipe = {
     "method": "lora-sft", "epochs": a.epochs, "lr": a.lr,
@@ -90,6 +98,7 @@ provenance = {
     },
     "base_config_sha256": hashlib.sha256((Path(a.base) / "config.json").read_bytes()).hexdigest(),
     "tokenization": stats,
+    "qualification_artifacts": qualification,
     "packages": {package: version(package) for package in ("torch", "transformers", "peft", "accelerate")},
 }
 
