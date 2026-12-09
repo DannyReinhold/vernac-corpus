@@ -1,0 +1,27 @@
+ev-acc-001 fail daemon check failed
+ev-acc-002 fail daemon check failed
+ev-acc-003 pass 
+ev-acc-004 fail daemon check failed
+ev-acc-005 pass 
+ev-acc-006 pass 
+ev-acc-007 pass 
+ev-acc-008 pass 
+ev-acc-009 fail daemon check failed
+ev-acc-010 pass 
+ev-acc-011 fail daemon test failed
+ev-acc-012 fail daemon check failed
+ev-acc-013 pass 
+ev-acc-014 fail daemon check failed
+ev-acc-015 pass 
+ev-acc-016 fail daemon check failed
+ev-acc-017 fail daemon check failed
+ev-acc-018 fail daemon check failed
+ev-acc-019 fail daemon check failed
+ev-acc-020 fail daemon check failed
+ev-acc-021 fail daemon check failed
+ev-acc-022 fail daemon check failed
+ev-acc-023 fail daemon check failed
+ev-acc-024 fail daemon check failed
+ev-acc-025 fail daemon check failed
+{"config": "qwen4-ft6-short-repair1", "tickets": 25, "passed": 8, "failed": 17, "repair_turns": 1, "first_passed": 8, "infrastructure_errors": 0}
+DONE_FT6
