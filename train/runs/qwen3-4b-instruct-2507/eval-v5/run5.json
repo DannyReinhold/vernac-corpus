@@ -1,0 +1,46 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "method": "LoRA r=16 alpha=32 lr=1e-4, 2 epochs, bf16, seq 8192, microbatch 1 / grad-accum 4",
+  "corpus_revision": "03645cc810dc7d8bb8c6f3df2ace7743387a61fe",
+  "corpus_manifest": "2.47.0-v4-gap-closure",
+  "dataset": {
+    "train_samples": 1213,
+    "dev_samples": 58,
+    "supervised_tokens": 379916,
+    "longest_seq": 5262
+  },
+  "steps": 608,
+  "train_runtime_s": 860.2,
+  "train_loss": 0.1133,
+  "eval_loss": {
+    "epoch1": 0.1249,
+    "epoch2": 0.1102
+  },
+  "adapter_sha256": "e832de4e1daee204e611a82acbdb3c28760bf57c776ec971f6dcc62c2037749f",
+  "hardware": {
+    "gpu": "NVIDIA L40S 48GB (pod bc7ct17vry94ym, reused v4 pod)",
+    "price_usd_per_h": 1.09,
+    "session_usd_approx": 1.4
+  },
+  "eval": {
+    "cold": {
+      "passed": 22,
+      "tickets": 50,
+      "implementation": "16/40",
+      "repair": "5/5",
+      "verification": "4/5",
+      "infrastructure_errors": 0,
+      "flags": "--grounded-verification"
+    },
+    "warm": {
+      "passed": 25,
+      "tickets": 50,
+      "first_attempt_passed": 22,
+      "repair_conversions": 3,
+      "unchanged_repair_attempts": 11,
+      "infrastructure_errors": 0,
+      "flags": "--warm --repair-turns 1 --grounded-verification"
+    }
+  },
+  "date": "2026-12-09"
+}
