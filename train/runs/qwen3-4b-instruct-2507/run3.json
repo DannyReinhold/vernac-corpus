@@ -1,0 +1,103 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_slug": "qwen3-4b-instruct-2507",
+  "task_kind": "experiment-small-model-v3-warm-daemon",
+  "corpus_revision": "5e34add45735de26efe574e0f433c3fc77420e04",
+  "started_at": "2026-12-09T09:21:55Z",
+  "finished_at": "2026-12-09T10:47:30Z",
+  "compute": {
+    "provider": "RunPod",
+    "pod_id": "fltis0najuifd5",
+    "pod_name": "vc-sft-a40-4b-v3",
+    "gpu": "NVIDIA A40 48GB",
+    "gpu_count": 1,
+    "cloud": "SECURE",
+    "data_center": "EU-SE-1",
+    "rate_usd_per_hour": 0.59,
+    "cost_cap_usd": 40,
+    "train_runtime_seconds": 1141,
+    "train_cost_usd_approx": 0.19,
+    "session_cost_usd_approx": 0.9,
+    "note": "cheapest viable GPU (A40 48GB) instead of A100; training ~2.7 s/it, LoRA merged on GPU (~1 min vs ~30 min CPU)"
+  },
+  "data": {
+    "pipeline": "gen5 (validate -> gate -> export -> convert -> bare parity -> assemble_gen5 -> pretokenize)",
+    "train_samples": 815,
+    "dev_samples": 58,
+    "supervised_tokens_train": 287680,
+    "supervised_tokens_dev": 18818,
+    "mix_groups": {
+      "one-shot-eval-protocol-bare": 474,
+      "one-shot-verdict-protocol-bare": 104,
+      "worker-multiturn": 52,
+      "worker-harness-completion": 39,
+      "workflow-implementation": 3,
+      "workflow-implementation-bare": 5,
+      "diagnostic-recovery": 88,
+      "grounded-verification": 50
+    },
+    "corpus_additions_since_v2": "30 verified first-draft implementation tasks; aggregate identity collision recovery drills; Gen-6 cold-run fault pattern recovery drills; grounded-verification group"
+  },
+  "training": {
+    "method": "LoRA SFT",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "epochs": 2,
+    "lr": 0.0001,
+    "scheduler": "cosine",
+    "warmup_steps": 8,
+    "micro_bs": 1,
+    "grad_accum": 4,
+    "max_len": 8192,
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "seed": 42,
+    "steps": 408
+  },
+  "results": {
+    "train_loss_final": 0.1598,
+    "eval_loss_epoch1": 0.1322,
+    "eval_loss_epoch2": 0.1115,
+    "loss_start": 1.173,
+    "loss_end_last5_avg": 0.06
+  },
+  "eval": {
+    "cold": {
+      "config": "ft-short",
+      "tickets": 50,
+      "passed": 22,
+      "failed": 28,
+      "first_passed": 22,
+      "infrastructure_errors": 0
+    },
+    "warm": {
+      "config": "ft-short, persistent ScenarioCli MCP session per implementation/repair ticket, --repair-turns 1",
+      "tickets": 50,
+      "passed": 22,
+      "failed": 28,
+      "first_passed": 20,
+      "repair_conversions": [
+        "ev-acc-010 aggregate-invariant",
+        "ev-acc-032 port-adapter"
+      ],
+      "repair_breakages": 0,
+      "infrastructure_errors": 0
+    },
+    "baselines": {
+      "v1": "16/50 (corpus pre-hard-skills)",
+      "v2": "23/50 (corpus 54a5c0b5)"
+    }
+  },
+  "notes": "v3 on corpus main 5e34add4. Cold run with --grounded-verification (single attempt, comparable to v1/v2); warm run with --warm --repair-turns 1 --grounded-verification per docs/round5.md. Grading through the real Vernac 1.0.0 ScenarioCli daemon on prod02 (docker check/test).",
+  "status": "done"
+}
