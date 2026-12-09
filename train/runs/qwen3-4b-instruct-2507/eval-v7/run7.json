@@ -1,0 +1,48 @@
+{
+  "run": "qwen3-4b-v7",
+  "model_base": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "corpus_revision": "da1e0051",
+  "mix_profile": "focused",
+  "adapter_sha256": "4f1e3f473dd44b64ba825f769f434cb1e6b7da3aeaf2276414ff487684d59501",
+  "archive_receipt": {
+    "schema": 1,
+    "label": "qwen3-4b-v7",
+    "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "verified_utc": "2026-12-09T14:50:31.057257+00:00",
+    "adapter_sha256": "4f1e3f473dd44b64ba825f769f434cb1e6b7da3aeaf2276414ff487684d59501",
+    "files": {
+      "training-provenance.json": "c3bf21de3a79fa4abbf3d184f8202af60b7c996f2298c39076ab0450141038c8",
+      "final_adapter/README.md": "b109bb6c9a09bd0c32bf6867d756b95867bd77a8a599542dc97fca52b6d9d9e3",
+      "final_adapter/adapter_config.json": "74a6bbcfad4b02eaaff1440d443c5706f4c6d5e6f19c2508956ad63e92fe0aab",
+      "final_adapter/adapter_model.safetensors": "4f1e3f473dd44b64ba825f769f434cb1e6b7da3aeaf2276414ff487684d59501",
+      "final_adapter/chat_template.jinja": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "final_adapter/tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "final_adapter/tokenizer_config.json": "3d1614cb194c7710b666fb6ba7b4a8fecff340889ff8db4bf6592ca249fa299f",
+      "mix.json": "c2b6bd62dd5f550fb4428186a71b427993b98302964722ad0614fa8d17a67f20",
+      "tokenization.json": "db3a66928b65d9de53301f38d9f89f4ad93cd43a9d23107244fd0278d7c9a6c4",
+      "mix-audit.json": "13765a1f221adfe33e28a9393cd7148911cfdf948ccda89e0b441d1e8b7e3089",
+      "split-qualification.json": "10b811be14dc5a5b5bbc36ba87b7d2ac7c1518f44b05d70f512ef80bc51ff093"
+    }
+  },
+  "eval": {
+    "cold": {
+      "tickets": 50,
+      "passed": 3,
+      "impl": "0/40",
+      "repair": "0/5",
+      "verdict": "3/5",
+      "grounded_labels": "4/5",
+      "infra_errors": 0
+    }
+  },
+  "probes": {
+    "status": "aborted_partial",
+    "levels_evaluated": 5,
+    "levels_total": 9,
+    "all_failed": true
+  },
+  "status": "aborted_by_owner",
+  "abort_reason": "massive regression vs v6 (3/50 vs 25/50); focused mix rejected",
+  "notes": "GPU pod RTX PRO 6000 Blackwell; serving deviations documented in issues.md (vllm 0.11.0, max-model-len 20480); serving exonerated via transformers replay"
+}

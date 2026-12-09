@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "comparison": {
+    "chat_splits": {
+      "train": "d56d55ce93c20f192e5a9938558593fe1065362239a25b1b6aa0d37d4e10d77c",
+      "dev": "1e0084236f92d65909490c49d7120dd56a29840ce4e2cebca98c5f1d78075e7e"
+    },
+    "recipe": {
+      "method": "lora-sft",
+      "epochs": 2.0,
+      "lr": 0.0001,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "micro_batch": 1,
+      "grad_accum": 4,
+      "max_len": 8192,
+      "precision": "bf16",
+      "attention": "sdpa",
+      "seed": 42,
+      "scheduler": "cosine",
+      "warmup_steps": 8,
+      "gradient_checkpointing": "non-reentrant",
+      "checkpoint_selection": "lowest epoch dev loss",
+      "world_size": 1
+    },
+    "trainer_sha256": "2fadcc8b23549a6253db8d6c5d4c9b840c9da6d421dfb85e662b3017939a9c5f",
+    "renderer_sha256": "97d67c6228f81374a1b79c1ab3f43fffbbdb6deccda27d1629bc80989fba19ad"
+  },
+  "base_config_sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+  "tokenization": {
+    "tokenizer_sha256": "2da05d7a42279e86592d8fb8a716ba77d034e80328316d4a9bfabdc8566bbe39",
+    "train": {
+      "samples": 1199,
+      "longest": 5262,
+      "supervised_tokens": 374722,
+      "sha256": "10cea8d56be600857598e21ebfebeb63d4b6cf563fb0de43f2b19aa56041ed6a"
+    },
+    "dev": {
+      "samples": 48,
+      "longest": 1587,
+      "supervised_tokens": 14961,
+      "sha256": "7407044d3f6916123a3b9e977e9dba06f496c7aed7b75c0d95c83e48154744c6"
+    }
+  },
+  "qualification_artifacts": {
+    "mix-audit.json": "13765a1f221adfe33e28a9393cd7148911cfdf948ccda89e0b441d1e8b7e3089",
+    "split-qualification.json": "10b811be14dc5a5b5bbc36ba87b7d2ac7c1518f44b05d70f512ef80bc51ff093"
+  },
+  "packages": {
+    "torch": "2.8.0.dev20250319+cu128",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0"
+  },
+  "result": {
+    "optimizer_steps": 600,
+    "best_checkpoint": "checkpoint-600",
+    "best_dev_loss": 0.13018947839736938,
+    "adapter_sha256": "4f1e3f473dd44b64ba825f769f434cb1e6b7da3aeaf2276414ff487684d59501"
+  }
+}

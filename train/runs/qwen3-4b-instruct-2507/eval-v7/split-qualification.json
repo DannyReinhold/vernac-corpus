@@ -1,0 +1,74 @@
+{
+  "quarantined_dev_ids": [
+    "exercise-gen4-authorization-04-observed-repair",
+    "exercise-gen4-authorization-04-repair",
+    "exercise-gen4-authorization-08-observed-repair",
+    "exercise-gen4-collection-04-repair",
+    "exercise-gen4-event-04-observed-repair",
+    "exercise-gen4-event-04-repair",
+    "exercise-gen4-event-08-observed-repair",
+    "exercise-gen4-query-04-observed-repair",
+    "exercise-gen4-query-04-repair",
+    "exercise-gen4-query-08-observed-repair"
+  ],
+  "mix_profile": "focused",
+  "deduplicated_targets": [
+    {
+      "removed": "exercise-bench-entity-1-0-repair",
+      "retained": "exercise-bench-entity-1-0-repair-feedback"
+    },
+    {
+      "removed": "exercise-bench-entity-1-1-repair",
+      "retained": "exercise-bench-entity-1-1-repair-feedback"
+    },
+    {
+      "removed": "exercise-bench-service-2-0-repair",
+      "retained": "exercise-bench-service-2-0-repair-feedback"
+    },
+    {
+      "removed": "exercise-bench-service-2-1-repair",
+      "retained": "exercise-bench-service-2-1-repair-feedback"
+    },
+    {
+      "removed": "exercise-bench-rest-1-0-repair",
+      "retained": "exercise-bench-rest-1-0-repair-feedback"
+    },
+    {
+      "removed": "exercise-bench-rest-1-1-repair",
+      "retained": "exercise-bench-rest-1-1-repair-feedback"
+    },
+    {
+      "removed": "exercise-bench-v4-service-samplecredits-collection",
+      "retained": "exercise-bench-v4-service-samplecredits-collection-feedback"
+    },
+    {
+      "removed": "exercise-bench-v4-service-dispatchpoints-binding",
+      "retained": "exercise-bench-v4-service-dispatchpoints-binding-feedback"
+    },
+    {
+      "removed": "exercise-bench-v4-service-dryingcapacity-collection",
+      "retained": "exercise-bench-v4-service-dryingcapacity-collection-feedback"
+    },
+    {
+      "removed": "exercise-bench-v4-service-opticssurcharge-binding",
+      "retained": "exercise-bench-v4-service-opticssurcharge-binding-feedback"
+    },
+    {
+      "removed": "exercise-bench-v4-service-loomweights-collection",
+      "retained": "exercise-bench-v4-service-loomweights-collection-feedback"
+    },
+    {
+      "removed": "exercise-bench-v4-service-gradedloads-binding",
+      "retained": "exercise-bench-v4-service-gradedloads-binding-feedback"
+    },
+    {
+      "removed": "exercise-bench-v4-service-bulkpowder-collection",
+      "retained": "exercise-bench-v4-service-bulkpowder-collection-feedback"
+    },
+    {
+      "removed": "exercise-bench-v4-service-strandpacking-binding",
+      "retained": "exercise-bench-v4-service-strandpacking-binding-feedback"
+    }
+  ],
+  "reason": "train lineage or namespace-normalized exact solution shape overlaps dev"
+}

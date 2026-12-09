@@ -1,0 +1,33 @@
+Vernac 4B fine-tuning - Lauf v7 (focused mix) - ABGEBROCHEN
+==============================================================
+
+Experiment: TRAIN_MIX_PROFILE=focused auf Corpus-Revision da1e0051,
+sonst identisch zu v6 (LoRA r16 a32 lr1e-4, 2 Epochen, bf16,
+max-len 8192, mb1/ga4, seed 42, cosine, warmup 8).
+Base: Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f17c01a7cc42f958dc650907174af0554
+GPU: RTX PRO 6000 Blackwell 96GB (Community), 600 Steps, 567.7s,
+train_loss 0.1176, dev loss 0.1762 -> 0.1302, best checkpoint-600.
+Adapter sha256: 4f1e3f473dd44b64ba825f769f434cb1e6b7da3aeaf2276414ff487684d59501
+Datenvorbereitung: 1199 train / 48 dev, 374.722 supervised train tokens,
+beide Retention-Audits gruen (mix-audit.json, split-qualification.json).
+
+Ergebnis Cold-Eval (50 SHORT-Tickets, identisch zu v6):
+  PASSED 3/50   (v6: 25/50)
+  impl 0/40     (v6: 17/40)
+  repair 0/5    (v6: 5/5)
+  verdict 3/5   (046-048 pass; 049/050 false-valid)
+  grounded labels 4/5 (050 truncated, finish_reason length)
+  infra errors 0
+Fehlerbild: systematische doppelte ')', fehlendes vernac-Schluesselwort,
+fehlende Semikolons, JSON-Parse-Fehler. Serving entlastet: direkte
+transformers-Generierung auf dem Pod (replay7.py, ev-acc-007) reproduziert
+identische Fehler -> echte Modellregression durch den focused Mix.
+
+Lern-Probes: abgebrochen nach 5 von 9 Case-Levels (Danny-Entscheid),
+alle 5 ausgewerteten Levels failed (entity: bounded/scaffold/free;
+rest: bounded/scaffold). probes-v7.jsonl ist ein Partial-Capture.
+
+Entscheidung: Lauf v7 durch Danny abgebrochen. Focused-Mix (harte
+Skills bei reduzierter Format-Vielfalt) degradiert die Syntaxfaehigkeit
+massiv; v6 (qualified Mix) bleibt Referenz-Adapter (sha f39df5fe...).
+Alle Infra-/Serving-/Modellprobleme dokumentiert in issues.md.
