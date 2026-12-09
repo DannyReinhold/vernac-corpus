@@ -1,0 +1,16 @@
+{
+  "generation": "gen6 (SFT round 6)",
+  "date": "2026-12-08",
+  "base_model": "Qwen4-35B-A3B (tmpfs-staged on H200, SECURE, EU-FR-1)",
+  "pod": "o92cmw2s6fu9lf (vc-sft-h200-gen6)",
+  "corpus": "vernac-corpus HEAD 54a5c0b5f424205d48574e77f54b30826c9e1714, manifest 2.40.0-grounded-closure",
+  "samples": {"train": 708, "dev": 58},
+  "training": {"steps": 354, "epochs": 2, "lora_r": 16, "lora_alpha": 32, "lr": 1e-4, "max_len": 8192, "train_runtime_s": 2497, "train_loss": 0.1891},
+  "eval_loss": {"epoch1": 0.1720, "epoch2": 0.1405},
+  "final_adapter_sha256": "3ec97f81127c1896fab2a4a66f84ffdbf29ec37cc18f983eaacad868c37c05a4",
+  "adapter_path": "/workspace/vc-sft/run7/final_adapter",
+  "adapter_backup_ft5": "/workspace/vc-sft/run/final_adapter-v5-sft5",
+  "mix_sha256": "88e7e91649b3c4883f5c7c2140ec74ba2a3a131ebc46b437fa0c28daf2326938",
+  "tokenization_sha256": "90dab0b638ebceddf44b15915881265bb00b531a053c6aee15a3014337c8076b",
+  "boot_fixes": ["pip install -U triton (3.9.0; image ships broken 3.3.0)", "pip install peft trl", "HF_HOME=/root/hfhome export for offline kernel cache"]
+}
