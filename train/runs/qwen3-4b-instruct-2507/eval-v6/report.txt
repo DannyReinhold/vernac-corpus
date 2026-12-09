@@ -1,0 +1,16 @@
+qwen3-4b-instruct-2507 LoRA-FT eval v6 (corpus 9474547e, 2026-12-09)
+
+COLD 25/50 (single attempt, v5 cold protocol)   infra 0
+  Implementation  17/40   (v5: 13/40)
+  Repair           5/5    (full sweep)
+  Blind verdict    3/5    (046/047/048; 049/050 false-valid)
+  Grounded verdict label 5/5 (049/050 diagnosed correctly with daemon evidence)
+
+Gains vs v5 cold: 012, 018, 029, 030, 037, 039
+Losses vs v5 cold: 028, 031, 050
+
+Audit (pre-training, native Qwen3 tokenizer): train 1213 / dev 48,
+retention violations 0, lineage overlap 0, exact shape overlap 0,
+10 dev records quarantined.
+Training: same recipe as v5; checkpoint by qualified dev split
+(eval_loss 0.1572 -> 0.1368, epoch 2 selected), train_loss 0.1134.
