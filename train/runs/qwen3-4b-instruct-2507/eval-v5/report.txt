@@ -1,0 +1,19 @@
+qwen3-4b-instruct-2507 LoRA-FT eval v5 (corpus 03645cc8, 2026-12-09)
+
+COLD 22/50   impl 13/40  repair 5/5  verification 4/5  infra 0
+WARM 25/50   first 22     repair conversions 3 (026,031,038)  unchanged 11  infra 0  -> NEW BEST
+
+Per-skill cold/warm:
+vo-bounds             7/7  7/7
+enum-lifecycle        6/8  7/8
+aggregate-invariant   2/6  1/6
+repository-queries    4/4  4/4
+recorded-events       0/4  0/4
+entity-collections    1/5  0/5
+service-computation   1/4  2/4
+port-adapter          1/4  2/4
+rest-errors           0/4  0/4
+permissions-roles     0/4  2/4
+
+Cold->warm: up 007,026,029,037,038 | down 048,050
+Training: 608 steps, train_loss 0.1133, eval_loss 0.1249 -> 0.1102
