@@ -1,5 +1,5 @@
 {
-  "version": "2.41.0-native-expressions",
+  "version": "2.42.0-cold-recovery",
   "generated": "2026-12-09",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -246,7 +246,8 @@
     "gen6": "42 BARE implementation tasks, 21 structural shapes across the seven hard-skill families, 112 passing Vernac scenarios and 88 runtime checks.",
     "paired_recovery": "Fourteen independently replayed compiler failures and restorations, twenty-eight verdict targets and fourteen feedback conversations across the seven hard-skill families. Identical sample IDs and chat data verified with native Qwen3 and Qwen4 templates.",
     "closure": "Eight additional red/green minimal repairs, eight matching diagnostic dialogues and 28 grounded verification targets. Four executed behavioral test mutation checks.",
-    "native_expressions": "Five SHORT implementation drills with 19 passing Vernac 1.0.0 scenarios, including arithmetic in validation and native state updates."
+    "native_expressions": "Five SHORT implementation drills with 19 passing Vernac 1.0.0 scenarios, including arithmetic in validation and native state updates.",
+    "cold_recovery": "Twelve minimal repairs with real diagnostics or failed scenarios and replayed green outcomes, twelve feedback targets, and nine balanced verdict pairs rendered blind and with evidence. Generated adapter and service fixtures rechecked."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -270,12 +271,12 @@
       "change": 57
     },
     "exercises": {
-      "exported": 700,
+      "exported": 730,
       "blocked": 68,
       "by_kind": {
         "workflow-implementation-bare": 5,
-        "one-shot-eval-protocol-bare": 459,
-        "one-shot-verdict-protocol-bare": 96,
+        "one-shot-eval-protocol-bare": 471,
+        "one-shot-verdict-protocol-bare": 114,
         "not_applicable-decision-drill": 71,
         "classic-exercise": 57,
         "workflow-implementation": 3,
@@ -329,6 +330,31 @@
     "dev": {
       "samples": 58,
       "sha256": "b745edbe14425a7b874a4b7b2c2bbe6c7884de17dc751b233999b007b8e9d7a3"
+    }
+  },
+  "cold_recovery_training_mix": {
+    "train": {
+      "samples": 773,
+      "sha256": "a65f19a7bca4e5fbd27091acc91fc8a9a001049db7e5235454dc409e01de0113",
+      "groups": {
+        "one-shot-eval-protocol-bare": 442,
+        "one-shot-verdict-protocol-bare": 100,
+        "worker-multiturn": 52,
+        "worker-harness-completion": 39,
+        "workflow-implementation": 3,
+        "workflow-implementation-bare": 5,
+        "diagnostic-recovery": 86,
+        "grounded-verification": 46
+      }
+    },
+    "dev": {
+      "samples": 58,
+      "sha256": "b745edbe14425a7b874a4b7b2c2bbe6c7884de17dc751b233999b007b8e9d7a3",
+      "groups": {
+        "one-shot-eval-protocol-bare": 29,
+        "one-shot-verdict-protocol-bare": 14,
+        "diagnostic-recovery": 15
+      }
     }
   }
 }

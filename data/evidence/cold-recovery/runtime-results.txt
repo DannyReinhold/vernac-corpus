@@ -1,0 +1,36 @@
+PASS: exercise-gen6-port-0-0.configuration-through-use-case
+MODEL: exercise-gen6-port-0-0 80e906e3b9a68ffc7334be5f18b9616a711470793c9143eef68fa59ebffd7797
+PASS: exercise-gen6-port-0-1.configuration-through-use-case
+MODEL: exercise-gen6-port-0-1 9467b59d3199e7455f3a6aa0795c97e62a51f9bd7cdd83154a8c4d6d8e4b0111
+PASS: exercise-gen6-port-1-0.configuration-through-use-case
+PASS: exercise-gen6-port-1-0.offset-boundary--1000
+PASS: exercise-gen6-port-1-0.offset-boundary--998
+MODEL: exercise-gen6-port-1-0 85e26d1117789610cc0f2b2561eb181bbe07f18358a6a9c1b52657d8b7c7933c
+PASS: exercise-gen6-port-1-1.configuration-through-use-case
+PASS: exercise-gen6-port-1-1.offset-boundary--1000
+PASS: exercise-gen6-port-1-1.offset-boundary--998
+MODEL: exercise-gen6-port-1-1 62f6f02e8871720c82a408739da1b693c29f20d41848a6831d505c23ec11d6b7
+PASS: exercise-gen6-port-2-0.configuration-through-use-case
+PASS: exercise-gen6-port-2-0.native-second-port
+MODEL: exercise-gen6-port-2-0 29e530dc2a34d13d111c5ab78befe606b81b338ff490d639944d44738b5896fc
+PASS: exercise-gen6-port-2-1.configuration-through-use-case
+PASS: exercise-gen6-port-2-1.native-second-port
+MODEL: exercise-gen6-port-2-1 bca17e47c87da05d7f225afc542a6fe1bb5338637dd0a1455ecba4770dca98c4
+PASS: exercise-gen6-service-0-0.load-mutate-save
+PASS: exercise-gen6-service-0-0.service-result
+MODEL: exercise-gen6-service-0-0 033b3dcd3d06ae9afb9a293827181529ce10ece7e63e2bdc0076dca95a3649fb
+PASS: exercise-gen6-service-0-1.load-mutate-save
+PASS: exercise-gen6-service-0-1.service-result
+MODEL: exercise-gen6-service-0-1 c6bcd74838dc684b0532d089c284a0b1b2a10d223a3370ec3cc4153b2e942b90
+PASS: exercise-gen6-service-1-0.load-mutate-save
+PASS: exercise-gen6-service-1-0.service-result
+MODEL: exercise-gen6-service-1-0 5762743f18615bf51c00f9624bdfc1bad8372d0c40727062aca10e2567387c8d
+PASS: exercise-gen6-service-1-1.load-mutate-save
+PASS: exercise-gen6-service-1-1.service-result
+MODEL: exercise-gen6-service-1-1 36ca7f6da3ad5433fefcde25511d117c13ffcc2d5908181ea0c82ff3e58d724b
+PASS: exercise-gen6-service-2-0.load-mutate-save
+PASS: exercise-gen6-service-2-0.service-result
+MODEL: exercise-gen6-service-2-0 530d05472960aa46d999cb2dd9e72b874d822ec0a6110963a3fe74dfa2c04bd1
+PASS: exercise-gen6-service-2-1.load-mutate-save
+PASS: exercise-gen6-service-2-1.service-result
+MODEL: exercise-gen6-service-2-1 8b604b6a2193fcf2d25507f361d390095545d27c2f1362dfbb7297abefdc52d3

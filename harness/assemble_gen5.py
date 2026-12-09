@@ -52,9 +52,10 @@ def recovery_samples():
 
 def benchmark_recovery_samples():
     folder = ROOT / "data/train"
-    paths = [*folder.glob("exercises-gen6-*-bare.jsonl"), folder / "exercises-gen4-composition-bare.jsonl"]
+    paths = [*folder.glob("exercises-gen6-*-bare.jsonl"), folder / "exercises-gen4-composition-bare.jsonl",
+             folder / "exercises-langcover-native-expressions.jsonl"]
     sources = {r["id"]: r for path in paths for r in load_jsonl(path)}
-    repairs = [row for name in ("repair", "extra-repair")
+    repairs = [row for name in ("repair", "extra-repair", "cold-repair")
                for row in load_jsonl(folder / f"exercises-benchmark-{name}-bare.jsonl")]
     for row in repairs:
         source = sources[row["implementation_id"]]
@@ -62,6 +63,7 @@ def benchmark_recovery_samples():
         yield {
             "id": row["id"] + "-feedback",
             "group": "diagnostic-recovery",
+            "parent": source["id"],
             "messages": [
                 {"role": "system", "content": source["context"]["system"]},
                 {"role": "user", "content": source["context"]["user"]},
@@ -78,8 +80,10 @@ def benchmark_recovery_samples():
 
 
 def grounded_samples():
-    path = ROOT / "data/train/exercises-benchmark-verdict-bare.jsonl"
-    for row in load_jsonl(path):
+    folder = ROOT / "data/train"
+    rows = [row for name in ("verdict", "cold-verdict")
+            for row in load_jsonl(folder / f"exercises-benchmark-{name}-bare.jsonl")]
+    for row in rows:
         evidence = row["real_verification"]
         valid = evidence["check"]["valid"]
         observed = observations(0 if valid else 1, json.dumps(evidence["check"]),

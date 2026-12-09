@@ -88,6 +88,18 @@ class PracticeChecks extends RuntimeChecks {
         int expected = shape == 0 ? (base * 3 + 2) : shape == 1 ? -999 : base + 2;
         var reading = read.getMethod("execute").invoke(caller);
         require(reading.equals(value(ns, "Reading", int.class, expected)), id + ".configuration-through-use-case");
+        if (shape == 1) {
+            for (int target : new int[]{-1000, -998}) {
+                var boundary = new MockEnvironment().withProperty(ns + ".offset", String.valueOf(target - base));
+                var boundarySensor = adapter.getConstructor(Clock.class, Environment.class)
+                        .newInstance(Clock.systemUTC(), boundary);
+                var boundaryCaller = read.getConstructor(ObjectProvider.class, domain(ns, "ReadingProbe"))
+                        .newInstance(HANDLERS, boundarySensor);
+                var actual = read.getMethod("execute").invoke(boundaryCaller);
+                require(actual.equals(value(ns, "Reading", int.class, Math.max(-999, target))),
+                        id + ".offset-boundary-" + target);
+            }
+        }
         if (shape == 2) {
             var review = useCase(ns, "ReviewReading");
             var identity = Class.forName(ns + ".adapter.outbound.IdentityReview").getConstructor().newInstance();
