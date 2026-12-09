@@ -7,12 +7,16 @@ scenario that violated its own model's limit. The replay applies these
 fault families to existing, independent training workspaces. It reads no
 acceptance-ticket solutions or captures.
 
+The warm probe added two independent examples of an explicit aggregate
+`id` colliding with Vernac's generated identity. The corrected answers
+preserve the bracket-declared identity and all lifecycle or event scenarios.
+
 Each repair has a saved candidate and a one-file answer. Three candidates
 pass the model check but fail one scenario because the test input violates
-the task's limit. Only the scenario file is repaired. The other nine
+the task's limit. Only the scenario file is repaired. The other eleven
 candidates carry actual compiler diagnostics. The training assembly also
-renders all twelve as feedback conversations. Only the final patch is a
-training target. The nine compiler failures each have a matched green
+renders all fourteen as feedback conversations. Only the final patch is a
+training target. The eleven compiler failures each have a matched green
 workspace, with blind and evidence-assisted verdict targets.
 
 The adapter and service fixtures were rechecked against generated Java.

@@ -1,5 +1,5 @@
 {
-  "version": "2.42.0-cold-recovery",
+  "version": "2.43.0-aggregate-identity-recovery",
   "generated": "2026-12-09",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -247,7 +247,8 @@
     "paired_recovery": "Fourteen independently replayed compiler failures and restorations, twenty-eight verdict targets and fourteen feedback conversations across the seven hard-skill families. Identical sample IDs and chat data verified with native Qwen3 and Qwen4 templates.",
     "closure": "Eight additional red/green minimal repairs, eight matching diagnostic dialogues and 28 grounded verification targets. Four executed behavioral test mutation checks.",
     "native_expressions": "Five SHORT implementation drills with 19 passing Vernac 1.0.0 scenarios, including arithmetic in validation and native state updates.",
-    "cold_recovery": "Twelve minimal repairs with real diagnostics or failed scenarios and replayed green outcomes, twelve feedback targets, and nine balanced verdict pairs rendered blind and with evidence. Generated adapter and service fixtures rechecked."
+    "cold_recovery": "Twelve minimal repairs with real diagnostics or failed scenarios and replayed green outcomes, twelve feedback targets, and nine balanced verdict pairs rendered blind and with evidence. Generated adapter and service fixtures rechecked.",
+    "aggregate_identity_recovery": "Two explicit aggregate id collisions reproduce the generated API diagnostic. Both one-file repairs preserve their original suites, with eight passing scenarios. Also rendered as feedback and blind and grounded verdict pairs."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -271,12 +272,12 @@
       "change": 57
     },
     "exercises": {
-      "exported": 730,
+      "exported": 736,
       "blocked": 68,
       "by_kind": {
         "workflow-implementation-bare": 5,
-        "one-shot-eval-protocol-bare": 471,
-        "one-shot-verdict-protocol-bare": 114,
+        "one-shot-eval-protocol-bare": 473,
+        "one-shot-verdict-protocol-bare": 118,
         "not_applicable-decision-drill": 71,
         "classic-exercise": 57,
         "workflow-implementation": 3,
@@ -345,6 +346,31 @@
         "workflow-implementation-bare": 5,
         "diagnostic-recovery": 86,
         "grounded-verification": 46
+      }
+    },
+    "dev": {
+      "samples": 58,
+      "sha256": "b745edbe14425a7b874a4b7b2c2bbe6c7884de17dc751b233999b007b8e9d7a3",
+      "groups": {
+        "one-shot-eval-protocol-bare": 29,
+        "one-shot-verdict-protocol-bare": 14,
+        "diagnostic-recovery": 15
+      }
+    }
+  },
+  "aggregate_identity_training_mix": {
+    "train": {
+      "samples": 785,
+      "sha256": "8a10767534995b48e404e09f2a3f233302e1aa59b00ba98bd06b376db65c0623",
+      "groups": {
+        "one-shot-eval-protocol-bare": 444,
+        "one-shot-verdict-protocol-bare": 104,
+        "worker-multiturn": 52,
+        "worker-harness-completion": 39,
+        "workflow-implementation": 3,
+        "workflow-implementation-bare": 5,
+        "diagnostic-recovery": 88,
+        "grounded-verification": 50
       }
     },
     "dev": {
