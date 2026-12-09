@@ -1,5 +1,5 @@
 {
-  "version": "2.43.0-aggregate-identity-recovery",
+  "version": "2.44.0-implementation-first-drafts",
   "generated": "2026-12-09",
   "vernac_version": "1.0.0",
   "provenance": [
@@ -248,7 +248,8 @@
     "closure": "Eight additional red/green minimal repairs, eight matching diagnostic dialogues and 28 grounded verification targets. Four executed behavioral test mutation checks.",
     "native_expressions": "Five SHORT implementation drills with 19 passing Vernac 1.0.0 scenarios, including arithmetic in validation and native state updates.",
     "cold_recovery": "Twelve minimal repairs with real diagnostics or failed scenarios and replayed green outcomes, twelve feedback targets, and nine balanced verdict pairs rendered blind and with evidence. Generated adapter and service fixtures rechecked.",
-    "aggregate_identity_recovery": "Two explicit aggregate id collisions reproduce the generated API diagnostic. Both one-file repairs preserve their original suites, with eight passing scenarios. Also rendered as feedback and blind and grounded verdict pairs."
+    "aggregate_identity_recovery": "Two explicit aggregate id collisions reproduce the generated API diagnostic. Both one-file repairs preserve their original suites, with eight passing scenarios. Also rendered as feedback and blind and grounded verdict pairs.",
+    "implementation_first_drafts": "Thirty SHORT first-draft tasks across entity collections, services, events, authorization and REST errors, with 60 passing Vernac scenarios and 138 independent generated-code runtime assertions."
   },
   "sft_export": {
     "approved_runs": 27,
@@ -272,11 +273,11 @@
       "change": 57
     },
     "exercises": {
-      "exported": 736,
+      "exported": 766,
       "blocked": 68,
       "by_kind": {
         "workflow-implementation-bare": 5,
-        "one-shot-eval-protocol-bare": 473,
+        "one-shot-eval-protocol-bare": 503,
         "one-shot-verdict-protocol-bare": 118,
         "not_applicable-decision-drill": 71,
         "classic-exercise": 57,
@@ -364,6 +365,31 @@
       "sha256": "8a10767534995b48e404e09f2a3f233302e1aa59b00ba98bd06b376db65c0623",
       "groups": {
         "one-shot-eval-protocol-bare": 444,
+        "one-shot-verdict-protocol-bare": 104,
+        "worker-multiturn": 52,
+        "worker-harness-completion": 39,
+        "workflow-implementation": 3,
+        "workflow-implementation-bare": 5,
+        "diagnostic-recovery": 88,
+        "grounded-verification": 50
+      }
+    },
+    "dev": {
+      "samples": 58,
+      "sha256": "b745edbe14425a7b874a4b7b2c2bbe6c7884de17dc751b233999b007b8e9d7a3",
+      "groups": {
+        "one-shot-eval-protocol-bare": 29,
+        "one-shot-verdict-protocol-bare": 14,
+        "diagnostic-recovery": 15
+      }
+    }
+  },
+  "implementation_first_draft_mix": {
+    "train": {
+      "samples": 815,
+      "sha256": "2c85782f99494b70cf13c70e8c25e5779f80fc67bf52cc14d160f2b50e4bd7f0",
+      "groups": {
+        "one-shot-eval-protocol-bare": 474,
         "one-shot-verdict-protocol-bare": 104,
         "worker-multiturn": 52,
         "worker-harness-completion": 39,

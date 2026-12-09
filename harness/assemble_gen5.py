@@ -110,9 +110,14 @@ def main():
     args = parser.parse_args()
     samples = [s for group in GROUPS for s in load_jsonl(args.chat / f"{group}.jsonl")]
     implementation_ids = {row["id"] for row in samples if row["group"] == "one-shot-eval-protocol-bare"}
-    missing = GEN6_IMPLEMENTATIONS - implementation_ids
+    new_pack = {
+        row["id"]
+        for family in ("event", "service", "rest", "authorization", "entity")
+        for row in load_jsonl(ROOT / "data/train" / f"exercises-impl-{family}-bare.jsonl")
+    }
+    missing = (GEN6_IMPLEMENTATIONS | new_pack) - implementation_ids
     if missing:
-        parser.error("Gen 6 implementation coverage missing from export: " + ", ".join(sorted(missing)))
+        parser.error("Implementation coverage missing from export: " + ", ".join(sorted(missing)))
     samples.extend(recovery_samples())
     benchmark_rows = list(benchmark_recovery_samples())
     if not {row["id"].removesuffix("-feedback") for row in benchmark_rows} <= implementation_ids:

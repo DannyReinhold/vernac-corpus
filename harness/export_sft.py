@@ -248,11 +248,11 @@ def runtime_evidence_issues(record):
     lines = path.read_text().splitlines()
     passed = {line.removeprefix("PASS: ") for line in lines
               if line.startswith("PASS: ")}
-    if record.get("id", "").startswith("exercise-gen6-"):
+    if record.get("id", "").startswith(("exercise-gen6-", "exercise-impl-")):
         digests = (record["real_verification"].get("file_sha256") or {})
         models = [digest for name, digest in digests.items() if name.startswith("src/main/")]
         if len(models) != 1 or f'MODEL: {record["id"]} {models[0]}' not in lines:
-            return ["runtime evidence does not match the Gen 6 model hash"]
+            return ["runtime evidence does not match the implementation model hash"]
     if not named_checks or not set(named_checks) <= passed:
         return ["runtime verification missing named check results"]
     return []
@@ -307,8 +307,8 @@ def scoped_evidence_issues(record, files):
         return ["answer files differ from independently verified files"]
     scenario_ids = (record.get("expected") or {}).get("scenario_ids") or []
     outcomes = (evidence.get("test") or {}).get("outcomes") or {}
-    if record.get("id", "").startswith("exercise-gen6-") and not evidence.get("transcript"):
-        return ["Gen 6 implementation needs executed behavior evidence"]
+    if record.get("id", "").startswith(("exercise-gen6-", "exercise-impl-")) and not evidence.get("transcript"):
+        return ["implementation needs executed behavior evidence"]
     if scope == "model_and_scenarios" and evidence.get("transcript"):
         issues = runtime_evidence_issues(record)
         if issues:
@@ -364,7 +364,7 @@ def exercise_exportable(r):
                 files = answer.get("files")
                 if not isinstance(files, dict) or not files:
                     reasons.append("eval-protocol answer has no files object")
-                elif r.get("id", "").startswith(("exercise-lc-", "exercise-repair-", "exercise-gen4-", "exercise-gen5-", "exercise-gen6-", "exercise-bench-")):
+                elif r.get("id", "").startswith(("exercise-lc-", "exercise-repair-", "exercise-gen4-", "exercise-gen5-", "exercise-gen6-", "exercise-impl-", "exercise-bench-")):
                     reasons.extend(scoped_evidence_issues(r, files))
             elif tk == "one-shot-verdict-protocol":
                 if r.get("id", "").startswith(("exercise-gen4-", "exercise-bench-")):

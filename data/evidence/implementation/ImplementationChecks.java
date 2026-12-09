@@ -1,0 +1,289 @@
+import com.sun.net.httpserver.HttpServer;
+import java.lang.reflect.Proxy;
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.support.DefaultListableBeanFactory;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.vernac.runtime.DomainEvent;
+import org.vernac.runtime.EventId;
+import org.vernac.runtime.authorization.*;
+import org.vernac.runtime.events.EventHandler;
+import org.vernac.runtime.events.EventStorage;
+import org.vernac.runtime.http.HttpAdapterClient;
+import org.vernac.runtime.ports.*;
+import org.vernac.runtime.tenancy.*;
+
+class ImplementationChecks extends RuntimeChecks {
+    private static final ObjectProvider<EventHandler> EVENTS =
+            new DefaultListableBeanFactory().getBeanProvider(EventHandler.class);
+
+    static TransactionTemplate transaction(String name) {
+        return new TransactionTemplate(new DataSourceTransactionManager(
+                new DriverManagerDataSource("jdbc:h2:mem:" + name, "sa", "")));
+    }
+
+    static Object amount(String ns, String type, int units) throws Exception {
+        return value(ns, type, int.class, units);
+    }
+
+    static int units(Object value) throws Exception {
+        return (int) value.getClass().getMethod("units").invoke(value);
+    }
+
+    static Object placement(String ns, String label, int size) throws Exception {
+        var code = value(ns, "PlacementCode", String.class, label);
+        var quantity = amount(ns, "Quantity", size);
+        return domain(ns, "Placement").getMethod("create", code.getClass(), quantity.getClass())
+                .invoke(null, code, quantity);
+    }
+
+    static void collection(String id, String ns, String shape, int limit) throws Exception {
+        var plan = domain(ns, "Plan");
+        var placements = domain(ns, "Placements");
+        var used = domain(ns, "Used");
+        var instance = plan.getMethod("create", placements, used)
+                .invoke(null, placements.getMethod("empty").invoke(null), amount(ns, "Used", 0));
+        var place = plan.getMethod("place", domain(ns, "Placement"));
+        int entries = shape.equals("capacity") ? limit : 1;
+        int quantity = shape.equals("budget") ? limit : 2;
+        var first = placement(ns, "P0", quantity);
+        place.invoke(instance, first);
+        for (int i = 1; i < entries; i++) place.invoke(instance, placement(ns, "P" + i, quantity));
+        Object snapshot = plan.getMethod("placements").invoke(instance);
+        int before = units(plan.getMethod("used").invoke(instance));
+        require(before == entries * quantity, id + ".initial-total");
+        String expected = switch (shape) {
+            case "capacity" -> "PlanFull";
+            case "budget" -> "BudgetExceeded";
+            default -> "DuplicatePlacement";
+        };
+        var rejected = placement(ns, shape.equals("unique") ? (ns.endsWith(".toolstaging") ? "p0" : "P0") : "Extra", 1);
+        try {
+            PracticeChecks.invoke(() -> place.invoke(instance, rejected));
+            throw new AssertionError("Expected rejected placement");
+        } catch (IllegalStateException failure) {
+            require(expected.equals(failure.getMessage()), id + ".rejects-with-code");
+        }
+        var actual = plan.getMethod("placements").invoke(instance);
+        require(snapshot == actual && before == units(plan.getMethod("used").invoke(instance)),
+                id + ".rejection-preserves-state");
+        switch (shape) {
+            case "capacity" -> {
+                var key = first.getClass().getMethod("id").invoke(first);
+                plan.getMethod("remove", key.getClass()).invoke(instance, key);
+                var remaining = plan.getMethod("placements").invoke(instance);
+                require(placements.getMethod("size").invoke(remaining).equals(entries - 1)
+                        && units(plan.getMethod("used").invoke(instance)) == before - quantity,
+                        id + ".removes-by-id-and-updates-total");
+            }
+            case "budget" -> {
+                plan.getMethod("clear").invoke(instance);
+                require(placements.getMethod("size").invoke(plan.getMethod("placements").invoke(instance)).equals(0)
+                        && units(plan.getMethod("used").invoke(instance)) == 0, id + ".clear-resets-both");
+            }
+            default -> require(plan.getMethod("placementCount").invoke(instance).equals(1),
+                    id + ".entity-count-distinct-from-amount");
+        }
+    }
+
+    static void rating(String id, String ns, int expected) throws Exception {
+        var type = domain(ns, "Batch");
+        var bag = domain(ns, "Parcels");
+        var batch = type.getMethod("create", bag).invoke(null, bag.getMethod("empty").invoke(null));
+        var batchId = type.getMethod("id").invoke(batch);
+        var repo = domain(ns, "BatchRepository");
+        var rating = domain(ns, "BatchRating");
+        var service = useCase(ns, "RateBatch");
+        var operations = new ArrayList<String>();
+        var rate = service.getConstructor(ObjectProvider.class, repo, rating)
+                .newInstance(EVENTS, repository(repo, batch, operations), rating.getConstructor().newInstance());
+        var execute = service.getMethod("execute", batchId.getClass());
+        require(units(execute.invoke(rate, batchId)) == 0, id + ".empty-batch");
+        var parcel = domain(ns, "Parcel");
+        var create = parcel.getMethod("create", domain(ns, "Quantity"), domain(ns, "Weight"));
+        for (int[] inputs : new int[][]{{2, 5}, {5, 3}, {4, 1}}) {
+            var item = create.invoke(null, amount(ns, "Quantity", inputs[0]), amount(ns, "Weight", inputs[1]));
+            type.getMethod("append", parcel).invoke(batch, item);
+        }
+        require(units(execute.invoke(rate, batchId)) == expected, id + ".mixed-parcel-score");
+        require(operations.equals(List.of("byId", "byId")), id + ".loads-without-saving");
+    }
+
+    static void event(String id, String ns, boolean recorded, int start, List<Integer> emitted) throws Exception {
+        var beans = new DefaultListableBeanFactory();
+        var handlers = beans.getBeanProvider(EventHandler.class);
+        var eventType = domain(ns, "ReadingRegistered");
+        var storage = new ArrayList<Object>();
+        if (recorded) {
+            beans.registerSingleton("storage", new EventStorage() {
+                public String eventType() { return eventType.getName(); }
+                public String listenerId() { return "test-storage"; }
+                @SuppressWarnings("unchecked")
+                public Class<? extends DomainEvent> eventClass() { return (Class<? extends DomainEvent>) eventType; }
+                public void persist(DomainEvent event, List<String> listeners) { storage.add(event); }
+                public DomainEvent load(EventId key) { throw new UnsupportedOperationException(); }
+            });
+        }
+        var tracker = domain(ns, "Tracker");
+        var count = domain(ns, "ReadingCount");
+        var entity = tracker.getMethod("create", count).invoke(null, amount(ns, "ReadingCount", start));
+        var key = tracker.getMethod("id").invoke(entity);
+        var calls = new ArrayList<String>();
+        var delivered = new ArrayList<List<Object>>();
+        var journal = domain(ns, "ReadingJournal");
+        var sink = Proxy.newProxyInstance(journal.getClassLoader(), new Class<?>[]{journal},
+                (proxy, method, args) -> { delivered.add(List.of(args[0], args[1])); return null; });
+        var listener = Class.forName(ns + ".adapter.inbound.event.WriteReading");
+        beans.registerSingleton("listener", listener.getConstructor(ObjectProvider.class, journal).newInstance(handlers, sink));
+        var repo = domain(ns, "TrackerRepository");
+        var register = useCase(ns, "RegisterReading");
+        var handler = register.getConstructor(ObjectProvider.class, repo)
+                .newInstance(handlers, repository(repo, entity, calls));
+        var execute = register.getMethod("execute", key.getClass());
+        var tx = transaction("event");
+        for (int i = 1; i <= 3; i++)
+            require(units(tx.execute(status -> PracticeChecks.invoke(() -> execute.invoke(handler, key)))) == start + i,
+                    id + ".post-update-" + i);
+        require(calls.equals(List.of("byId", "save", "byId", "save", "byId", "save")), id + ".register-saves");
+        var expected = new ArrayList<List<Object>>();
+        for (int step : emitted) expected.add(List.of(key, amount(ns, "ReadingCount", start + step)));
+        require(delivered.equals(expected), id + ".listener-delivery-and-payload");
+        if (recorded) {
+            var payloads = new ArrayList<List<Object>>();
+            for (var item : storage)
+                payloads.add(List.of(eventType.getMethod("trackerId").invoke(item), eventType.getMethod("count").invoke(item)));
+            require(payloads.equals(expected), id + ".recorded-payload");
+        }
+    }
+
+    static void authorization(String id, String ns, String mode, boolean writes) throws Exception {
+        var work = domain(ns, "Work");
+        var phase = domain(ns, "WorkPhase");
+        var code = value(ns, "WorkCode", String.class, "D-4");
+        var item = work.getMethod("create", code.getClass(), phase)
+                .invoke(null, code, phase.getField("DRAFT").get(null));
+        var key = work.getMethod("id").invoke(item);
+        var resource = new AtomicReference<>(key);
+        var grants = new AtomicReference<>(List.<String>of());
+        var calls = new ArrayList<String>();
+        var guard = new AuthorizationGuard(() -> Optional.of(
+                new VerifiedActor("workshop", "probe", VerifiedActor.Kind.HUMAN)), request ->
+                request.resource().value().equals(resource.get()) && grants.get().stream().anyMatch(
+                    grant -> request.permission().qualifiedName().endsWith("." + grant))
+                    ? PermissionDecision.ALLOW : PermissionDecision.DENY);
+        var repo = domain(ns, "WorkRepository");
+        var useCase = useCase(ns, "HandleWork");
+        var handler = useCase.getConstructor(ObjectProvider.class, repo, AuthorizationGuard.class)
+                .newInstance(EVENTS, repository(repo, item, calls), guard);
+        var execute = useCase.getMethod("execute", key.getClass());
+        var tx = transaction("authorization");
+        try (var scope = TenantContext.openVerified(TenantId.of(UUID.randomUUID()))) {
+            PracticeChecks.deny(tx, () -> execute.invoke(handler, key), id + ".denies-no-grants");
+            if (mode.equals("all")) {
+                grants.set(List.of("READ"));
+                PracticeChecks.deny(tx, () -> execute.invoke(handler, key), id + ".denies-partial-all");
+            }
+            grants.set(switch (mode) {
+                case "all" -> List.of("READ", "RELEASE");
+                case "any" -> List.of("RELEASE");
+                default -> List.of("READ");
+            });
+            resource.set(key.getClass().getMethod("create").invoke(null));
+            PracticeChecks.deny(tx, () -> execute.invoke(handler, key), id + ".denies-wrong-resource");
+            require(calls.isEmpty(), id + ".denied-before-repository");
+            resource.set(key);
+            require(code.equals(tx.execute(status -> PracticeChecks.invoke(() -> execute.invoke(handler, key)))),
+                    id + ".returns-code-with-permission");
+            require(calls.equals(writes ? List.of("byId", "save") : List.of("byId"))
+                    && work.getMethod("phase").invoke(item).toString().equals(writes ? "RELEASED" : "DRAFT"),
+                    id + ".authorized-side-effects");
+        }
+    }
+
+    static void rest(String id, String ns, int rejected, String code, int error, String category, boolean local, boolean nested)
+            throws Exception {
+        var status = new AtomicInteger(200);
+        var json = new AtomicReference<>("{\"bin\":\"A-2\"}");
+        var requestPath = new AtomicReference<String>();
+        var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/stock/", exchange -> {
+            try (exchange) {
+                requestPath.set(exchange.getRequestURI().getPath());
+                var content = json.get().getBytes(StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().set("Content-Type", "application/json");
+                exchange.sendResponseHeaders(status.get(), content.length);
+                exchange.getResponseBody().write(content);
+            }
+        });
+        server.start();
+        try {
+            var adapter = Class.forName(ns + ".adapter.outbound.StockHttp")
+                    .getConstructor(HttpAdapterClient.class, URI.class)
+                    .newInstance(new HttpAdapterClient(HttpClient.newHttpClient(), Duration.ofSeconds(5), 8192),
+                            URI.create("http://127.0.0.1:" + server.getAddress().getPort()));
+            var locate = useCase(ns, "LocateStock");
+            var handler = locate.getConstructor(ObjectProvider.class, domain(ns, "StockLookup"))
+                    .newInstance(EVENTS, adapter);
+            var key = domain(ns, "StockId");
+            var arg = key.getMethod("create").invoke(null);
+            var execute = locate.getMethod("execute", key);
+            require(Optional.of(value(ns, "BinCode", String.class, "A-2")).equals(execute.invoke(handler, arg))
+                    && requestPath.get().equals("/stock/" + key.getMethod("value").invoke(arg)), id + ".payload-and-path");
+            status.set(404);
+            require(Optional.empty().equals(execute.invoke(handler, arg)), id + ".absent-not-error");
+            status.set(rejected);
+            json.set(nested ? "{\"meta\":{\"code\":\"" + code + "\"}}" : "{\"code\":\"" + code + "\"}");
+            try {
+                PracticeChecks.invoke(() -> execute.invoke(handler, arg));
+                throw new AssertionError("Expected domain rejection");
+            } catch (PortRejectedException failure) {
+                require(failure.code().name().equals("BLOCKED"), id + ".domain-rejection");
+            }
+            json.set(nested ? "{\"meta\":{}}" : "{}");
+            try {
+                PracticeChecks.invoke(() -> execute.invoke(handler, arg));
+                throw new AssertionError("Expected default integration error for a missing reason");
+            } catch (PortInvocationException failure) {
+                require(failure.getClass() == PortInvocationException.class, id + ".missing-reason-uses-default");
+            }
+            status.set(error);
+            json.set("{}");
+            try {
+                PracticeChecks.invoke(() -> execute.invoke(handler, arg));
+                throw new AssertionError("Expected integration exception");
+            } catch (LocalIntegrationException failure) {
+                require(local && failure.category().name().equals(category), id + ".integration-classification");
+            } catch (RemoteIntegrationException failure) {
+                require(!local && failure.category().name().equals(category), id + ".integration-classification");
+            }
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        String id = args[0], ns = args[1];
+        switch (args[2]) {
+            case "entity" -> collection(id, ns, args[3], Integer.parseInt(args[4]));
+            case "service" -> rating(id, ns, Integer.parseInt(args[3]));
+            case "event" -> event(id, ns, Boolean.parseBoolean(args[3]), Integer.parseInt(args[4]),
+                    java.util.Arrays.stream(args[5].split(",")).map(Integer::parseInt).toList());
+            case "authorization" -> authorization(id, ns, args[3], Boolean.parseBoolean(args[4]));
+            case "rest" -> rest(id, ns, Integer.parseInt(args[3]), args[4], Integer.parseInt(args[5]),
+                    args[6], Boolean.parseBoolean(args[7]), Boolean.parseBoolean(args[8]));
+            default -> throw new IllegalArgumentException(args[2]);
+        }
+    }
+}

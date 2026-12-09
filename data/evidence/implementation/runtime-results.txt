@@ -1,0 +1,168 @@
+MODEL: exercise-impl-entity-kilnloading e2b2c5c8ba7dde589857dda08072be72c50a3ad5e8e36029e59e152f0443eb53
+PASS: exercise-impl-entity-kilnloading.initial-total
+PASS: exercise-impl-entity-kilnloading.rejects-with-code
+PASS: exercise-impl-entity-kilnloading.rejection-preserves-state
+PASS: exercise-impl-entity-kilnloading.removes-by-id-and-updates-total
+MODEL: exercise-impl-entity-cartloading b985cfb560be5bb4c0aa854e25b35775801da7fd01534fe8a1ed512780ba55f6
+PASS: exercise-impl-entity-cartloading.initial-total
+PASS: exercise-impl-entity-cartloading.rejects-with-code
+PASS: exercise-impl-entity-cartloading.rejection-preserves-state
+PASS: exercise-impl-entity-cartloading.removes-by-id-and-updates-total
+MODEL: exercise-impl-entity-resinblend 293bc3e25943bb7600b308dc8336240d5725535cea257d8c2f8910d243b0ccb2
+PASS: exercise-impl-entity-resinblend.initial-total
+PASS: exercise-impl-entity-resinblend.rejects-with-code
+PASS: exercise-impl-entity-resinblend.rejection-preserves-state
+PASS: exercise-impl-entity-resinblend.clear-resets-both
+MODEL: exercise-impl-entity-seedmixture f23f06ed232857553a6e76d4fda54edf09894a5eb428c65bb3b21d0af3517b5a
+PASS: exercise-impl-entity-seedmixture.initial-total
+PASS: exercise-impl-entity-seedmixture.rejects-with-code
+PASS: exercise-impl-entity-seedmixture.rejection-preserves-state
+PASS: exercise-impl-entity-seedmixture.clear-resets-both
+MODEL: exercise-impl-entity-patternboard 3639c13f2e12f6532334433caf00496a09134ce036597e85e4824f8362f1c340
+PASS: exercise-impl-entity-patternboard.initial-total
+PASS: exercise-impl-entity-patternboard.rejects-with-code
+PASS: exercise-impl-entity-patternboard.rejection-preserves-state
+PASS: exercise-impl-entity-patternboard.entity-count-distinct-from-amount
+MODEL: exercise-impl-entity-toolstaging 22a45e4b3bc09588866c8f4e19262319f50da8868f9b8fff5922f2eb53597dca
+PASS: exercise-impl-entity-toolstaging.initial-total
+PASS: exercise-impl-entity-toolstaging.rejects-with-code
+PASS: exercise-impl-entity-toolstaging.rejection-preserves-state
+PASS: exercise-impl-entity-toolstaging.entity-count-distinct-from-amount
+MODEL: exercise-impl-service-mailweights 3fdbf8b1e64862b5abacba6ceb69f4262d37439441363d9a01ea8f2d53d4c0f4
+PASS: exercise-impl-service-mailweights.empty-batch
+PASS: exercise-impl-service-mailweights.mixed-parcel-score
+PASS: exercise-impl-service-mailweights.loads-without-saving
+MODEL: exercise-impl-service-cratemasses 2275853976df835c05d3b4410a88a6e87d2984930e055718233830943e8657cd
+PASS: exercise-impl-service-cratemasses.empty-batch
+PASS: exercise-impl-service-cratemasses.mixed-parcel-score
+PASS: exercise-impl-service-cratemasses.loads-without-saving
+MODEL: exercise-impl-service-paintallowance a984cc6cfcba97dd587b6f94123e7b99c73d6eb055cc2c57e6eb893d7fb7251f
+PASS: exercise-impl-service-paintallowance.empty-batch
+PASS: exercise-impl-service-paintallowance.mixed-parcel-score
+PASS: exercise-impl-service-paintallowance.loads-without-saving
+MODEL: exercise-impl-service-threadallowance dd291307910a15f581f883fd9672a007580e76688dafd8d5631ab22f0f36c7d7
+PASS: exercise-impl-service-threadallowance.empty-batch
+PASS: exercise-impl-service-threadallowance.mixed-parcel-score
+PASS: exercise-impl-service-threadallowance.loads-without-saving
+MODEL: exercise-impl-service-drystock 7902954fef95add3f5067d0178da15616ece5ef7496353c9e7eed21e5994cdcd
+PASS: exercise-impl-service-drystock.empty-batch
+PASS: exercise-impl-service-drystock.mixed-parcel-score
+PASS: exercise-impl-service-drystock.loads-without-saving
+MODEL: exercise-impl-service-quarrybins 7fc768127a48d813a227473643e63762b699421850cc753da82bab5b52b85d06
+PASS: exercise-impl-service-quarrybins.empty-batch
+PASS: exercise-impl-service-quarrybins.mixed-parcel-score
+PASS: exercise-impl-service-quarrybins.loads-without-saving
+MODEL: exercise-impl-event-presscounter be30bcd9372b5265efdd275c1cd4b7ddbd8a389704da5c7a5bafda24b44aa422
+PASS: exercise-impl-event-presscounter.post-update-1
+PASS: exercise-impl-event-presscounter.post-update-2
+PASS: exercise-impl-event-presscounter.post-update-3
+PASS: exercise-impl-event-presscounter.register-saves
+PASS: exercise-impl-event-presscounter.listener-delivery-and-payload
+PASS: exercise-impl-event-presscounter.recorded-payload
+MODEL: exercise-impl-event-millingcycles 2625d80606b26251c9710feec4d0eeed80cbb095e57b52337bcbb7c4f5cc6640
+PASS: exercise-impl-event-millingcycles.post-update-1
+PASS: exercise-impl-event-millingcycles.post-update-2
+PASS: exercise-impl-event-millingcycles.post-update-3
+PASS: exercise-impl-event-millingcycles.register-saves
+PASS: exercise-impl-event-millingcycles.listener-delivery-and-payload
+PASS: exercise-impl-event-millingcycles.recorded-payload
+MODEL: exercise-impl-event-cellarprobes 247741eee451a30fc4744f97371d652d677cbed357280022793a57e7e65e5fb3
+PASS: exercise-impl-event-cellarprobes.post-update-1
+PASS: exercise-impl-event-cellarprobes.post-update-2
+PASS: exercise-impl-event-cellarprobes.post-update-3
+PASS: exercise-impl-event-cellarprobes.register-saves
+PASS: exercise-impl-event-cellarprobes.listener-delivery-and-payload
+PASS: exercise-impl-event-cellarprobes.recorded-payload
+MODEL: exercise-impl-event-kilnreadings 68fb75c79387fef951cbb92ea1cd2e5d82f32ecd65f279d27a79f51304ad1063
+PASS: exercise-impl-event-kilnreadings.post-update-1
+PASS: exercise-impl-event-kilnreadings.post-update-2
+PASS: exercise-impl-event-kilnreadings.post-update-3
+PASS: exercise-impl-event-kilnreadings.register-saves
+PASS: exercise-impl-event-kilnreadings.listener-delivery-and-payload
+PASS: exercise-impl-event-kilnreadings.recorded-payload
+MODEL: exercise-impl-event-lightchecks 0e3c431f674b51c86c9f2065d7f79cb49066bd7a71147d7341d0182dd5635d36
+PASS: exercise-impl-event-lightchecks.post-update-1
+PASS: exercise-impl-event-lightchecks.post-update-2
+PASS: exercise-impl-event-lightchecks.post-update-3
+PASS: exercise-impl-event-lightchecks.register-saves
+PASS: exercise-impl-event-lightchecks.listener-delivery-and-payload
+MODEL: exercise-impl-event-airreadings dc7ff0a0f979f71d17764f1dec1697ea8a519d7e39ec7b210ef2c91a0e17e9aa
+PASS: exercise-impl-event-airreadings.post-update-1
+PASS: exercise-impl-event-airreadings.post-update-2
+PASS: exercise-impl-event-airreadings.post-update-3
+PASS: exercise-impl-event-airreadings.register-saves
+PASS: exercise-impl-event-airreadings.listener-delivery-and-payload
+MODEL: exercise-impl-authorization-patternaccess b393eaf5d1b0872f4fdd5b00400c9d6a48a546b7d4f7bc66546920ae3954e98e
+PASS: exercise-impl-authorization-patternaccess.denies-no-grants
+PASS: exercise-impl-authorization-patternaccess.denies-wrong-resource
+PASS: exercise-impl-authorization-patternaccess.denied-before-repository
+PASS: exercise-impl-authorization-patternaccess.returns-code-with-permission
+PASS: exercise-impl-authorization-patternaccess.authorized-side-effects
+MODEL: exercise-impl-authorization-glassrelease 7223b5ff1dfbc002728c8aacb658e392aa1330a57d7d2a2b09940665a6635934
+PASS: exercise-impl-authorization-glassrelease.denies-no-grants
+PASS: exercise-impl-authorization-glassrelease.denies-wrong-resource
+PASS: exercise-impl-authorization-glassrelease.denied-before-repository
+PASS: exercise-impl-authorization-glassrelease.returns-code-with-permission
+PASS: exercise-impl-authorization-glassrelease.authorized-side-effects
+MODEL: exercise-impl-authorization-auditrelease f71bef70ca85d0bb05bf5336010c34adc2a275a1b7bb75061f9b0e1480770b00
+PASS: exercise-impl-authorization-auditrelease.denies-no-grants
+PASS: exercise-impl-authorization-auditrelease.denies-partial-all
+PASS: exercise-impl-authorization-auditrelease.denies-wrong-resource
+PASS: exercise-impl-authorization-auditrelease.denied-before-repository
+PASS: exercise-impl-authorization-auditrelease.returns-code-with-permission
+PASS: exercise-impl-authorization-auditrelease.authorized-side-effects
+MODEL: exercise-impl-authorization-mapinspection 4ad8b915beeb71306c9437f963705f1a6e6d5592031b1166ed947860d4c19f27
+PASS: exercise-impl-authorization-mapinspection.denies-no-grants
+PASS: exercise-impl-authorization-mapinspection.denies-partial-all
+PASS: exercise-impl-authorization-mapinspection.denies-wrong-resource
+PASS: exercise-impl-authorization-mapinspection.denied-before-repository
+PASS: exercise-impl-authorization-mapinspection.returns-code-with-permission
+PASS: exercise-impl-authorization-mapinspection.authorized-side-effects
+MODEL: exercise-impl-authorization-soundarchive 95966e76a9491b66210187c338bedb17a2f805973787b08db8500e3ef969e591
+PASS: exercise-impl-authorization-soundarchive.denies-no-grants
+PASS: exercise-impl-authorization-soundarchive.denies-wrong-resource
+PASS: exercise-impl-authorization-soundarchive.denied-before-repository
+PASS: exercise-impl-authorization-soundarchive.returns-code-with-permission
+PASS: exercise-impl-authorization-soundarchive.authorized-side-effects
+MODEL: exercise-impl-authorization-fablabrelease 97fbe5acaebf797b4d78c924ab3f8e895e0e440715045a78101384a40b40ba3a
+PASS: exercise-impl-authorization-fablabrelease.denies-no-grants
+PASS: exercise-impl-authorization-fablabrelease.denies-wrong-resource
+PASS: exercise-impl-authorization-fablabrelease.denied-before-repository
+PASS: exercise-impl-authorization-fablabrelease.returns-code-with-permission
+PASS: exercise-impl-authorization-fablabrelease.authorized-side-effects
+MODEL: exercise-impl-rest-dyeinventory 8f7c1530d017e11c6a9c8db9f3cc8353677c015866e5d235a4238c856e99bf5c
+PASS: exercise-impl-rest-dyeinventory.payload-and-path
+PASS: exercise-impl-rest-dyeinventory.absent-not-error
+PASS: exercise-impl-rest-dyeinventory.domain-rejection
+PASS: exercise-impl-rest-dyeinventory.missing-reason-uses-default
+PASS: exercise-impl-rest-dyeinventory.integration-classification
+MODEL: exercise-impl-rest-clayinventory d196576048ca0e161f37e721fa35756e8d84e2ec9c8075f7bac6753870a3d66c
+PASS: exercise-impl-rest-clayinventory.payload-and-path
+PASS: exercise-impl-rest-clayinventory.absent-not-error
+PASS: exercise-impl-rest-clayinventory.domain-rejection
+PASS: exercise-impl-rest-clayinventory.missing-reason-uses-default
+PASS: exercise-impl-rest-clayinventory.integration-classification
+MODEL: exercise-impl-rest-yarninventory fa7f82325441c7e1423d9ba3f6e581d323c66215cd12be47ea3fd2805532f673
+PASS: exercise-impl-rest-yarninventory.payload-and-path
+PASS: exercise-impl-rest-yarninventory.absent-not-error
+PASS: exercise-impl-rest-yarninventory.domain-rejection
+PASS: exercise-impl-rest-yarninventory.missing-reason-uses-default
+PASS: exercise-impl-rest-yarninventory.integration-classification
+MODEL: exercise-impl-rest-stoneinventory fcb8f7f732bdd3ca7fb4d8b74d751c111b33363e1e3c43efec847d35b25113d3
+PASS: exercise-impl-rest-stoneinventory.payload-and-path
+PASS: exercise-impl-rest-stoneinventory.absent-not-error
+PASS: exercise-impl-rest-stoneinventory.domain-rejection
+PASS: exercise-impl-rest-stoneinventory.missing-reason-uses-default
+PASS: exercise-impl-rest-stoneinventory.integration-classification
+MODEL: exercise-impl-rest-waxinventory 9ce0b3ac4bde7fd523c618d308c88d54c4c15878415e892240e169061961a875
+PASS: exercise-impl-rest-waxinventory.payload-and-path
+PASS: exercise-impl-rest-waxinventory.absent-not-error
+PASS: exercise-impl-rest-waxinventory.domain-rejection
+PASS: exercise-impl-rest-waxinventory.missing-reason-uses-default
+PASS: exercise-impl-rest-waxinventory.integration-classification
+MODEL: exercise-impl-rest-glazeinventory 3ace1e95965a3bb78e406ba8e8bc6b6799335362802c5b5cb51b9f363f1095e5
+PASS: exercise-impl-rest-glazeinventory.payload-and-path
+PASS: exercise-impl-rest-glazeinventory.absent-not-error
+PASS: exercise-impl-rest-glazeinventory.domain-rejection
+PASS: exercise-impl-rest-glazeinventory.missing-reason-uses-default
+PASS: exercise-impl-rest-glazeinventory.integration-classification
