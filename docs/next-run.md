@@ -113,22 +113,19 @@ No public calibration result establishes blind readiness. Author and
 review the private cases before a candidate release, using independent
 domains that have not supplied training examples.
 
-## Next experiment: focused 4B mix
+## Next run: restore the qualified 4B mix
 
-Use the previous base revision and LoRA recipe. The single intended training
-change is `TRAIN_MIX_PROFILE=focused`. Rebuild on the CPU with the native
-Qwen3 tokenizer. Expect **1,199 train / 48 dev**. The qualified reference
-profile remains available via `TRAIN_MIX_PROFILE=qualified`.
+Use the previous base revision and LoRA recipe. Set
+`TRAIN_MIX_PROFILE=qualified` (the pipeline default) to restore the 14
+standalone repair examples removed in v7. Keep their feedback variants.
+Use the native Qwen3 tokenizer and expect **1,213 train / 48 dev** with
+379,916 supervised train tokens. Compare the prepared train and dev SHA-256
+values with [the v6 run record](../train/runs/qwen3-4b-instruct-2507/eval-v6/run6.json)
+before training.
 
-The focused profile removes 14 standalone repair samples whose supervised
-file patch is already present in its diagnostic dialogue. The affected
-examples are for collections, REST and services. It preserves those
-dialogues, the newer compound-result repair variants, all complete first
-drafts and the dev set. The corpus files stay intact. The prep manifest
-records the choice and each removed/retained pair. The Qwen3 supervised
-train budget is 374,722 tokens, down from 379,916. Both tokenizer-specific
-retention audits pass. This is a relative reweighting, with no synthetic
-duplicates or extra training targets.
+The v7 focused profile remains available to reproduce v7. Its cold score
+was 3/50 versus v6's 25/50. Restoring the v6 data removes the known mix
+difference. The effect of that difference on the score has not been isolated.
 
 ### Evaluation order
 
@@ -152,7 +149,7 @@ Record the immutable base model revision used for the run.
 
 ```sh
 python train/archive_adapter.py --run "$RUN_DIRECTORY" \
-    --storage "$PERSISTENT_ADAPTER_ROOT" --label qwen3-4b-v7 \
+    --storage "$PERSISTENT_ADAPTER_ROOT" --label qwen3-4b-v8 \
     --base-revision "$BASE_REVISION"
 ```
 
@@ -167,9 +164,9 @@ existing backups.
 ### Handoff for the runner operator
 
 > Run the next Qwen3-4B-Instruct-2507 LoRA experiment from this revision.
-> Prepare data with `TRAIN_MIX_PROFILE=focused training/pipeline5.sh`
+> Prepare data with `TRAIN_MIX_PROFILE=qualified training/pipeline5.sh`
 > and the native Qwen3 tokenizer. The required environment variables are
-> `MODEL_TOKENIZER` and `PREP_OUT`. Verify 1,199 train / 48 dev and a
+> `MODEL_TOKENIZER` and `PREP_OUT`. Verify 1,213 train / 48 dev, matching v6 split hashes, and a
 > clean retention audit before training. Use the same base revision,
 > seed and LoRA recipe as v6. Archive the selected adapter with
 > `train/archive_adapter.py` to persistent storage and save its receipt.
