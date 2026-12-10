@@ -1,0 +1,24 @@
+qwen3-4b-instruct-2507 LoRA-FT eval v8 (corpus 4c08e002, 2026-12-10)
+
+COLD 20/50 (single attempt, v6 cold protocol, grounded verification)   infra 0
+  Implementation  13/40   (v6: 17/40)
+  Repair           5/5    (full sweep, v6: 5/5)
+  Grounded verdict 2/5    (046/048 pass; 047/049/050 fail)
+
+Gains vs v6 cold: 011, 032
+Losses vs v6 cold: 012, 018, 029, 030, 037, 039
+
+Audit (pre-training, native Qwen3 tokenizer): train 1213 / dev 48,
+retention violations 0, lineage overlap 0, exact shape overlap 0,
+10 dev records quarantined, mix_profile "qualified" (identical to v6;
+the 14 deduplicated examples restored), supervised train tokens 379,916.
+Training: v6 recipe (r16/alpha32, lr 1e-4, 2 epochs, bf16, seq 8192,
+mb1/ga4, seed 42), 608 steps, train_loss 0.1132,
+eval_loss 0.1539 -> 0.1329 (epoch 2 selected).
+
+Incident: the first v8 attempt (adapter 90f76928) was lost when a
+runpod update_pod call redeployed the container and wiped the
+ephemeral container disk after 9/9 initial eval tickets passed.
+This run is the full re-run on the identical corpus revision with the
+identical recipe; the adapter differs (f0dc6e7d) due to kernel
+nondeterminism, which flipped several borderline tickets.

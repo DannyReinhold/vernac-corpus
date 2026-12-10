@@ -1,0 +1,40 @@
+{
+  "run": "qwen3-4b-v8",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "corpus_revision": "4c08e002de03ab5af355c83ed242122264e0ffb6",
+  "mix_profile": "qualified",
+  "recipe": {
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lr": 0.0001,
+    "epochs": 2,
+    "bf16": true,
+    "max_seq_len": 8192,
+    "micro_bs": 1,
+    "grad_accum": 4,
+    "seed": 42
+  },
+  "steps": 608,
+  "train_loss": 0.1132,
+  "eval_loss": {
+    "epoch1": 0.1539,
+    "epoch2": 0.1329
+  },
+  "adapter_sha256": "f0dc6e7d7f6c76ea13a9ca29d817cdec4f147d372221df8e9a71647ec955e479",
+  "adapter_archive": "global volume vc-adapters-4b, adapters/qwen3-4b-v8/final_adapter",
+  "gpu": "NVIDIA L40S (community, 0.79 USD/h)",
+  "serving": "transformers mini HTTP server on port 19123 (vllm unusable: host driver CUDA 12.4; see issues.md)",
+  "eval": {
+    "tickets": 50,
+    "passed": 20,
+    "failed": 30,
+    "implementation": "13/40",
+    "repair": "5/5",
+    "grounded_verification": "2/5",
+    "infrastructure_errors": 0
+  },
+  "date": "2026-12-10",
+  "note": "re-run after pod container-disk wipe; first attempt adapter 90f76928 lost with 9/9 initial tickets passing"
+}

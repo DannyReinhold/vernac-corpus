@@ -1,0 +1,15 @@
+{
+  "tokenizer_sha256": "31d7762ede2c59312cf2c01eb9a8cd763258db6a474d2c3efa1b7ba3c99bfdb4",
+  "train": {
+    "samples": 1213,
+    "longest": 5262,
+    "supervised_tokens": 379916,
+    "sha256": "893dd9cbd435ca0735f8b6719e6b41e5c73d561e9c01e86539cb5d5c6f13f3ae"
+  },
+  "dev": {
+    "samples": 48,
+    "longest": 1587,
+    "supervised_tokens": 14961,
+    "sha256": "7407044d3f6916123a3b9e977e9dba06f496c7aed7b75c0d95c83e48154744c6"
+  }
+}

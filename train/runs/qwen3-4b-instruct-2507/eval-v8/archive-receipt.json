@@ -1,0 +1,9 @@
+{
+  "run": "qwen3-4b-v8",
+  "adapter_path": "adapters/qwen3-4b-v8/final_adapter",
+  "adapter_sha256": "f0dc6e7d7f6c76ea13a9ca29d817cdec4f147d372221df8e9a71647ec955e479",
+  "corpus_revision": "4c08e002de03ab5af355c83ed242122264e0ffb6",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "archive_rule": "keep two newest 4B adapters in global volume vc-adapters-4b",
+  "date": "2026-12-10"
+}

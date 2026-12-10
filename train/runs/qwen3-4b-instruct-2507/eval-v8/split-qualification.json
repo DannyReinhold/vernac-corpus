@@ -1,0 +1,17 @@
+{
+  "quarantined_dev_ids": [
+    "exercise-gen4-authorization-04-observed-repair",
+    "exercise-gen4-authorization-04-repair",
+    "exercise-gen4-authorization-08-observed-repair",
+    "exercise-gen4-collection-04-repair",
+    "exercise-gen4-event-04-observed-repair",
+    "exercise-gen4-event-04-repair",
+    "exercise-gen4-event-08-observed-repair",
+    "exercise-gen4-query-04-observed-repair",
+    "exercise-gen4-query-04-repair",
+    "exercise-gen4-query-08-observed-repair"
+  ],
+  "mix_profile": "qualified",
+  "deduplicated_targets": [],
+  "reason": "train lineage or namespace-normalized exact solution shape overlaps dev"
+}

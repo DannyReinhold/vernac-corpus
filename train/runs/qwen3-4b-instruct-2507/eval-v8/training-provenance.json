@@ -1,0 +1,36 @@
+{
+  "run": "qwen3-4b-v8",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "corpus_revision": "4c08e002de03ab5af355c83ed242122264e0ffb6",
+  "mix_profile": "qualified",
+  "recipe": {
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lr": 0.0001,
+    "epochs": 2,
+    "bf16": true,
+    "max_seq_len": 8192,
+    "per_device_batch": 1,
+    "grad_accum": 4,
+    "seed": 42,
+    "scheduler": "cosine",
+    "warmup_steps": 8
+  },
+  "steps": 608,
+  "train_loss": 0.1132,
+  "dev_loss": {
+    "epoch1": 0.1539,
+    "epoch2": 0.1329
+  },
+  "best_checkpoint": "checkpoint-608",
+  "train_examples": 1213,
+  "dev_examples": 48,
+  "supervised_train_tokens": 379916,
+  "adapter_sha256": "f0dc6e7d7f6c76ea13a9ca29d817cdec4f147d372221df8e9a71647ec955e479",
+  "gpu": "L40S",
+  "train_wall_seconds": 1173,
+  "date": "2026-12-10",
+  "note": "re-run of v8 after pod disk loss (identical corpus revision, recipe, seed; adapter differs from first attempt 90f76928 due to kernel nondeterminism)"
+}
