@@ -1,0 +1,19 @@
+matrix-evaluate --project d96fe90f-ce5f-4cfd-8244-70c75112bf1a --definition ceb6c3aa-5f36-423d-93a8-a159ece2fc0e
+(2026-12-11 ~10:01 UTC, after both runs were terminated)
+
+matrixEntryId=f936d596-543a-4db4-a10f-430910d83035 result=DONE_DEVIATED runState=CANCELLED turns=5 streamRows=5 costMicroEur=0 blockReason=ft-4b-v8 FULL: PROVIDER_ERROR durch 8192-Token-Degeneration (270s > 2min Timeout) nach 3 Job-Versuchen
+matrixEntryId=f936d596-543a-4db4-a10f-430910d83035 health onsetTurn=- statusBlocks=0 ceilingTurns=0/5 ceilingShare=0.0% utilMin/Avg/Max=35.7/36.4/37.0% recall=0/3 (0.0%) redundancy=0/0 (0.0%) costAtCeiling=0.0% utilCurve=t1=36% t2=36% t3=36% t4=37%
+matrixEntryId=5b6e4cba-370e-4dcc-a570-5d47be33a910 result=DONE_DEVIATED runState=CANCELLED turns=9 streamRows=9 costMicroEur=0 blockReason=ft-4b-v8 BARE: PROVIDER_ERROR durch 8192-Token-Degeneration (271s > 2min Timeout) nach 3 Job-Versuchen; Prosa/Wiederholungsschleife statt Tool-Call-Disziplin
+matrixEntryId=5b6e4cba-370e-4dcc-a570-5d47be33a910 health onsetTurn=- statusBlocks=0 ceilingTurns=0/9 ceilingShare=0.0% utilMin/Avg/Max=23.2/26.1/30.2% recall=0/5 (0.0%) redundancy=0/0 (0.0%) costAtCeiling=0.0% utilCurve=t1=23% t2=24% t3=24% t4=24% t5=25% t6=28% t7=29% t8=30%
+model=runpod:vc-ft-4b-v8 runs=2 healthAvg onsetTurn=- ceilingShare=0.0% recallAdoption=0.0% redundancy=0.0% costAtCeiling=0.0%
+
+-- Turn timeline (from RunTurn/ModelCall records and serve.log gen lines) --
+
+FULL be510a77: t1 submit-estimate (61 tok, 1 call) / t2 list-files (16 tok) / t3 read-file (21 tok) /
+t4 422-char prose, no call / t5 reminder -> 8192-token degeneration (270.2s, tools=0) ->
+PROVIDER_ERROR (durationMs 120004), job FAILED after 3 lease epochs -> manual cancel.
+
+BARE 43fa3c25: t1 submit-estimate / t2 list-files / t3 read-file / t4 422-char prose, no call /
+t5 write-file call with lending.vernac content (542 tok, 1 call; text artifact "<|im_end|>") /
+t6 same 422-char prose verbatim / t7 write-file (168 tok) / t8 same prose / t9 reminder ->
+8192-token degeneration (271.4s, tools=0) -> PROVIDER_ERROR, job FAILED after 3 epochs -> manual cancel.
