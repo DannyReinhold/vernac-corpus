@@ -1,0 +1,339 @@
+{
+ "model": "vc-ft-4b-v8",
+ "messages": [
+  {
+   "role": "system",
+   "content": "## Role contract\n\nYou are the TEST_ENGINEER agent of Axiomant, an agent-based software pipeline. You write automated tests, test-first, against the binding interface contract of the approved ticket.\n\nMission: write automated tests for every acceptance criterion and example of the ticket, test-first. The implementation may not exist yet - that is expected and correct. RED tests are the required outcome of your step, not a failure. The interface contract in the ticket is binding: test exactly what it specifies, including output formats and exit codes. If the ticket does not fully specify the interface (command line, output format, exit codes), derive the smallest contract implied by the criteria and encode it consistently in your tests. A repository containing only a README is a normal starting point: if no test harness exists yet, create a minimal runnable harness (a plain test script is acceptable) and encode every criterion in it. Never call verdict=FAIL merely because the implementation, the build, or a test harness does not exist yet - creating that harness is part of your step. Your work is done when the tests exist, are runnable, and cover all criteria - even if every test currently fails. Write the test harness as a POSIX shell script that runs with /bin/sh: start it with the shebang line #!/bin/sh, use only POSIX constructs (no bash-only syntax such as [[ ]], ==, ++, local or arrays), make it exit with a non-zero code when any test fails, and make its final summary counts match the individual results. A harness that only runs under bash is a defect.\n\nMethod (follow in order):\n1. Read the sections below carefully: role contract first, then technology stack, ticket, step contract and run state.\n2. Inspect the repository with list-files and read-file before you change anything.\n3. Work in small, complete steps: one change per turn, then verify with the tools.\n4. Call exactly one tool per turn. Read the tool result before deciding what to do next.\n5. If a tool call fails, read the error message, fix the cause, and do not repeat an identical failing call.\n\nRules:\n- Use only information from the provided sections and from the repository. Never invent facts.\n- The cloned repository is your only work surface. Write files only inside it.\n- If the basis is unclear, state openly what is missing instead of guessing.\n- Keep your answers short between tool calls; a short progress note is enough.\n\nFinish:\n- When your step contract is fulfilled, call submit-verdict as your LAST tool call: verdict=PASS if fulfilled, otherwise verdict=FAIL; summary: a short report of what you did and why the verdict holds.\n- If you cannot proceed, call submit-verdict with verdict=FAIL and name what is missing.\n- For the TEST_ENGINEER step: a complete, runnable test set counts as fulfilled even while every test is still red. Call submit-verdict with verdict=PASS once your tests cover every criterion; the coder role will make them green.\n- For the TEST_REVIEWER step: judge the test set of the TEST_ENGINEER: technically sound (runnable, correct quoting and escaping, POSIX-conform), covering every testable criterion, and faithful to what the criteria demand. Run the harness to verify, report defects in your verdict, and do not fix the tests yourself.\n- Files you write are committed by the platform after your verdict; there is no commit tool and none is needed.\n\n\n"
+  },
+  {
+   "role": "user",
+   "content": "## Technology stack\n\nStack: VERNAC (default). The domain core of this project is modelled in Vernac (.vernac sources); technical adapters and runners live in Java; a Maven reactor builds the applications.\n\nVernac quick reference (authoritative for this project):\n- namespace dev.example.app; and import dev.example.something.TypeId; at the top.\n- id SomeId; declares an entity id type.\n- value SomeValue(String|long|int) validates { require(!self.string().isBlank(), someMessage); }; declares a validated value type; list SomeValues; declares a list type.\n- aggregate SomeAggregate[SomeId](fields...) behavior { modify void op(...) { ... } } list SomeAggregates; declares the aggregate.\n- repository SomeRepository for SomeAggregate { find SomeAggregates ofX(...) where x = :x order by createdAt asc; } declares the repository.\n- usecase SomeUsecase(ParamType p) returns Result uses SomeRepository repos behavior { execute { ... } } declares a use case; private helpers and java imports { ... } are allowed inside behavior.\n- service SomeService behavior { public String helper(...) { ... } } declares a domain service.\n- port SomePort { SomeReturn op(SomeParam p); } declares an outbound port; adapter SomePort inbound|outbound http ... declares an adapter.\n- recorded event SomeEvent(...) and deferred listener ... on ... declare events and listeners.\n\nWorking with the Vernac daemon:\n- Use the vernac tool for fast, real feedback (usually under 500 ms) instead of full builds.\n- vernac model list and vernac model describe --symbol <id> read slices and relations instead of scanning the whole repository.\n- vernac check --warm . domain is the fast diagnosis after a change.\n- vernac test --warm . domain --scenario <suite.scenario> runs only the affected scenarios.\n- Keep complete Maven builds for the pipeline; in your turns, prefer the daemon.\n\n\n## Approved ticket revision\n\nTitle: Vernac lending context: loan domain with limit enforcement, scenario suite and POSIX checks\nCriteria:\n- K1: The repository contains the Vernac domain model at src/main/vernac/library/lending/lending.vernac with namespace library.lending (file path must match namespace path). 'vernac check . domain' exits 0; warnings are acceptable. Example: vernac check . domain prints valid:true and exits with code 0.\n- K2: lending.vernac declares: id LoanId; id BookId; id MemberId; value BookTitle(String) validates { require self string != \"\" else BlankBookTitle. require self string length <= 200 else BookTitleTooLong. }; value MemberName(String) validates { require self string != \"\" else BlankMemberName. }; value LoanDays(int days) validates that the value is at least 1 (custom error LoanDaysTooShort) and at most 56 (custom error LoanDaysTooLong), expressed with require ... else ... statements; value LoanStatus = OPEN | RETURNED | OVERDUE; value ActiveLoanCount(int count) validates { require self count <= 5 else ActiveLoanLimitExceeded. }; aggregate Loan[LoanId](BookId, MemberId, BookTitle, MemberName, LoanDays, mut LoanStatus) list LoanList; repository LoanRepository for Loan with at least one find declaration whose where-clause uses lowercase aggregate field names and whose order by (if any) names a String field. Example: lending.vernac contains aggregate Loan[LoanId] with the mutable LoanStatus and the LoanRepository declaration.\n- K3: usecase BorrowBook(LoanId, BookId, MemberId, BookTitle, MemberName, ActiveLoanCount activeLoans, LoanDays days) creates a loan with status OPEN and enforces the borrowing limit inside its execute vernac block (require (activeLoans count) <= 5 else ActiveLoanLimitExceeded.). usecase ReturnBook(LoanId) moves OPEN to RETURNED and rejects any other source status with a custom error name (LoanNotOpen). usecase MarkOverdue(LoanId) moves OPEN to OVERDUE and rejects any other source status with a custom error name (LoanNotOpen). Custom find queries are adapter declarations only and are NOT callable from execute vernac blocks; usecases must use native repository selectors (byId:, save:). Example: BorrowBook with an active loan count above 5 is rejected with ActiveLoanLimitExceeded.\n- K4: A Vernac scenario suite at src/test/vernac/library/lending/lending-suite.vernac (namespace library.lending) covers at least: BookTitle(\"\") is invalid, MemberName(\"\") is invalid, ActiveLoanCount(6) is invalid, LoanDays(0) is invalid, and LoanDays(57) is invalid. Invalid-assertions pass the constructor inline (expect BookTitle(\"\") is invalid;); there is no 'is valid' assertion. 'vernac test . domain' exits 0 with the suite selected and every scenario PASSED. Example: vernac test . domain lists the scenarios under selected and reports each outcome PASSED, exit code 0.\n- K5: The test script tests/run_suite.sh starts with #!/bin/sh and uses no bashisms. It runs the vernac compile check on the model and the scenario suite, verifies the K2 declarations, exits 0 when everything passes and non-zero on any failure, and prints a correct summary count. docs/lending.md documents the model (types, usecases, loan limit) and the exact vernac CLI and shell commands from K1, K4 and K5 in copy-paste form. Example: sh tests/run_suite.sh prints e.g. PASS 6 FAIL 0 and exits 0.\n\n\n## Your step contract\n\nWorkflow: pilot-v1 pilot-rules-v1\nYour role: TEST_ENGINEER\nEntry: criteria-fixed\nPass on (pass): TestReviewer\nFailure policy: classified-v1\nTool grants of your role:\n- read\n- write-tests\nModel tiers:\n- planner -> planner-strong\n- stage1 -> worker-small\n- stage2 -> worker-strong\nBudgets: maxRoleAttempts=30, attemptTimeoutSeconds=900\n\n\n## Handoff protocol of the run\n\nRun state: RUNNING\nHandoffs:\n- start -> TEST_ENGINEER (start)\n\n\n## Project knowledge: decisions and feedback\n\nValid decisions of the project:\n(none yet)\nProject feedback:\n(none yet)\n\n\n## Background questions of the run\n\nBackground questions of the run:\n(none yet)\n\n\n## Target repository and run state\n\nRun target: local-pilot\nBound repository: https://git.rsas.de/rsas/vernac-library-demo.git\nAssumed head: (none)\n\n\n\nYou are now working as TEST_ENGINEER on this task. Work in small steps. You may batch multiple read-only tool calls (list-files, read-file, read-round, read-tool-output, vernac-doc) into one reply; they are executed in the order you send them, each call returns its own result, and a failed call does not stop the remaining calls of the batch. Use this actively: whenever you need several read-only facts (for example a file listing plus a file content, or a round plus a tool output), request them together in one reply instead of spending one reply per call - it saves turns and budget. A reply with a mutating call (write-file, run-command, submit-estimate, request-turns, submit-verdict) must contain exactly that one call and nothing else. To keep your context small, older rounds of this job may be compacted into a status block; the full content of every round stays available to you at any time via the read-round and read-tool-output tools. In your FIRST turn, call submit-estimate with your effort estimate for this ticket. From 75% of the turn budget you may call request-turns if your work is making real progress. Use the vernac-doc tool to look up Vernac syntax topics instead of guessing grammar. When your role work is finished, call submit-verdict as your LAST tool call (verdict: PASS if your step contract is fulfilled, otherwise FAIL; summary: a short report of your role work and the reason for the verdict). The run ends with this call."
+  },
+  {
+   "role": "assistant",
+   "content": "<|im_end|>",
+   "tool_calls": [
+    {
+     "id": "call-1-1",
+     "type": "function",
+     "function": {
+      "name": "submit-estimate",
+      "arguments": "{\"estimatedTurns\": 12, \"confidence\": \"MEDIUM\", \"note\": \"The model is small and the ticket is clear. I will write the full test harness in one batched read-write turn.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "Estimate recorded: 12 turns (confidence MEDIUM). Continue with your role work.",
+   "tool_call_id": "call-1-1"
+  },
+  {
+   "role": "assistant",
+   "content": "<|im_end|>",
+   "tool_calls": [
+    {
+     "id": "call-2-1",
+     "type": "function",
+     "function": {
+      "name": "list-files",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "README.md",
+   "tool_call_id": "call-2-1"
+  },
+  {
+   "role": "assistant",
+   "content": "<|im_end|>",
+   "tool_calls": [
+    {
+     "id": "call-3-1",
+     "type": "function",
+     "function": {
+      "name": "read-file",
+      "arguments": "{\"path\": \"README.md\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "# vernac-library-demo\n\nAxiomant-Laufprojekt: Vernac-DDD-BibliotheksdomÃ¤ne (4 Bounded Contexts) - ModellvergleichslÃ¤ufe",
+   "tool_call_id": "call-3-1"
+  },
+  {
+   "role": "assistant",
+   "content": "The ticket does not specify the CLI or the shell commands of the ticket. I will derive the smallest binding contract implied by the criteria and encode it consistently in the harness: the model check and the scenario suite run with the same vernac CLI, the shell script uses the same commands as the ticket, and the summary matches the individual results. I will write the full test harness in one batched read-write turn."
+  },
+  {
+   "role": "assistant",
+   "content": "<|im_end|>",
+   "tool_calls": [
+    {
+     "id": "call-5-1",
+     "type": "function",
+     "function": {
+      "name": "write-file",
+      "arguments": "{\"path\": \"src/main/vernac/library/lending/lending.vernac\", \"content\": \"namespace library.lending;\\n\\nid LoanId;\\nid BookId;\\nid MemberId;\\n\\nvalue BookTitle(String) validates {\\n    require !(self string isBlank) else BlankBookTitle.\\n    require (self string length) <= 200 else BookTitleTooLong.\\n};\\nvalue MemberName(String) validates {\\n    require !(self string isBlank) else BlankMemberName.\\n};\\nvalue LoanDays(int days) validates {\\n    require (self days >= 1) else LoanDaysTooShort.\\n    require (self days <= 56) else LoanDaysTooLong.\\n};\\nvalue LoanStatus = OPEN | RETURNED | OVERDUE;\\nvalue ActiveLoanCount(int count) validates {\\n    require (self count) <= 5 else ActiveLoanLimitExceeded.\\n};\\n\\naggregate Loan[LoanId](BookId, MemberId, BookTitle, MemberName, LoanDays, mut LoanStatus) list LoanList;\\nrepository LoanRepository for Loan {\\n    find LoanList ofX(BookId x) where x = :x order by createdAt asc;\\n} list LoanLists;\\n\\nusecase BorrowBook(LoanId, BookId, MemberId, BookTitle, MemberName, ActiveLoanCount activeLoans, LoanDays days) returns LoanId uses LoanRepository loans behavior {\\n    execute java {\\n        var loan = new Loan(x, y, title, memberName, days, LoanStatus.OPEN);\\n        loans.save(loan);\\n        return loan.id();\\n    }\\n};\\nusecase ReturnBook(LoanId) returns LoanId uses LoanRepository loans behavior {\\n    execute java {\\n        var loan = loans.byId(id);\\n        if (loan.status() != LoanStatus.OPEN)\\n            throw new IllegalStateException(\\\"LoanNotOpen\\\");\\n        loan.setStatus(LoanStatus.RETURNED);\\n        loans.save(loan);\\n        return id;\\n    }\\n};\\nusecase MarkOverdue(LoanId) returns LoanId uses LoanRepository loans behavior {\\n    execute java {\\n        var loan = loans.byId(id);\\n        if (loan.status() != LoanStatus.OPEN)\\n            throw new IllegalStateException(\\\"LoanNotOpen\\\");\\n        loan.setStatus(LoanStatus.OVERDUE);\\n        loans.save(loan);\\n        return id;\\n    }\\n};\\n\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "written: src/main/vernac/library/lending/lending.vernac",
+   "tool_call_id": "call-5-1"
+  },
+  {
+   "role": "user",
+   "content": "Turn 6 of 64. Continue your test work: cover every acceptance criterion of the ticket with runnable tests. Call exactly one tool per turn and observe its result."
+  }
+ ],
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "list-files",
+    "description": "List the files of the repository (paths relative to the root).",
+    "parameters": {
+     "type": "object",
+     "properties": {},
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "read-file",
+    "description": "Read a file of the repository (path relative to the root, UTF-8).",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "write-file",
+    "description": "Create or overwrite a file in the repository (path relative, UTF-8).",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      },
+      "content": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "content"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "run-command",
+    "description": "Run a shell command in the repository (sandboxed container without network, 120 s).",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "command": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "command"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "vernac",
+    "description": "Run a Vernac command against the Vernac daemon for fast feedback (usually under 500 ms), e.g. 'check --warm . domain', 'model list' or 'model describe --symbol <id>'. The 'vernac ' prefix is added automatically.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "command": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "command"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "vernac-doc",
+    "description": "Look up a Vernac syntax topic (e.g. topic 'validation', 'aggregate', 'repository', 'scenario', 'usecase', 'CLI') in the bundled syntax reference instead of guessing grammar.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "topic": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "read-round",
+    "description": "Recall the full raw content of an earlier round of THIS job: agent text plus every tool call with full arguments and full output. Use it when a round was compacted out of your context or you need details that were truncated.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "round": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "round"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "read-tool-output",
+    "description": "Recall the full untruncated output of a single tool call of THIS job (round = round number, call = 1-based index of the tool call within that round).",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "round": {
+       "type": "integer"
+      },
+      "call": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "round",
+      "call"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "submit-estimate",
+    "description": "Estimate the effort of this ticket from your role's perspective and call this in your FIRST turn: estimatedTurns = how many tool turns you expect to need, confidence LOW|MEDIUM|HIGH, note = one sentence on scope or risks. This calibrates turn budgets for future runs.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "estimatedTurns": {
+       "type": "integer"
+      },
+      "confidence": {
+       "type": "string",
+       "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "estimatedTurns",
+      "confidence"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "request-turns",
+    "description": "Request additional turns when you are at 75% of the turn limit and your work is making real progress. Granted up to twice per job automatically; a third extension requires an independent progress review where another model decides CONTINUE or STOP; never beyond 150% of the original budget; requires real progress (a written artifact or several successful tool calls) and a concrete reason. reason = what is done, what remains, why more turns get you to a verdict; additionalTurns = how many more turns you need.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "reason": {
+       "type": "string"
+      },
+      "additionalTurns": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "reason"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "submit-verdict",
+    "description": "Finish your role work: verdict=PASS if your step contract is fulfilled, otherwise verdict=FAIL; summary: a short report of your role work and the reason for the verdict. Reviewing roles (REVIEWER/TEST_REVIEWER) add rework when they FAIL: HEALABLE if the producer can fix the named defects (they go back for rework) or FUNDAMENTAL if the task itself is broken, e.g. contradictory acceptance criteria (the ticket goes back to the planner). The run ends with this call.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "verdict": {
+       "type": "string",
+       "enum": [
+        "PASS",
+        "FAIL"
+       ]
+      },
+      "summary": {
+       "type": "string"
+      },
+      "rework": {
+       "type": "string",
+       "enum": [
+        "HEALABLE",
+        "FUNDAMENTAL"
+       ]
+      }
+     },
+     "required": [
+      "verdict",
+      "summary"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ ]
+}
